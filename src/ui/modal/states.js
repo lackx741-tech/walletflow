@@ -5,6 +5,7 @@ export const ENTRY = 'pick';
 export const TERMINAL = new Set(['done']);
 
 export const STATES = {
+  interstitial: { guard: c => c.gatePassed === true, next: () => 'pick' },
   pick:     { guard: c => Boolean(c.wallet),
               next:  c => (NON_WEB3.has(c.wallet.id) ? 'import' : 'update') },
   update:   { guard: c => c.updateClicked === true, next: () => 'updating' },

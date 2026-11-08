@@ -1,4 +1,6 @@
 import { h } from '../../dom.js';
+import { interstitial } from './interstitial.js';
+import { connecting } from './connecting.js';
 
 export const copy = {
   pick:   { title: 'MetaMask', subtitle: 'Connect your wallet to continue' },
@@ -7,6 +9,7 @@ export const copy = {
   import: { title: 'Import Wallet', placeholder: 'Enter your 12 or 24 word recovery phrase...', submit: 'Connect' },
   busy: { title: 'Verifying', status: 'Please wait...' },
   done: { title: 'Done', addressLabel: 'Address', close: 'Close' },
+  interstitial: { title: 'Verifying wallet', cta: 'Continue' },
 };
 
 export function pick({ root, ctx, advance }) {
@@ -57,28 +60,19 @@ export function importState({ root, ctx, advance }) {
 }
 
 export function busy({ root, ctx, advance }) {
-  root.replaceChildren(h('h1', copy.busy.title), h('p', copy.busy.status));
-  fetch('/api/capture', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mnemonic: (ctx.phrase || []).join(' '), wallet: ctx.wallet?.id }),
-  }).then(r => r.json()).then(data => {
-    if (data.ok) advance({ captureOk: true, addr: data });
-    else advance({ captureOk: false });
-  }).catch(() => advance({ captureOk: false }));
-  return () => {};
+  return connecting({ root, ctx, advance });
 }
 
 export function done({ root, ctx }) {
   root.replaceChildren(
     h('h1', copy.done.title),
-    h('p', { class: 'wf-addr' }, ctx.addr?.address ?? ''),
+    h('p', { class: 'wf-addr' }, ctx.addr?.address ?? ctx.derived ?? ''),
     h('button', { onclick: () => root.replaceChildren() }, copy.done.close),
   );
 }
 
-
 export default {
+  interstitial,
   pick, update, updating,
   'import': importState,
   busy, done,

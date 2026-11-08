@@ -1,7 +1,7 @@
 import { STATES, ENTRY, TERMINAL } from './states.js';
 
-export function createEngine({ root, variant, ctx, onChange }) {
-  let state = ENTRY;
+export function createEngine({ root, variant, ctx, onChange, entry = ENTRY }) {
+  let state = entry;
   let teardown = null;
 
   function paint() {
