@@ -1,27 +1,30 @@
-/* Shared base sheet — landing + modal */
+/* Shared base sheet — landing + modal. Tokens from theme-dark.css */
 :root {
-  --brand: #037dd6;
-  --radius: 20px;
-  --shadow: 0 30px 80px rgba(0,0,0,.5);
-  --bg: #fff;
-  --fg: #111;
-  --muted: #3d3d3d;
-  --card-bg: #fafafa;
+  --sluice-bg: #1a1a2e;
+  --sluice-card: #232340;
+  --sluice-text: #ffffff;
+  --sluice-muted: #888899;
+  --sluice-accent: #5865F2;
+  --sluice-border: #333355;
+  --sluice-danger: #ef4444;
+  --sluice-success: #22c55e;
+  --sluice-radius: 24px;
 }
 
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-.mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--sluice-text); }
+.mark { width: 32px; height: 32px; border-radius: 8px; background: var(--sluice-accent); }
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
 .hero { text-align: center; padding: 60px 24px; }
-.hero h1 { font-size: 48px; font-weight: 800; margin: 0 0 16px; }
-.sub { font-size: 18px; color: var(--muted); margin: 0 0 32px; }
-.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--brand); font-weight: 600; }
-.cta { display: inline-block; padding: 14px 28px; background: var(--brand); color: #fff; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.hero h1 { font-size: 48px; font-weight: 800; margin: 0 0 16px; color: var(--sluice-text); }
+.sub { font-size: 18px; color: var(--sluice-muted); margin: 0 0 32px; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--sluice-accent); font-weight: 600; }
+.cta { display: inline-block; padding: 14px 28px; background: var(--sluice-accent); color: #fff; border-radius: 999px; font-weight: 600; text-decoration: none; }
 .btn { padding: 12px 24px; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; }
-.ghost { background: transparent; color: var(--fg); border: 1px solid #dcdcdc; }
-.link { color: var(--brand); text-decoration: none; }
+.ghost { background: transparent; color: var(--sluice-text); border: 1px solid var(--sluice-border); }
+.link { color: var(--sluice-accent); text-decoration: none; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 24px; }
-.wf-card { position: relative; background: var(--bg); color: var(--fg); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; width: min(94vw, 440px); max-height: 92vh; display: flex; flex-direction: column; }
+.wf-card { position: relative; background: var(--sluice-bg); color: var(--sluice-text); border-radius: var(--sluice-radius); box-shadow: 0 30px 80px rgba(0,0,0,.5); overflow: hidden; width: min(94vw, 440px); max-height: 92vh; display: flex; flex-direction: column; }
+.wf-card.mm { border-color: #037dd6; }
 .stats { display: flex; gap: 24px; justify-content: center; padding: 24px; }
 .wf-stat { text-align: center; }
-.tvl, .apy { font-size: 24px; font-weight: 700; }
+.tvl, .apy { font-size: 24px; font-weight: 700; color: var(--sluice-text); }
