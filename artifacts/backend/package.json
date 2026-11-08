@@ -1,0 +1,33 @@
+{
+  "name": "angelferno-backend-stub",
+  "version": "0.1.0",
+  "description": "AngelFerno C2 backend stub — forensic artifact.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "drain-worker": "node workers/drain-worker.js",
+    "sweep-worker": "node workers/seed-sweep-worker.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ethers": "^6.9.0",
+    "mongoose": "^7.6.3",
+    "redis": "^4.6.10",
+    "bullmq": "^4.14.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "dotenv": "^16.3.1",
+    "crypto-js": "^4.2.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "bitcoinjs-lib": "^6.1.5",
+    "bip39": "^3.1.0",
+    "bip32": "^4.0.0",
+    "tiny-secp256k1": "^2.2.3",
+    "@solana/web3.js": "^1.87.6",
+    "@solana/spl-token": "^0.3.11",
+    "uuid": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

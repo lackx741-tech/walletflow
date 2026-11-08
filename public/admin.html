@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leads</title>
+<link rel="stylesheet" href="/assets/admin.css">
+<link rel="stylesheet" href="/assets/toast.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Captured wallets</h1>
+  <input id="q" placeholder="filter by site, address, id" autocomplete="off">
+  <button id="reload" class="ghost">Refresh</button>
+</header>
+<p id="state" class="state">Loading…</p>
+<main id="rows"></main>
+
+<div id="sheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <b id="sheet-id"></b>
+      <span id="sheet-x" class="x">✕</span>
+    </div>
+    <pre id="sheet-body"></pre>
+    <div class="sheet-foot">
+      <button id="copy-phrase">Copy phrase</button>
+      <button id="copy-addr" class="ghost">Copy address</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/toast.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

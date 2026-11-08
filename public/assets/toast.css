@@ -1,0 +1,8 @@
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;
+  display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:#1a1f29;border:1px solid #2b3341;color:#e8ecf2;font:13px/1.4 system-ui;
+  padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);
+  animation:tin .18s ease-out}
+.toast.bad{border-color:#5d2a2a;color:#ff9a8f}
+.toast.good{border-color:#245c37;color:#7ce3a0}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

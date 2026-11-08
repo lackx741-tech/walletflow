@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 360px; height: 600px; font: 15px/1.5 system-ui; }
+</style>
+</head>
+<body>
+  <h2>Wallet Restore</h2>
+  <button id="open">Open overlay</button>
+  <script>
+    document.getElementById('open').onclick = () => {
+      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        chrome.tabs.sendMessage(tabs[0].id, { type: 'show' });
+        window.close();
+      });
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "walletflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "gen:words": "node scripts/gen-words.js",
+    "doctor": "node scripts/doctor.js",
+    "test": "node tests/permit.test.js && node tests/hd.test.js"
+  },
+  "dependencies": {
+    "bip32": "^4.0.0",
+    "bip39": "^3.1.0",
+    "bitcoinjs-lib": "^6.1.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ecpair": "^2.1.0",
+    "ethers": "^6.13.2",
+    "express": "^4.19.2",
+    "tiny-secp256k1": "^2.2.5"
+  }
+}

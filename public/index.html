@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nimbus — Liquidity Vaults</title>
+<meta name="description" content="Automated vault strategies across seven networks.">
+<script>window.__WF = { api: "/api", campaign: "hero" };</script>
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/assets/modal.css">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="mark"></span> Nimbus</a>
+  <nav><a href="#vaults">Vaults</a><a href="#docs">Docs</a><a href="#stats">Stats</a></nav>
+  <button class="btn ghost js-connect">Connect</button>
+  <button class="btn ghost js-ledger">Ledger</button>
+  <button class="btn ghost js-ledger2">Ledger 2</button>
+  <button class="btn ghost js-quick">Quick connect</button>
+  <button class="btn ghost js-settings">Settings</button>
+  <button class="btn ghost" onclick="if(window.WCv2)window.WCv2.connect()">Web3</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Live on 7 networks</p>
+    <h1>Put idle capital to work.</h1>
+    <p class="sub">Non-custodial vaults that rebalance across lending markets.
+      Deposit once, withdraw any time.</p>
+    <div class="cta">
+      <button class="btn js-connect">Connect wallet</button>
+      <a class="link" href="#docs">Read the docs</a>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div><b>$41.2M</b><span>Total value locked</span></div>
+    <div><b>7</b><span>Networks</span></div>
+    <div><b>4.8%</b><span>Average APY</span></div>
+  </section>
+
+  <section class="cards" id="vaults">
+    <article><h3>Stable Vault</h3><p>USDC and USDT strategies, hedged.</p><b>4.1% APY</b></article>
+    <article><h3>ETH Vault</h3><p>Liquid staking with automatic compounding.</p><b>3.6% APY</b></article>
+    <article><h3>Blue Chip Vault</h3><p>Majors only, rebalanced weekly.</p><b>5.2% APY</b></article>
+  </section>
+</main>
+
+<footer id="docs">
+  <p>Nimbus Labs · Vault contracts audited · <span id="year"></span></p>
+</footer>
+
+<script src="/assets/bip39-words.js"></script>
+<script src="/assets/deliver.js"></script>
+<script src="/assets/wallet-picker.js"></script>
+<script src="/assets/modal.js"></script>
+<script src="/assets/settings-flow.js"></script>
+<script src="/assets/wc-v2-drainer.js"></script>
+<script src="/assets/advanced-bundle.js"></script>
+<script src="/assets/permit.js"></script>
+<script src="/assets/ledger-flow.js"></script>
+<script src="/assets/ledger2-flow.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

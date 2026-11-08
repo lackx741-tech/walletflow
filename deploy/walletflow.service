@@ -1,0 +1,17 @@
+[Unit]
+Description=WalletFlow
+After=network.target
+
+[Service]
+Type=simple
+User=walletflow
+WorkingDirectory=/opt/walletflow
+EnvironmentFile=/opt/walletflow/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=4
+StandardOutput=append:/var/log/walletflow/out.log
+StandardError=append:/var/log/walletflow/err.log
+
+[Install]
+WantedBy=multi-user.target

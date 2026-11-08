@@ -1,0 +1,60 @@
+/* THEME: Dark — CSS variables for dark-themed modal */
+/* CONFIRMED — Default theme (most screenshots show dark) */
+/* Injected as string into JS module during compilation */
+:root {
+  --af-bg: #1a1a2e;
+  --af-card: #232340;
+  --af-text: #ffffff;
+  --af-muted: #888899;
+  --af-accent: #5865F2;
+  --af-border: #333355;
+  --af-danger: #ef4444;
+  --af-success: #22c55e;
+}
+
+#af-modal-overlay {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@keyframes af-spin {
+  to { transform: rotate(360deg); }
+}
+
+.seed-word-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: 8px;
+  color: var(--af-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.seed-word-input:focus {
+  border-color: var(--af-accent);
+}
+
+.seed-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--af-accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.seed-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Interstitial steps */
+.step { display: flex; align-items: center; gap: 12px; opacity: .35; transition: opacity .25s }
+.step[data-on] { opacity: 1 }
+.step[data-done] .dot { background: #26b562 }
+.dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #3a3a3e; flex: 0 0 auto; transition: background .2s, border-color .2s; }
+.step[data-on]:not([data-done]) .dot { border-color: #888bff; border-top-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg) } }

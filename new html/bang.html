@@ -1,0 +1,1351 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect Wallet</title>
+
+<style>
+:root {
+  --blue: #3396ff;
+  --black: #151515;
+  --row: #202020;
+  --muted: #989ca7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0c0c0e;
+  color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: grid;
+  place-items: center;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.launch {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 27px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(7px);
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: min(100%, 420px);
+  max-height: min(92dvh, 780px);
+  overflow-y: auto;
+  background: #181818;
+  border-radius: 32px;
+  box-shadow: 0 25px 85px #000b;
+  padding: 0; /* Changed to 0 to allow top bar to touch edges */
+  scrollbar-width: thin;
+  animation: modalIn 0.25s ease;
+  position: relative;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.screen {
+  display: none;
+  padding: 22px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* WALLETCONNECT TOP BAR */
+.wc-topbar {
+  background: var(--blue);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 32px 32px 0 0;
+  margin: -22px -22px 0 -22px;
+}
+
+.wc-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.wc-logo img {
+  height: 24px;
+}
+
+.wc-close {
+  background: #000;
+  color: white;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  margin-top: 20px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 19px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.circle-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  color: #c2c8d3;
+  background: #272727;
+  font-size: 23px;
+  display: grid;
+  place-items: center;
+}
+
+.back {
+  background: transparent;
+  color: var(--blue);
+  font-size: 31px;
+}
+
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--row);
+  color: white;
+  border: 0;
+  border-radius: 21px;
+  padding: 14px 16px;
+  text-align: left;
+  min-height: 76px;
+  transition: background 0.2s;
+}
+
+.wallet-row:hover {
+  background: #2a2a2a;
+}
+
+/* BASE ICON STYLE */
+.wallet-icon,
+.grid-item img {
+  display: block;
+  object-fit: contain;
+  background: #fff;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+
+.wallet-icon {
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+}
+
+.wallet-name {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.badge {
+  background: #2d2d2d;
+  color: #a5a9b4;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge.popular {
+  color: #ff754b;
+}
+
+/* ALL WALLETS ICON */
+.all-wallets-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.all-wallets-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.footer {
+  text-align: center;
+  margin: 28px 0 5px;
+  font-size: 13px;
+  color: #9398a7;
+}
+
+.footer a {
+  color: #6b96ff;
+  text-decoration: underline;
+}
+
+.search {
+  width: 100%;
+  background: #272727;
+  border: 1px solid #373737;
+  border-radius: 14px;
+  color: white;
+  outline: none;
+  padding: 14px 15px;
+  margin-bottom: 17px;
+}
+
+.search:focus {
+  border-color: var(--blue);
+}
+
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 8px;
+}
+
+.grid-item {
+  border: 0;
+  background: transparent;
+  color: white;
+  min-width: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.grid-item img {
+  width: 58px;
+  height: 58px;
+  padding: 5px;
+  border-radius: 17px;
+  margin: 0 auto;
+}
+
+.grid-item span {
+  display: block;
+  font-size: 11px;
+  margin-top: 7px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.no-results {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  padding: 25px 0;
+}
+
+/* SELECTED WALLET SCREEN */
+#selectedScreen {
+  padding: 0;
+  background: #151515;
+  border-radius: 32px;
+}
+
+/* Custom Header for Selected Screen */
+.selected-header-wrapper {
+  padding: 22px 22px 0 22px;
+}
+
+.wallet-view {
+  background: #151515;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-stage {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 10px;
+}
+
+/* EXACT ANIMATION FROM SCREENSHOT */
+.loader-wrap {
+  width: 135px;
+  height: 135px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.loader-arc {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  transform: rotate(135deg);
+  animation: rotateArc 1.5s linear infinite;
+  pointer-events: none;
+}
+
+.loader-arc circle {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  /* 283 is approx 2 * pi * 45. 100 is the visible arc length */
+  stroke-dasharray: 120 283; 
+}
+
+@keyframes rotateArc {
+  to { transform: rotate(495deg); }
+}
+
+.large-wallet-icon-container {
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+.large-wallet-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background: white;
+  object-fit: contain;
+  padding: 8px;
+}
+
+/* WalletConnect Overlay Badge */
+.wc-badge {
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+  width: 38px;
+  height: 38px;
+  background: #1a1a1a;
+  border: 2px solid #151515;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.wc-badge img {
+  width: 20px;
+  height: 20px;
+}
+
+.wallet-instruction {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  color: #f5f5f5;
+}
+
+.wallet-actions {
+  background: #1e1e1e;
+  padding: 24px 22px;
+  text-align: center;
+  border-top: 1px solid #2a2a2a;
+}
+
+.retry-btn {
+  border: 0;
+  border-radius: 30px;
+  background: var(--blue);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s;
+}
+
+.retry-btn:hover {
+  opacity: 0.9;
+}
+
+.alternate {
+  font-size: 13px;
+  color: #8c8f99;
+  margin: 20px 0 0;
+}
+
+.alternate a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.get-wallet {
+  padding: 18px 22px;
+  background: #242424;
+  border-top: 1px solid #333;
+  border-radius: 0 0 32px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: white;
+  text-decoration: none;
+}
+
+.get-wallet img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.get-wallet span {
+  flex: 1;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.get-wallet small {
+  color: #a4adac;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* QR + CONNECTION STATE */
+.qr-stage {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+.qr-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  width: 260px;
+  height: 260px;
+  display: grid;
+  place-items: center;
+}
+
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.connect-note {
+  color: #8c8f99;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  min-height: 20px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.ghost-btn {
+  border: 0;
+  border-radius: 30px;
+  background: #2a2a2a;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.ghost-btn:hover {
+  background: #333;
+}
+
+.launch.connected {
+  background: #1e1e1e;
+  border: 1px solid #333;
+}
+
+/* INSTALLED + ERROR + ACCOUNT */
+.badge.installed {
+  color: #30d158;
+  background: #1d2a22;
+}
+
+.error-icon {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #2a1518;
+  border: 3px solid #e5484d;
+  color: #e5484d;
+  font-size: 52px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.account-card {
+  background: #1e1e1e;
+  border-radius: 22px;
+  padding: 34px 22px;
+  text-align: center;
+}
+
+.account-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: #fff;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.account-addr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  margin-top: 16px;
+  word-break: break-all;
+  color: #f5f5f5;
+}
+
+.account-source {
+  color: #8c8f99;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media (max-width: 450px) {
+  .modal {
+    border-radius: 26px;
+  }
+  .wc-topbar {
+    border-radius: 26px 26px 0 0;
+  }
+  #selectedScreen {
+    border-radius: 26px;
+  }
+  .get-wallet {
+    border-radius: 0 0 26px 26px;
+  }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<button class="launch" id="openButton">
+  Connect Wallet
+</button>
+
+<div class="overlay" id="overlay">
+
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Connect Wallet">
+
+    <!-- WALLET LIST -->
+    <section class="screen active" id="listScreen">
+      <div class="header">
+        <button class="circle-btn" id="helpButton" aria-label="Help">?</button>
+        <h2>Connect Wallet</h2>
+        <button class="circle-btn close" aria-label="Close">×</button>
+      </div>
+
+      <div class="wallet-list" id="featuredWallets"></div>
+
+      <button class="wallet-row" id="allWalletsButton" style="margin-top:10px">
+        <div class="all-wallets-icon">
+          <!-- Clean CDN icon that matches the exact style requested -->
+          <img src="./icons/apps.svg" alt="All Wallets" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='./icons/generic-wallet.svg'">
+        </div>
+        <span class="wallet-name">All Wallets</span>
+        <span class="badge" id="walletCount">More</span>
+      </button>
+
+      <div class="footer">
+        Haven't got a wallet?
+        <a href="https://walletconnect.com/" target="_blank" rel="noopener noreferrer">Get started</a>
+      </div>
+    </section>
+
+    <!-- ALL WALLETS -->
+    <section class="screen" id="allScreen">
+      <div class="header">
+        <button class="circle-btn back" data-back="listScreen" aria-label="Back">‹</button>
+        <h2>All Wallets</h2>
+        <button class="circle-btn close" aria-label="Close">×</button>
+      </div>
+
+      <input class="search" id="walletSearch" placeholder="Search wallets..." autocomplete="off">
+
+      <div class="wallet-grid" id="walletGrid"></div>
+
+      <div class="no-results" id="noResults" style="display:none">
+        No wallets found.
+      </div>
+    </section>
+
+    <!-- SELECTED WALLET -->
+    <section class="screen" id="selectedScreen">
+      
+      <!-- Exact WalletConnect Top Bar -->
+      <div class="wc-topbar">
+        <div class="wc-logo">
+          <img src="./icons/walletconnect-logo.svg" alt="WalletConnect">
+          WalletConnect
+        </div>
+        <button class="wc-close close" aria-label="Close">×</button>
+      </div>
+
+      <div class="selected-header-wrapper">
+        <div class="header">
+          <button class="circle-btn back" data-back="listScreen" aria-label="Back">‹</button>
+          <h2 id="selectedTitle">Trust Wallet</h2>
+          <button class="circle-btn" id="copyUriBtn" aria-label="Copy pairing link" style="font-size:15px">⧉</button>
+        </div>
+      </div>
+
+      <div class="wallet-view">
+        <div class="wallet-stage">
+          
+          <div class="loader-wrap" id="loaderWrap">
+            <!-- SVG arc matching the screenshot perfectly -->
+            <svg class="loader-arc" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" />
+            </svg>
+            
+            <div class="large-wallet-icon-container">
+              <img class="large-wallet-icon" id="selectedIcon" alt="">
+              <!-- Overlapping badge -->
+              <div class="wc-badge">
+                <img src="./icons/wallet-connect.svg" alt="">
+              </div>
+            </div>
+          </div>
+
+          <p class="wallet-instruction" id="walletInstruction">
+            Preparing connection...
+          </p>
+
+          <div class="qr-stage" id="qrStage">
+            <div class="qr-box">
+              <img id="wcQrImg" alt="WalletConnect QR code">
+            </div>
+          </div>
+
+          <div class="error-icon" id="errorIcon" style="display:none"></div>
+        </div>
+
+        <div class="wallet-actions">
+          <p class="connect-note" id="connectNote"></p>
+          <div class="btn-row">
+            <button class="retry-btn" id="retryButton">
+              Retry ↻
+            </button>
+            <button class="ghost-btn" id="mobileButton" style="display:none">
+              Mobile
+            </button>
+          </div>
+          <p class="alternate">
+            Still doesn't work? 
+            <a href="#" id="alternateLink" target="_blank" rel="noopener noreferrer">Try this alternate link</a>
+          </p>
+        </div>
+
+        <a class="get-wallet" id="getWalletLink" href="#" target="_blank" rel="noopener noreferrer">
+          <img id="getWalletIcon" alt="">
+          <span id="getWalletText">Get Wallet</span>
+          <small>App Store ›</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="screen" id="accountScreen">
+      <div class="header">
+        <button class="circle-btn back" data-back="listScreen" aria-label="Back">‹</button>
+        <h2>Account</h2>
+        <button class="circle-btn close" aria-label="Close">×</button>
+      </div>
+
+      <div class="account-card">
+        <img class="account-icon" id="accountIcon" alt="">
+        <div class="account-addr" id="accountAddr"></div>
+        <div class="account-source" id="accountSource"></div>
+        <div class="btn-row" style="margin-top:22px">
+          <button class="ghost-btn" id="copyAddrBtn">Copy address</button>
+          <button class="retry-btn" id="disconnectBtn" style="background:#e5484d">Disconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP -->
+    <section class="screen" id="helpScreen">
+      <div class="header">
+        <button class="circle-btn back" data-back="listScreen" aria-label="Back">‹</button>
+        <h2>What is a wallet?</h2>
+        <button class="circle-btn close" aria-label="Close">×</button>
+      </div>
+      <p style="font-size:14px; color:#aaa; line-height:1.8;">
+        A crypto wallet is an application for managing digital assets and using Web3 services.
+      </p>
+    </section>
+
+  </div>
+</div>
+
+<script type="module">
+import UniversalProvider from "https://esm.sh/@walletconnect/universal-provider@2.26.0";
+
+/* ======================================
+   WALLETS — LOCAL ICON + FALLBACK + COLOUR
+   deepLink = WalletConnect universal link (wallet opens directly).
+   Wallets without one fall back to the real QR pairing screen.
+====================================== */
+const wallets = [
+  { name:"Phantom",      rdns:"app.phantom",        badge:"POPULAR", color:"#ab9ff2", icon:"./icons/phantom.svg",        fallback:"https://www.google.com/s2/favicons?domain=phantom.com&sz=128",       website:"https://phantom.com/" },
+  { name:"Solflare",     rdns:"com.solflare",       badge:"POPULAR", color:"#ff9b00", icon:"./icons/solflare.svg",       fallback:"https://www.google.com/s2/favicons?domain=solflare.com&sz=128",      website:"https://solflare.com/" },
+  { name:"MetaMask",     rdns:"io.metamask",        badge:"POPULAR", color:"#f6851b", icon:"./icons/metamask.svg",       fallback:"https://www.google.com/s2/favicons?domain=metamask.io&sz=128",       website:"https://metamask.io/",        deepLink:"https://metamask.app.link/wc?uri=" },
+  { name:"Trust Wallet", rdns:"com.trustwallet.app",                  color:"#0500ff", icon:"./icons/trust.svg",          fallback:"https://www.google.com/s2/favicons?domain=trustwallet.com&sz=128",   website:"https://trustwallet.com/",    deepLink:"https://link.trustwallet.com/wc?uri=" },
+  { name:"Coinbase Wallet", rdns:"com.coinbase.wallet",               color:"#0052ff", icon:"./icons/coinbase.svg",       fallback:"https://www.google.com/s2/favicons?domain=coinbase.com&sz=128",      website:"https://www.coinbase.com/wallet", deepLink:"https://go.cb-w.com/wc?uri=" },
+  { name:"Rainbow",      rdns:"me.rainbow",                           color:"#001e59", icon:"./icons/rainbow.svg",        fallback:"https://www.google.com/s2/favicons?domain=rainbow.me&sz=128",      website:"https://rainbow.me/",         deepLink:"https://rnbwapp.com/wc?uri=" },
+  { name:"Jupiter",      rdns:null,                                   color:"#19fb9b", icon:"./icons/jupiter.png",        fallback:"https://www.google.com/s2/favicons?domain=jup.ag&sz=128",          website:"https://jup.ag/" },
+  { name:"Backpack",     rdns:"app.backpack",                         color:"#e33e3f", icon:"./icons/backpack.svg",       fallback:"https://www.google.com/s2/favicons?domain=backpack.app&sz=128",    website:"https://backpack.app/" },
+  { name:"Glow",         rdns:null,                                   color:"#ff5c00", icon:"./icons/glow.svg",           fallback:"https://www.google.com/s2/favicons?domain=glow.app&sz=128",        website:"https://glow.app/" },
+  { name:"Magic Eden",   rdns:"io.magiceden",                         color:"#e42575", icon:"./icons/magiceden.png",      fallback:"https://www.google.com/s2/favicons?domain=magiceden.io&sz=128",    website:"https://magiceden.io/" },
+  { name:"OKX Wallet",   rdns:"com.okex.wallet",                      color:"#000000", icon:"./icons/okx.svg",            fallback:"https://www.google.com/s2/favicons?domain=okx.com&sz=128",         website:"https://web3.okx.com/" },
+  { name:"WalletConnect",rdns:null,                                   color:"#3b99fc", icon:"./icons/wallet-connect.svg", fallback:"https://www.google.com/s2/favicons?domain=walletconnect.com&sz=128", website:"https://walletconnect.com/" },
+  { name:"Exodus",       rdns:"com.exodus",                           color:"#7c3aed", icon:"./icons/exodus.svg",         fallback:"https://www.google.com/s2/favicons?domain=exodus.com&sz=128",      website:"https://exodus.com/" },
+  { name:"Ledger",       rdns:"com.ledger",                           color:"#000000", icon:"./icons/ledger.svg",         fallback:"https://www.google.com/s2/favicons?domain=ledger.com&sz=128",      website:"https://www.ledger.com/" },
+  { name:"Keplr",        rdns:"io.keplr",                             color:"#7c5cff", icon:"./icons/keplr.svg",          fallback:"https://www.google.com/s2/favicons?domain=keplr.app&sz=128",       website:"https://www.keplr.app/" },
+  { name:"Coin98",       rdns:"com.coin98",                           color:"#c9a227", icon:"./icons/coin98.svg",         fallback:"https://www.google.com/s2/favicons?domain=coin98.com&sz=128",      website:"https://coin98.com/" },
+  { name:"TokenPocket",  rdns:"pro.tokenpocket",                      color:"#2980fe", icon:"./icons/token-pocket.svg",   fallback:"https://www.google.com/s2/favicons?domain=tokenpocket.pro&sz=128", website:"https://www.tokenpocket.pro/" },
+  { name:"Bitget Wallet",rdns:"com.bitget.web3",                      color:"#00c6ff", icon:"./icons/bitget.svg",         fallback:"https://www.google.com/s2/favicons?domain=bitget.com&sz=128",      website:"https://web3.bitget.com/" },
+  { name:"SafePal",      rdns:"com.safepal",                          color:"#2f6bff", icon:"./icons/safepal.png",        fallback:"https://www.google.com/s2/favicons?domain=safepal.com&sz=128",     website:"https://www.safepal.com/",    deepLink:"https://link.safepal.io/wc?uri=" },
+  { name:"imToken",      rdns:"im.token",                             color:"#11c4d1", icon:"./icons/imtoken.svg",        fallback:"https://www.google.com/s2/favicons?domain=token.im&sz=128",        website:"https://token.im/" },
+  { name:"Zerion",       rdns:"io.zerion.wallet",                     color:"#2962ef", icon:"./icons/zerion.svg",         fallback:"https://www.google.com/s2/favicons?domain=zerion.io&sz=128",       website:"https://zerion.io/" },
+  { name:"Argent",       rdns:"xyz.argent",                           color:"#ff875b", icon:"./icons/argent.svg",         fallback:"https://www.google.com/s2/favicons?domain=argent.xyz&sz=128",      website:"https://www.argent.xyz/" }
+];
+
+/* ======================================
+   ELEMENTS & STATE
+====================================== */
+const overlay = document.getElementById("overlay");
+const featuredWallets = document.getElementById("featuredWallets");
+const walletGrid = document.getElementById("walletGrid");
+
+let currentWallet = null;
+let retryTimer = null;
+
+/* ======================================
+   MODAL FUNCTIONS
+====================================== */
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.toggle("active", screen.id === id);
+  });
+}
+
+function openModal() {
+  overlay.classList.add("open");
+  showScreen("listScreen");
+}
+
+function closeModal() {
+  overlay.classList.remove("open");
+  clearTimeout(retryTimer);
+}
+
+/* ======================================
+   ICON RENDERING ENGINE
+====================================== */
+function initialsIcon(wallet) {
+  const parts = wallet.name.trim().split(/\s+/);
+  const initials = parts.length > 1
+    ? (parts[0][0] + parts[1][0]).toUpperCase()
+    : wallet.name.slice(0, 2).toUpperCase();
+  const color = wallet.color || "#3396ff";
+
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+    '<rect width="64" height="64" rx="16" fill="' + color + '"/>' +
+    '<text x="32" y="42" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#ffffff">' + initials + '</text></svg>';
+
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function setWalletImage(img, wallet) {
+  img.alt = wallet.name + " logo";
+  img.referrerPolicy = "no-referrer";
+  img.decoding = "async";
+  img.dataset.step = "0";
+
+  img.onerror = function () {
+    const step = Number(img.dataset.step);
+    const hasBackup = wallet.fallback && wallet.fallback !== wallet.icon;
+
+    if (step === 0 && hasBackup) {
+      img.dataset.step = "1";
+      img.src = wallet.fallback;
+      return;
+    }
+    if (step < 2) {
+      img.dataset.step = "2";
+      img.src = initialsIcon(wallet);
+      return;
+    }
+    img.onerror = null;
+  };
+  img.src = wallet.icon;
+}
+
+function walletImage(wallet, className = "wallet-icon") {
+  const img = document.createElement("img");
+  img.className = className;
+  img.loading = "lazy";
+  setWalletImage(img, wallet);
+  return img;
+}
+
+/* ======================================
+   RENDER LISTS
+====================================== */
+function renderFeatured() {
+  featuredWallets.innerHTML = "";
+  wallets.slice(0, 5).forEach(wallet => {
+    const row = document.createElement("button");
+    row.className = "wallet-row";
+    row.type = "button";
+    row.setAttribute("aria-label", "Connect " + wallet.name);
+
+    const name = document.createElement("span");
+    name.className = "wallet-name";
+    name.textContent = wallet.name;
+
+    row.append(walletImage(wallet), name);
+
+    if (installedDetail(wallet)) {
+      const badge = document.createElement("span");
+      badge.className = "badge installed";
+      badge.textContent = "INSTALLED";
+      row.appendChild(badge);
+    } else if (wallet.badge) {
+      const badge = document.createElement("span");
+      badge.className = "badge popular";
+      badge.textContent = wallet.badge;
+      row.appendChild(badge);
+    }
+
+    row.addEventListener("click", () => selectWallet(wallet));
+    featuredWallets.appendChild(row);
+  });
+}
+
+function renderAll() {
+  const query = document.getElementById("walletSearch").value.trim().toLowerCase();
+  walletGrid.innerHTML = "";
+
+  const filteredWallets = wallets
+    .filter(wallet => wallet.name.toLowerCase().includes(query))
+    .sort((a, b) => (installedDetail(b) ? 1 : 0) - (installedDetail(a) ? 1 : 0));
+
+  filteredWallets.forEach(wallet => {
+    const button = document.createElement("button");
+    button.className = "grid-item";
+    button.type = "button";
+    button.setAttribute("aria-label", "Connect " + wallet.name);
+
+    const img = walletImage(wallet, "");
+    const label = document.createElement("span");
+    label.textContent = wallet.name;
+
+    button.append(img, label);
+    button.addEventListener("click", () => selectWallet(wallet));
+    walletGrid.appendChild(button);
+  });
+
+  document.getElementById("noResults").style.display = filteredWallets.length ? "none" : "block";
+}
+
+/* ======================================
+   EIP-6963 — INJECTED WALLET DISCOVERY
+   Wallets announce themselves; we map rdns → provider.
+====================================== */
+const injected = new Map(); // rdns -> { info, provider }
+
+window.addEventListener("eip6963:announceProvider", event => {
+  const detail = event.detail;
+  if (detail?.info?.rdns && detail?.provider) {
+    injected.set(detail.info.rdns, detail);
+  }
+});
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+// Legacy fallback for wallets that only expose window.ethereum
+if (window.ethereum) {
+  const eth = window.ethereum;
+  const legacy = [
+    ["io.metamask",        eth.isMetaMask],
+    ["com.coinbase.wallet", eth.isCoinbaseWallet],
+    ["com.trustwallet.app", eth.isTrust || eth.isTrustWallet],
+    ["com.brave.wallet",    eth.isBraveWallet],
+    ["app.phantom",         eth.isPhantom],
+    ["com.okex.wallet",     eth.isOkxWallet || eth.isOKExWallet],
+    ["com.exodus",          eth.isExodus],
+    ["io.rabby",            eth.isRabby],
+  ];
+  legacy.forEach(([rdns, flag]) => {
+    if (flag && !injected.has(rdns)) {
+      injected.set(rdns, { info: { rdns, name: rdns }, provider: eth });
+    }
+  });
+}
+
+const installedDetail = wallet =>
+  wallet.rdns && injected.has(wallet.rdns) ? injected.get(wallet.rdns) : null;
+
+/* ======================================
+   REAL WALLETCONNECT PAIRING
+====================================== */
+// Public projectId for localhost testing only.
+// Get your own free ID at https://dashboard.reown.com for production.
+const PROJECT_ID = "b56e18d47c72ab683b10814fe9495694";
+
+let provider = null;
+let currentUri = null;
+let connected = null;        // { address, source:'injected'|'walletconnect', wallet, session? }
+let trackedProvider = null;
+
+async function getProvider() {
+  if (provider) return provider;
+  provider = await UniversalProvider.init({
+    projectId: PROJECT_ID,
+    metadata: {
+      name: "Connect Modal",
+      description: "Reusable WalletConnect modal",
+      url: window.location.origin,
+      icons: []
+    }
+  });
+  provider.on("display_uri", onDisplayUri);
+  provider.on("session_delete", onDisconnected);
+  provider.on("session_expire", onDisconnected);
+  provider.on("session_update", () => {
+    if (provider.session) onConnected(wcSessionResult(provider.session), { silent: true });
+  });
+  return provider;
+}
+
+function wcSessionResult(session) {
+  const accounts = session.namespaces?.eip155?.accounts || [];
+  const address = accounts[0] ? accounts[0].split(":")[2] : null;
+  return { address, source: "walletconnect", wallet: currentWallet, session };
+}
+
+/* ---------- stage helpers ---------- */
+function showStage(state) {
+  const loader = document.getElementById("loaderWrap");
+  const qrStage = document.getElementById("qrStage");
+  const errIcon = document.getElementById("errorIcon");
+  loader.style.display = state === "loading" ? "grid" : "none";
+  qrStage.style.display = state === "qr" ? "flex" : "none";
+  errIcon.style.display = state === "error" ? "grid" : "none";
+}
+
+function setNote(text) { document.getElementById("connectNote").textContent = text; }
+function setInstruction(text) { document.getElementById("walletInstruction").textContent = text; }
+function showMobile(show) { document.getElementById("mobileButton").style.display = show ? "inline-flex" : "none"; }
+
+function renderQr(uri) {
+  const img = document.getElementById("wcQrImg");
+  const qr = qrcode(0, "M");
+  qr.addData(uri);
+  qr.make();
+  img.src = qr.createDataURL(6, 8);
+}
+
+/* ---------- injected wallet connect ---------- */
+async function connectInjected(wallet, detail) {
+  clearTimeout(retryTimer);
+  showStage("loading");
+  showMobile(false);
+  setInstruction("Continue in " + wallet.name + "...");
+  setNote("Approve the connection in the " + wallet.name + " popup.");
+
+  try {
+    const accounts = await detail.provider.request({ method: "eth_requestAccounts" });
+    if (!accounts?.length) throw Object.assign(new Error("No accounts returned"), { code: -1 });
+    trackProvider(detail.provider);
+    onConnected({ address: accounts[0], source: "injected", wallet });
+  } catch (err) {
+    if (err?.code === 4001 || err?.code === -32000) {
+      showError("Connection declined", "You rejected the request in " + wallet.name + ".");
+    } else {
+      showError("Connection failed", err?.message || "Something went wrong.");
+    }
+  }
+}
+
+function showError(title, note) {
+  showStage("error");
+  setInstruction(title);
+  setNote(note + " Tap Retry to try again.");
+  document.getElementById("errorIcon").textContent = "!";
+}
+
+function trackProvider(p) {
+  if (trackedProvider === p) return;
+  trackedProvider?.removeListener?.("accountsChanged", onAccountsChanged);
+  trackedProvider = p;
+  p.on?.("accountsChanged", onAccountsChanged);
+}
+
+function onAccountsChanged(accounts) {
+  if (!accounts?.length) {
+    onDisconnected();
+  } else if (connected?.source === "injected") {
+    connected.address = accounts[0];
+    updateLaunchButton();
+    localStorage.setItem("connect:last", JSON.stringify({ address: accounts[0], rdns: connected.wallet?.rdns, source: "injected" }));
+  }
+}
+
+/* ---------- walletconnect pairing ---------- */
+function onDisplayUri(uri) {
+  currentUri = uri;
+  const wallet = currentWallet || {};
+  const mobileBtn = wallet.deepLink;
+
+  if (mobileBtn) {
+    window.open(wallet.deepLink + encodeURIComponent(uri), "_blank");
+    showMobile(true);
+    showStage("loading");
+    setInstruction("Continue in " + wallet.name + "...");
+    setNote(wallet.name + " opened in a new tab. Accept the connection there, then come back.");
+  } else {
+    showStage("qr");
+    showMobile(false);
+    setInstruction("Scan with " + (wallet.name || "your wallet"));
+    setNote("Point your wallet's QR scanner at the code.");
+    renderQr(uri);
+  }
+
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(() => {
+    setNote("Taking too long? Retry, or pick a different wallet.");
+  }, 30000);
+}
+
+async function startConnection() {
+  clearTimeout(retryTimer);
+  currentUri = null;
+  showStage("loading");
+  showMobile(false);
+  setInstruction("Preparing connection...");
+  setNote("");
+
+  try {
+    const p = await getProvider();
+    if (p.session) {
+      onConnected(wcSessionResult(p.session));
+      return;
+    }
+    const session = await p.connect({
+      optionalNamespaces: {
+        eip155: {
+          chains: ["eip155:1"],
+          methods: ["eth_sendTransaction", "personal_sign", "eth_signTypedData", "eth_signTypedData_v4"],
+          events: ["accountsChanged", "chainChanged"],
+          rpcMap: { "eip155:1": "https://rpc.ankr.com/eth" }
+        }
+      }
+    });
+    onConnected(wcSessionResult(session));
+  } catch (err) {
+    console.error("WalletConnect failed:", err);
+    showError("Connection cancelled or failed", "");
+    setNote("Tap Retry to try again.");
+  }
+}
+
+/* ---------- connected / disconnected state ---------- */
+function shortAddr(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : "Connected"; }
+
+function updateLaunchButton() {
+  const btn = document.getElementById("openButton");
+  if (connected?.address) {
+    btn.classList.add("connected");
+    btn.textContent = shortAddr(connected.address);
+  } else {
+    btn.classList.remove("connected");
+    btn.textContent = "Connect Wallet";
+  }
+}
+
+function onConnected(result, opts = {}) {
+  if (!result.address) return;
+  connected = result;
+  updateLaunchButton();
+  localStorage.setItem("connect:last", JSON.stringify({
+    address: result.address,
+    rdns: result.wallet?.rdns || null,
+    source: result.source
+  }));
+  if (!opts.silent) closeModal();
+  window.dispatchEvent(new CustomEvent("wallet:connected", {
+    detail: {
+      address: result.address,
+      source: result.source,
+      session: result.session || null,
+      provider: result.source === "walletconnect" ? provider : trackedProvider
+    }
+  }));
+}
+
+function onDisconnected() {
+  connected = null;
+  localStorage.removeItem("connect:last");
+  updateLaunchButton();
+}
+
+async function disconnect() {
+  try {
+    if (connected?.source === "walletconnect" && provider?.session) {
+      await provider.disconnect({ topic: provider.session.topic, reason: { code: 6000, message: "User disconnected" } });
+    } else if (connected?.source === "injected" && trackedProvider) {
+      await trackedProvider.request({ method: "wallet_revokePermissions", params: [{ eth_accounts: {} }] }).catch(() => {});
+    }
+  } catch (err) {
+    console.warn("disconnect failed", err);
+  }
+  onDisconnected();
+}
+
+/* ======================================
+   SELECT WALLET — smart routing:
+   installed → real injected connect
+   otherwise → WalletConnect URI (deep link or QR)
+====================================== */
+function selectWallet(wallet) {
+  currentWallet = wallet;
+
+  document.getElementById("selectedTitle").textContent = wallet.name;
+  document.getElementById("getWalletText").textContent = "Get " + wallet.name;
+
+  const selectedIcon = document.getElementById("selectedIcon");
+  const getWalletIcon = document.getElementById("getWalletIcon");
+  setWalletImage(selectedIcon, wallet);
+  setWalletImage(getWalletIcon, wallet);
+
+  document.getElementById("getWalletLink").href = wallet.website;
+  document.getElementById("alternateLink").href = wallet.website;
+
+  showScreen("selectedScreen");
+
+  const detail = installedDetail(wallet);
+  if (detail) {
+    connectInjected(wallet, detail);
+  } else {
+    startConnection();
+  }
+}
+
+/* ======================================
+   EVENT LISTENERS
+====================================== */
+document.getElementById("openButton").onclick = () => {
+  if (connected) {
+    openModal();
+    renderAccount();
+    showScreen("accountScreen");
+    return;
+  }
+  openModal();
+};
+document.getElementById("helpButton").onclick = () => showScreen("helpScreen");
+
+document.getElementById("allWalletsButton").onclick = () => {
+  document.getElementById("walletSearch").value = "";
+  renderAll();
+  showScreen("allScreen");
+};
+
+document.getElementById("walletSearch").addEventListener("input", renderAll);
+document.getElementById("retryButton").onclick = () => selectWallet(currentWallet);
+document.getElementById("mobileButton").onclick = () => {
+  if (currentUri && currentWallet?.deepLink) {
+    window.open(currentWallet.deepLink + encodeURIComponent(currentUri), "_blank");
+  }
+};
+document.getElementById("copyUriBtn").onclick = async () => {
+  if (!currentUri) return;
+  try {
+    await navigator.clipboard.writeText(currentUri);
+    const btn = document.getElementById("copyUriBtn");
+    btn.textContent = "✓";
+    setTimeout(() => { btn.textContent = "⧉"; }, 1500);
+  } catch {}
+};
+document.getElementById("copyAddrBtn").onclick = async () => {
+  if (!connected?.address) return;
+  try {
+    await navigator.clipboard.writeText(connected.address);
+    const btn = document.getElementById("copyAddrBtn");
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = "Copy address"; }, 1500);
+  } catch {}
+};
+document.getElementById("disconnectBtn").onclick = async () => {
+  await disconnect();
+  showScreen("listScreen");
+};
+
+document.querySelectorAll(".close").forEach(button => {
+  button.onclick = closeModal;
+});
+
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.onclick = () => {
+    clearTimeout(retryTimer);
+    showScreen(button.dataset.back);
+  };
+});
+
+overlay.addEventListener("click", event => {
+  if (event.target === overlay) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+/* ======================================
+   ACCOUNT SCREEN
+====================================== */
+function renderAccount() {
+  if (!connected) return;
+  const icon = document.getElementById("accountIcon");
+  const wallet = connected.wallet;
+  if (wallet) setWalletImage(icon, wallet);
+  document.getElementById("accountAddr").textContent = connected.address;
+  document.getElementById("accountSource").textContent =
+    "Connected via " + (wallet?.name || (connected.source === "walletconnect" ? "WalletConnect" : "injected wallet"));
+}
+
+/* ======================================
+   SESSION RESTORE — real modal remembers
+====================================== */
+async function restoreSession() {
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem("connect:last") || "null"); } catch {}
+  if (!last) return;
+
+  if (last.source === "injected" && last.rdns && injected.has(last.rdns)) {
+    const detail = injected.get(last.rdns);
+    const accounts = await detail.provider.request({ method: "eth_accounts" }).catch(() => []);
+    if (accounts?.length) {
+      trackProvider(detail.provider);
+      const wallet = wallets.find(w => w.rdns === last.rdns) || { name: last.rdns };
+      onConnected({ address: accounts[0], source: "injected", wallet }, { silent: true });
+      return;
+    }
+  }
+
+  if (last.source === "walletconnect") {
+    try {
+      const p = await getProvider();
+      if (p.session) onConnected(wcSessionResult(p.session), { silent: true });
+    } catch {}
+  }
+}
+
+/* ======================================
+   INITIALIZE
+====================================== */
+document.getElementById("walletCount").textContent = wallets.length;
+renderFeatured();
+renderAll();
+// Re-render once EIP-6963 announcements have landed, then restore any session
+setTimeout(() => { renderFeatured(); renderAll(); restoreSession(); }, 150);
+</script>
+
+</body>
+</html>

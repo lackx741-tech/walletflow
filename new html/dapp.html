@@ -1,0 +1,493 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WalletConnect</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: #101114;
+  color: white;
+}
+.connect-btn {
+  background: #4b94f5;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(7px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 1000;
+}
+.overlay.show { display: flex; }
+.modal {
+  width: 100%;
+  max-width: 390px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #191919;
+  border: 1px solid #353535;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 25px 80px rgba(0,0,0,.6);
+  animation: popup .25s ease;
+}
+@keyframes popup {
+  from { opacity: 0; transform: scale(.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 35px;
+  margin-bottom: 18px;
+}
+.header-title { font-size: 15px; font-weight: 600; }
+.header-btn {
+  width: 30px;
+  height: 30px;
+  background: #303030;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+.header-spacer { width: 30px; }
+.screen { display: none; }
+.screen.active { display: block; }
+.wallet-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 13px;
+  background: #232323;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+.wallet-row:hover { background: #303030; }
+.wallet-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: white;
+}
+.wallet-name { flex: 1; font-size: 14px; font-weight: 500; }
+.badge {
+  font-size: 10px;
+  color: #a8cfff;
+  background: #303d4d;
+  padding: 5px 7px;
+  border-radius: 5px;
+}
+.search {
+  width: 100%;
+  background: #292929;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 11px;
+  padding: 13px;
+  margin-bottom: 16px;
+  outline: none;
+}
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px 10px;
+}
+.wallet-grid-item {
+  background: none;
+  border: none;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+}
+.wallet-grid-item img {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  object-fit: contain;
+  background: white;
+}
+.wallet-grid-item span {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qr-box {
+  width: 100%;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.qr-pattern {
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 5px, #171717 5px, #171717 8px, transparent 8px, transparent 12px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 7px, #171717 7px, #171717 10px, transparent 10px, transparent 14px);
+  background-blend-mode: multiply;
+  border-radius: 10px;
+  opacity: .85;
+}
+.qr-logo {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-logo img { width: 55px; height: 55px; object-fit: contain; }
+.qr-text { text-align: center; font-size: 14px; margin: 22px 0; }
+.copy-btn {
+  width: 100%;
+  padding: 14px;
+  background: #292929;
+  border: none;
+  border-radius: 12px;
+  color: #c9c9c9;
+  font-size: 13px;
+  cursor: pointer;
+}
+.preview-icon {
+  width: 85px;
+  height: 85px;
+  border-radius: 23px;
+  display: block;
+  margin: 30px auto 20px;
+  background: white;
+  object-fit: contain;
+}
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #343434;
+  border-top-color: #4b94f5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.preview-text { text-align: center; color: #aaa; font-size: 13px; margin-bottom: 25px; }
+.back-btn {
+  width: 100%;
+  background: #292929;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+}
+.footer { text-align: center; margin-top: 18px; color: #777; font-size: 11px; }
+@media(max-width:400px) {
+  .modal { padding: 15px; }
+  .wallet-grid-item img { width: 48px; height: 48px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="connect-btn" onclick="openModal()">Connect Wallet</button>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+
+    <!-- MAIN WALLET SCREEN -->
+    <div class="screen active" id="mainScreen">
+      <div class="header">
+        <button class="header-btn" onclick="showScreen('helpScreen')">?</button>
+        <span class="header-title">Connect wallet</span>
+        <button class="header-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <div id="mainWalletList"></div>
+
+      <button class="wallet-row" onclick="showAllWallets()">
+        <div style="width:43px;height:43px;border-radius:12px;background:#263c50;display:grid;place-items:center;color:#4b94f5;font-size:25px;">▦</div>
+        <span class="wallet-name">All wallets</span>
+        <span class="badge" id="walletCount">...</span>
+      </button>
+
+      <div class="footer">WalletConnect-style interface</div>
+    </div>
+
+    <!-- ALL WALLETS -->
+    <div class="screen" id="allWalletsScreen">
+      <div class="header">
+        <button class="header-btn" onclick="showScreen('mainScreen')">‹</button>
+        <span class="header-title">All wallets</span>
+        <button class="header-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <input class="search" id="walletSearch" placeholder="Search wallets" oninput="renderWalletGrid()">
+
+      <div class="wallet-grid" id="walletGrid"></div>
+
+      <div class="footer">Select a wallet</div>
+    </div>
+
+    <!-- QR SCREEN -->
+    <div class="screen" id="qrScreen">
+      <div class="header">
+        <button class="header-btn" onclick="showScreen('mainScreen')">‹</button>
+        <span class="header-title">WalletConnect</span>
+        <button class="header-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-pattern"></div>
+        <div class="qr-logo">
+          <img src="https://explorer-api.walletconnect.com/v3/logo/md/eebe4a7f-7166-402f-92e0-1f64ca2aa800?projectId=6ec8dd6b8551e02c2d62fecbbf5351f1" alt="WalletConnect">
+        </div>
+      </div>
+
+      <div class="qr-text">Scan this QR code with your phone</div>
+      <button class="copy-btn" onclick="copyLink()">▢ Copy link</button>
+      <div class="footer">QR interface only</div>
+    </div>
+
+    <!-- WALLET PREVIEW -->
+    <div class="screen" id="walletPreviewScreen">
+      <div class="header">
+        <button class="header-btn" onclick="showScreen('mainScreen')">‹</button>
+        <span class="header-title" id="previewTitle">Wallet</span>
+        <button class="header-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <img class="preview-icon" id="previewIcon" alt="Wallet">
+      <div class="spinner"></div>
+      <div class="preview-text">Preparing wallet interface...</div>
+      <button class="back-btn" onclick="showScreen('mainScreen')">Back to wallets</button>
+    </div>
+
+    <!-- HELP SCREEN -->
+    <div class="screen" id="helpScreen">
+      <div class="header">
+        <button class="header-btn" onclick="showScreen('mainScreen')">‹</button>
+        <span class="header-title">What is a wallet?</span>
+        <button class="header-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <p style="color:#aaa;font-size:14px;line-height:1.8">
+        A crypto wallet lets you manage digital assets and interact with Web3 applications.
+      </p>
+
+      <button class="back-btn" onclick="showScreen('mainScreen')">Back</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Public project ID used by WalletConnect/Reown examples.
+// Replace with your own project ID from https://cloud.reown.com/ if needed.
+const WC_PROJECT_ID = "6ec8dd6b8551e02c2d62fecbbf5351f1";
+const EXPLORER_API = `https://explorer-api.walletconnect.com/v3/wallets?projectId=${WC_PROJECT_ID}&entries=500&page=1`;
+
+// Fallback list in case the API request fails
+const FALLBACK_WALLETS = [
+  { name: "MetaMask", icon: `https://explorer-api.walletconnect.com/v3/logo/md/eebe4a7f-7166-402f-92e0-1f64ca2aa800?projectId=${WC_PROJECT_ID}` },
+  { name: "Trust Wallet", icon: `https://explorer-api.walletconnect.com/v3/logo/md/7677b54f-3486-46e2-4e37-bf8747814f00?projectId=${WC_PROJECT_ID}` },
+  { name: "Binance Wallet", icon: `https://explorer-api.walletconnect.com/v3/logo/md/ebac7b39-688c-41e3-7912-a4fefba74600?projectId=${WC_PROJECT_ID}` },
+  { name: "My Wallet", icon: `https://explorer-api.walletconnect.com/v3/logo/md/41869009-80c0-4daa-ebfb-edfedfec1700?projectId=${WC_PROJECT_ID}` },
+  { name: "SafePal", icon: `https://explorer-api.walletconnect.com/v3/logo/md/0b415a746fb9ee99cce155c2ceca0c6f6061b1dbca2d722b3ba16381d0562150?projectId=${WC_PROJECT_ID}` },
+  { name: "TokenPocket", icon: `https://explorer-api.walletconnect.com/v3/logo/md/a2c66f1c...?projectId=${WC_PROJECT_ID}` } // placeholder
+];
+
+let wallets = []; // will be populated dynamically
+
+function openModal() {
+  document.getElementById("overlay").classList.add("show");
+  showScreen("mainScreen");
+  loadWallets(); // fetch on first open
+}
+
+function closeModal() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+// ----- Fetch wallets from WalletConnect Cloud Explorer -----
+async function loadWallets() {
+  if (wallets.length > 0) return; // already loaded
+
+  try {
+    const response = await fetch(EXPLORER_API);
+    if (!response.ok) throw new Error("Network response was not ok");
+    const data = await response.json();
+
+    const listings = data.listings || {};
+    wallets = Object.values(listings)
+      .map(listing => ({
+        name: listing.name,
+        icon: listing.image_url?.md || listing.image_url?.sm || ""
+      }))
+      .filter(w => w.icon); // keep only wallets with an icon
+
+    if (wallets.length === 0) throw new Error("No wallets returned");
+
+    document.getElementById("walletCount").textContent = wallets.length + "+";
+  } catch (error) {
+    console.error("Failed to load wallets, using fallback:", error);
+    wallets = FALLBACK_WALLETS;
+    document.getElementById("walletCount").textContent = wallets.length;
+  }
+
+  renderMainWallets();
+  renderWalletGrid();
+}
+
+// ----- Render the featured list on the main screen -----
+function renderMainWallets() {
+  const container = document.getElementById("mainWalletList");
+  container.innerHTML = "";
+
+  const featuredNames = ["WalletConnect", "MetaMask", "Trust Wallet", "Binance Wallet", "My Wallet"];
+
+  featuredNames.forEach(name => {
+    const wallet = wallets.find(w => w.name.toLowerCase() === name.toLowerCase());
+    if (!wallet) return;
+
+    const button = document.createElement("button");
+    button.className = "wallet-row";
+
+    const img = document.createElement("img");
+    img.className = "wallet-icon";
+    img.src = wallet.icon;
+    img.alt = wallet.name;
+    img.onerror = function() { this.src = "https://via.placeholder.com/43"; }; // simple fallback
+
+    const label = document.createElement("span");
+    label.className = "wallet-name";
+    label.textContent = wallet.name;
+
+    button.append(img, label);
+
+    if (wallet.name.toLowerCase() === "walletconnect") {
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "QR CODE";
+      button.appendChild(badge);
+    }
+
+    button.onclick = () => selectWallet(wallet);
+    container.appendChild(button);
+  });
+}
+
+function showAllWallets() {
+  document.getElementById("walletSearch").value = "";
+  renderWalletGrid();
+  showScreen("allWalletsScreen");
+}
+
+function renderWalletGrid() {
+  const search = document.getElementById("walletSearch").value.toLowerCase();
+  const container = document.getElementById("walletGrid");
+  container.innerHTML = "";
+
+  wallets
+    .filter(wallet => wallet.name.toLowerCase().includes(search))
+    .forEach(wallet => {
+      const button = document.createElement("button");
+      button.className = "wallet-grid-item";
+
+      const img = document.createElement("img");
+      img.src = wallet.icon;
+      img.alt = wallet.name;
+      img.onerror = function() { this.src = "https://via.placeholder.com/54"; };
+
+      const label = document.createElement("span");
+      label.textContent = wallet.name;
+
+      button.append(img, label);
+      button.onclick = () => selectWallet(wallet);
+      container.appendChild(button);
+    });
+}
+
+function selectWallet(wallet) {
+  if (wallet.name.toLowerCase() === "walletconnect") {
+    showScreen("qrScreen");
+    return;
+  }
+
+  document.getElementById("previewTitle").textContent = wallet.name;
+  const previewImg = document.getElementById("previewIcon");
+  previewImg.src = wallet.icon;
+  previewImg.onerror = function() { this.src = "https://via.placeholder.com/85"; };
+
+  showScreen("walletPreviewScreen");
+}
+
+function copyLink() {
+  const button = document.querySelector(".copy-btn");
+  button.textContent = "No pairing link available";
+  setTimeout(() => {
+    button.textContent = "▢ Copy link";
+  }, 2000);
+}
+
+document.getElementById("overlay").addEventListener("click", event => {
+  if (event.target.id === "overlay") {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeModal();
+  }
+});
+
+// Pre-load wallets when the page loads (optional)
+loadWallets();
+</script>
+
+</body>
+</html>

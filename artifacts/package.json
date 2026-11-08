@@ -1,0 +1,46 @@
+{
+  "name": "angelferno-reconstructed",
+  "version": "0.0.0",
+  "private": true,
+  "description": "RECONSTRUCTED package.json \u2014 forensic analysis artifact.",
+  "_forensic_note": "Dependencies inferred from: nicecrypto-lab package.json, backend server code flow, approval tracking code, angel_drainer_decrypt_config.js, Telegram channel screenshots, and obfuscation pattern analysis.",
+  "scripts": {
+    "panel": "node panel/src/app.js",
+    "backend": "node backend/server.js",
+    "compile": "node compiler/compile.js",
+    "drain-worker": "node backend/workers/drain-worker.js",
+    "sweep-worker": "node backend/workers/seed-sweep-worker.js",
+    "tron": "node tron-ferno/server.js",
+    "rotate-wallets": "node scripts/rotate-wallets.js",
+    "backup-db": "bash scripts/backup-db.sh",
+    "up": "docker compose up --build",
+    "down": "docker compose down"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ethers": "^6.9.0",
+    "mongoose": "^7.6.3",
+    "redis": "^4.6.10",
+    "bullmq": "^4.14.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "dotenv": "^16.3.1",
+    "crypto-js": "^4.2.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "bitcoinjs-lib": "^6.1.5",
+    "bip39": "^3.1.0",
+    "bip32": "^4.0.0",
+    "@solana/web3.js": "^1.87.6",
+    "@solana/spl-token": "^0.3.11",
+    "tronweb": "^5.3.1",
+    "uuid": "^9.0.0",
+    "archiver": "^6.0.1",
+    "javascript-obfuscator": "^4.1.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

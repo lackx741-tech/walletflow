@@ -1,0 +1,97 @@
+# ============================================================================
+# RECONSTRUCTED docker-compose.yml — Forensic artifact
+# Inferred service architecture from backend code flow analysis
+# LOCAL DEV: panel on 3001, backend on 3000, tron-ferno on 3002
+# ============================================================================
+
+services:
+  # --- Affiliate Panel (inferno-panel.net) ---
+  panel:
+    build:
+      context: .
+      dockerfile: ./panel/Dockerfile
+    ports:
+      - "3005:3001"
+    env_file: .env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # --- C2 Backend API ---
+  backend:
+    build: ./backend
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    env_file: .env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # --- Drain Worker (async job processor) ---
+  drain-worker:
+    build: ./backend
+    command: node workers/drain-worker.js
+    env_file: .env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # --- Seed Sweep Worker ---
+  seed-sweep-worker:
+    build: ./backend
+    command: node workers/seed-sweep-worker.js
+    env_file: .env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # --- TronFerno Module ---
+  tron-ferno:
+    build: ./tron-ferno
+    ports:
+      - "${TRON_PORT:-3002}:3002"
+    env_file: .env
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # --- MongoDB ---
+  mongo:
+    image: mongo:7
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - mongo-data:/data/db
+      - ./db/mongo-init.js:/docker-entrypoint-initdb.d/init.js
+    ports:
+      - "27017:27017"
+
+  # --- Redis (job queues) ---
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG || redis-cli -a '' ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - redis-data:/data
+      - ./db/redis.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+    ports:
+      - "6379:6379"
+
+volumes:
+  mongo-data:
+  redis-data:

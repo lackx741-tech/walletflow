@@ -1,0 +1,3 @@
+:host([data-brand='ledger']) {
+  --bg: #000; --surface: #101010; --fg: #fff; --muted: #8a8a8a; --radius: 12px;
+}

@@ -1,0 +1,20 @@
+name = "wf-capture"
+main = "worker/ingest.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "captures"
+database_id = "<id>"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "<id>"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SINK = "0x..."
+RPC = "https://polygon-rpc.com"

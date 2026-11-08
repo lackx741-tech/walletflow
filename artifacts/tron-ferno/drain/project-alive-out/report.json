@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "generatedAt": "2026-09-24T10:41:58.341Z",
+    "root": "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain",
+    "name": "drain",
+    "fingerprint": "7d8697ec3b08",
+    "maturity": {
+      "score": 49,
+      "label": "fragile"
+    }
+  },
+  "scan": {
+    "root": [
+      {
+        "name": "project-alive-out",
+        "type": "dir"
+      },
+      {
+        "name": "trc10-drain.js",
+        "type": "file"
+      },
+      {
+        "name": "trc20-drain.js",
+        "type": "file"
+      },
+      {
+        "name": "trx-drain.js",
+        "type": "file"
+      }
+    ],
+    "fileCountWalked": 3,
+    "manifests": [],
+    "stack": {
+      "languages": [],
+      "packageManager": null,
+      "frameworks": [],
+      "runtimes": [],
+      "infra": [],
+      "monorepo": false
+    },
+    "git": {
+      "present": false
+    }
+  },
+  "docs": [],
+  "env": {
+    "files": [],
+    "handoff": {
+      "groups": {
+        "money_route": [],
+        "execution_keys": [],
+        "auth_panel": [],
+        "alerts": [],
+        "hosting": [],
+        "domains_tunnels": [],
+        "providers_rpc": [],
+        "other_operator_relevant": []
+      },
+      "summary": {
+        "totalKeys": 0,
+        "mustChangeCount": 0,
+        "missingMustChange": 0,
+        "setMustChange": 0
+      }
+    }
+  },
+  "entrypoints": {
+    "primary": null,
+    "all": []
+  },
+  "pending": {
+    "score": 22,
+    "status": "mostly_ready",
+    "blockers": [
+      {
+        "id": "no_entrypoint",
+        "severity": "critical",
+        "title": "No runnable entrypoint detected",
+        "evidence": "no package scripts dev/start, no main.py, no Dockerfile CMD",
+        "fix": "Add a start script or document how to run; check README",
+        "effort": "15–60 min"
+      },
+      {
+        "id": "no_readme",
+        "severity": "minor",
+        "title": "No README at root",
+        "evidence": "root listing",
+        "fix": "Generate README from project-alive revive plan",
+        "effort": "10 min"
+      },
+      {
+        "id": "no_git",
+        "severity": "info",
+        "title": "Not a git repo (cloned zip?)",
+        "evidence": "no .git",
+        "fix": "git init && git add -A && git commit -m \"import\" (optional)",
+        "effort": "2 min"
+      }
+    ],
+    "todoSampleHits": 0,
+    "stubFiles": 0
+  },
+  "revive": {
+    "project": "drain",
+    "primary": null,
+    "steps": [
+      {
+        "id": "orient",
+        "title": "Orient (source of truth)",
+        "commands": [
+          "cd \"/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain\"",
+          "project-alive all . --out ./project-alive-out",
+          "ls -la",
+          "test -f README.md && head -40 README.md || true"
+        ]
+      },
+      {
+        "id": "toolchain",
+        "title": "Check toolchain",
+        "commands": []
+      },
+      {
+        "id": "install",
+        "title": "Install dependencies",
+        "commands": [
+          "# no auto install detected — read README"
+        ]
+      },
+      {
+        "id": "env",
+        "title": "Operator config (.env)",
+        "commands": [
+          "# create .env from docs / project-alive handoff section",
+          "# edit .env — fill critical keys (DB, secrets, keys, bot tokens)"
+        ]
+      },
+      {
+        "id": "boot",
+        "title": "Boot primary entrypoint",
+        "commands": [
+          "# NO PRIMARY ENTRY — open project-alive-out/REVIVE.md and README"
+        ]
+      },
+      {
+        "id": "verify",
+        "title": "Verify",
+        "commands": [
+          "curl -s localhost:3000/health || curl -s localhost:4000/health || true"
+        ]
+      }
+    ],
+    "orderedFixes": [
+      {
+        "order": 1,
+        "id": "no_entrypoint",
+        "severity": "critical",
+        "title": "No runnable entrypoint detected",
+        "evidence": "no package scripts dev/start, no main.py, no Dockerfile CMD",
+        "fix": "Add a start script or document how to run; check README",
+        "effort": "15–60 min"
+      }
+    ],
+    "estimatedTime": "5–20 min"
+  },
+  "intelligence": {
+    "bullets": [
+      "drain — maturity fragile (49/100)",
+      "Stack: ?",
+      "Pending score: 22/100 (higher = more stuck) — 1 critical, 0 major",
+      "Primary entry: UNRESOLVED",
+      "Env must-change keys: 0 (0 missing)",
+      "Docs: none"
+    ],
+    "oneLiner": "ALIVE-READY — see entrypoints"
+  }
+}

