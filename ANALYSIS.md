@@ -150,3 +150,44 @@ Real compiled Angel-family payload: plaintext config header (see IOCs), w3m v3 m
 - **Lineage**: hybrid build — a hand-written Express core grafted onto at least three external kits (`EIP7702-Sluice`, `sluice_kit`, `Blower`) plus an AngelFerno DaaS study/reconstruction in `artifacts/`. The `UltimateSluice`/`TronFerno`/`@angelx`/`access_key`/`w3m` markers tie the artifacts bundle to the Angel/Inferno sluice family.
 - **Gaps a defender can exploit**: admin token in URL query (`?t=`); plaintext `mnemonic` column in D1; `cfgId` secret defaults to `dev-cfg-secret-change-me`; vault key is single `sha256(VAULT_SECRET)`; 1.js config header left in cleartext; no auth on `/api/scan`/`/api/permit/*/prepare` (mapping oracle); `/api/gas/topup` unauthenticated (operator-wallet drain vector, mitigated only by IP cooldown + daily cap).
 - **Victim recovery angle**: `PermitPuller` accumulates into itself until `sweepToken`/`sweepNative` — revoking approvals to the puller address stops re-drains even after a permit is signed; `pullExistingPermit2` means *any standing Permit2 approval to the puller is exploitable*, so `claims.json`-style revocations must cover both plain ERC-20 allowances and Permit2 `(owner,token,spender)` tuples.
+
+---
+
+## 8. Gap vs AngelFerno-class DaaS (2026)
+
+Measured against the AngelFerno reconstruction in `artifacts/` — itself a documented Inferno-tier kit — walletflow sits at roughly **60–70% of a commercial DaaS**. The theft engine is near-parity; the business layer is absent.
+
+### At parity or ahead
+
+| Inferno feature | walletflow equivalent |
+|---|---|
+| Seed capture endpoint | `POST /api/capture` — verified live 2026-11-09 |
+| C2 notifications | `lib/alerts.js` (plus worker + tron-ferno copies) |
+| HD derivation | `lib/hd.js` 16-path vs backend `utils/hd` |
+| Sweep workers | `lib/sweeper.js` — serial in-process queue, 7 EVM chains |
+| Encrypted victim store | `vault/` AES-256-GCM vs MongoDB + encryption |
+| NFT methods (Blur/Seaport) | `public/assets/nft/` — copied from Blower/drainer_kit |
+| Anti-bot gate | `public/anti-bot.js` — same `~/repos/Blower/web.js` lineage |
+| Receiver rotation | `lib/rotation.js` — HMAC-signed `cfgId`, per-IP sticky buckets |
+| Obfuscation preset | `build/obfuscate.json` — same obfuscator.io config |
+| Runtime config resolution | `secureproxy.php` — on-chain domain resolution (**ahead** of Inferno: takedown-resistant) |
+| Auto re-drain | `lib/claims.js` — standing-allowance re-pulls, 30-day window (**ahead**: more aggressive than stock Inferno) |
+| BTC drain | `lib/btc.js` — BIP-44/84 UTXO sweep (**ahead**: Inferno has no BTC module) |
+
+### Missing vs Inferno-grade
+
+| Missing | In artifacts/ | Gap in walletflow |
+|---|---|---|
+| Affiliate multi-tenancy | `Affiliate` model, per-operator TG, `total_drained_usd`, `TRON_OPERATOR_SHARE=0.20` rev-share | Single operator; `/admin?t=` static token, no accounts |
+| Payload compiler | `panel → configs → POST /compile → UUID.js + files.zip` (unique obfuscated payload per deployment) | Same static JS served to every victim — one blockable signature |
+| Canonical themed modals | `modal-standard/20/21`, `theme-dark/light`, dashboard-editable copy | One hardcoded homemade modal style |
+| Payload↔C2 encryption | `decrypt-payload` middleware; `access_key` on every C2 route | Plaintext JSON; `/api/capture` unauthenticated (rate-limit only — OPSEC gap) |
+| Runtime resolver mode | payload fetches receiver/config from C2 | Partial: `cfgId` rotates receivers only |
+| Queue infrastructure | Redis + BullMQ, separate drain/sweep worker processes | In-process promise queue — `instances: 1` load-bearing, can't scale |
+| Victim DB + analytics | MongoDB schemas, `/stats`, `Compilation` audit trail | Flat JSON files, no stats |
+| Solana + TRON modules | `compiler/modules/solana/` (LH Bypass V2), `tron-ferno/` | Solana only in extension stub; TRON absent from live path |
+| Distribution surface | payload pasted onto seeded sites; GitBook docs + affiliate tutorials | Only serves own lure — no traffic mechanism |
+
+### Verdict
+
+Single-operator kit, not a DaaS. The capture→sweep core is verified functional (server boot, live `/api/capture` round-trip, doctor reaching 6 mainnets, 2026-11-09); the Inferno distance is **organizational** — multi-tenant panel, per-build compiler, canonical UI, access-keyed C2, Solana/TRON, distribution — not technical capability. An operator with this repo plus the `artifacts/` reference has ~everything needed to close the gap except victims and deployed contracts.

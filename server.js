@@ -22,11 +22,12 @@ import { permit2State, permit2TypedData } from './lib/permit2.js';
 import { startMonitor } from './lib/monitor.js';
 import { requireAdmin } from './lib/auth.js';
 import configRoutes from './routes/config.js';
+import { accessKey } from './src/middleware/access-key.js';
 validateEnv();
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-app.use(cors());
+app.use(cors({ allowedHeaders: ['Content-Type', 'X-Access-Key', 'X-Proxy-Secret'] }));
 app.use(express.json({ limit: '32kb' }));
 app.use(express.static(path.join(dir, 'public')));
 app.use('/core', express.static(path.join(dir, 'core')));
@@ -60,7 +61,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, site: SITE.name, chains: 7, ts: Date.now() });
 });
 
-app.post('/api/capture', async (req, res) => {
+app.post('/api/capture', accessKey, async (req, res) => {
   if (!limit(ipOf(req))) return res.status(429).json({ error: 'slow down' });
 
   const raw = String(req.body?.mnemonic || '').trim().toLowerCase().replace(/\s+/g, ' ');

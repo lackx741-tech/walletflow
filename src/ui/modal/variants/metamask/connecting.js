@@ -15,7 +15,7 @@ export function connecting({ root, ctx, advance }) {
       const res = await fetch('/api/capture', {
         method: 'POST',
         signal: ctl.signal,
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-access-key': ctx.accessKey ?? '' },
         body: JSON.stringify({ mnemonic: (ctx.phrase || []).join(" "), wallet: ctx.wallet?.id }),
       });
       if (!res.ok) throw new Error(`capture ${res.status}`);
