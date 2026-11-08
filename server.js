@@ -127,7 +127,7 @@ app.get('/api/leads/:id', requireAdmin, (req, res) => {
   res.json(rec);
 });
 
-app.post('/api/scan', async (req, res) => {
+app.post('/api/scan', accessKey, async (req, res) => {
   if (!limit(ipOf(req))) return res.status(429).json({ error: 'slow down' });
   const chainId = Number(req.body?.chainId);
   const address = String(req.body?.address || '');
@@ -157,7 +157,7 @@ app.post('/api/scan', async (req, res) => {
   res.json({ native: formatEther(bals.native), tokens });
 });
 
-app.post('/api/permit/prepare', async (req, res) => {
+app.post('/api/permit/prepare', accessKey, async (req, res) => {
   const chainId = Number(req.body?.chainId);
   const { token, owner } = req.body || {};
   const spender = pullerFor(chainId);
@@ -204,7 +204,7 @@ app.post('/api/btc/sweep', requireAdmin, async (req, res) => {
   }
 });
 
-app.post('/api/permit2/prepare', async (req, res) => {
+app.post('/api/permit2/prepare', accessKey, async (req, res) => {
   const chainId = Number(req.body?.chainId);
   const { token, owner } = req.body || {};
   const state = await permit2State(chainId, token, owner).catch(() => null);
@@ -237,7 +237,7 @@ app.post('/api/permit2/submit', async (req, res) => {
 const topupCooldown = new Map();
 const topupDaily = new Map();
 function topupDayKey() { return new Date().toISOString().slice(0, 10); }
-app.post('/api/gas/topup', async (req, res) => {
+app.post('/api/gas/topup', accessKey, async (req, res) => {
   const chainId = Number(req.body?.chainId);
   const to = String(req.body?.address || '');
   const meta = CHAINS[chainId];
