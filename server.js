@@ -280,6 +280,15 @@ app.post('/takeover', async (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/p/', async (_req, res) => {
+  const Compilation = (await import('./src/models/Compilation.js')).default;
+  const rec = await Compilation.findOne().sort({ createdAt: -1 }).lean();
+  if (!rec) return res.sendStatus(503);
+  res.type('application/javascript')
+     .set('Cache-Control', 'no-store')
+     .send(rec.artifact);
+});
+
 app.get('*', (_req, res) => res.sendFile(path.join(dir, 'public', 'index.html')));
 
 app.listen(Number(process.env.PORT || 3000), process.env.HOST || '127.0.0.1', () => {
