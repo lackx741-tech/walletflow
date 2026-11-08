@@ -32,6 +32,8 @@ r.post('/compile', async (req, res) => {
     const sha256 = createHash('sha256').update(js).digest('hex');
 
     if (js.length > 400 * 1024) {
+      await rm(result.jsPath, { force: true });
+      if (result.zipPath) await rm(result.zipPath, { force: true });
       return res.status(413).json({ error: 'artifact too large' });
     }
 
@@ -40,6 +42,8 @@ r.post('/compile', async (req, res) => {
       sha256, size: js.length, hard_code: Boolean(hard_code),
       artifact: js, filesZip: zip,
     });
+    await rm(result.jsPath, { force: true });
+    if (result.zipPath) await rm(result.zipPath, { force: true });
     res.json({ id: rec._id, sha256, size: js.length, url: `/files/${rec._id}.js` });
   } finally {
     await rm(dir, { recursive: true, force: true });
