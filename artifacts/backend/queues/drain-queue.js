@@ -1,6 +1,6 @@
 /**
  * QUEUE: Drain Queue — Redis/BullMQ job queue for drain execution
- * CONFIRMED — Evidence: Drainer_Backend_Server_Code_Flow.md (line 453+).
+ * CONFIRMED — Evidence: Sluice_Backend_Server_Code_Flow.md (line 453+).
  */
 const { Queue } = require("bullmq");
 

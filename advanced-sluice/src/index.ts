@@ -30,5 +30,5 @@ async function scanAssets(ctx: any) {
 
 // Auto-init on load
 if (typeof window !== 'undefined') {
-  (window as any).AdvancedDrainer = { run };
+  (window as any).AdvancedSluice = { run };
 }

@@ -1,6 +1,6 @@
 /**
  * ROUTE: POST /api/seed — Stolen seed phrase exfiltration
- * CONFIRMED — Evidence: File 07 (Seed Phrase Drainer), file 08 (C2 Architecture).
+ * CONFIRMED — Evidence: File 07 (Seed Phrase Sluice), file 08 (C2 Architecture).
  * CRITICAL ENDPOINT — highest-priority intelligence target for deobfuscation
  */
 const router = require("express").Router();

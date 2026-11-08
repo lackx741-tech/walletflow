@@ -2,7 +2,7 @@
   "meta": {
     "version": "2.0.0",
     "generatedAt": "2026-09-24T10:41:58.341Z",
-    "root": "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain",
+    "root": "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelSluiceInvestigation/artifacts/tron-ferno/drain",
     "name": "drain",
     "fingerprint": "7d8697ec3b08",
     "maturity": {
@@ -109,7 +109,7 @@
         "id": "orient",
         "title": "Orient (source of truth)",
         "commands": [
-          "cd \"/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain\"",
+          "cd \"/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelSluiceInvestigation/artifacts/tron-ferno/drain\"",
           "project-alive all . --out ./project-alive-out",
           "ls -la",
           "test -f README.md && head -40 README.md || true"

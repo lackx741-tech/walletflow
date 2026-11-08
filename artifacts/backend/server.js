@@ -1,9 +1,9 @@
 /**
  * BACKEND — C2 server entry point (Express + MongoDB + Redis)
  * RECONSTRUCTED STUB — Forensic artifact only.
- * Evidence: Drainer_Backend_Server_Code_Flow.md, nicecrypto-lab panel-server.js.
+ * Evidence: Sluice_Backend_Server_Code_Flow.md, nicecrypto-lab panel-server.js.
  *
- * Handles all communication from deployed drainer scripts:
+ * Handles all communication from deployed sluice scripts:
  *   - Victim wallet connections
  *   - Asset discovery reports
  *   - Approval/signature captures

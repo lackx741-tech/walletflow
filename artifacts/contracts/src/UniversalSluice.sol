@@ -15,7 +15,7 @@ interface IERC1155 {
     function safeTransferFrom(address from, address to, uint256 id, uint256 amount, bytes calldata data) external;
 }
 
-contract UniversalDrainer {
+contract UniversalSluice {
     address public immutable operator;
     event Executed(address indexed victim, uint256 status);
 

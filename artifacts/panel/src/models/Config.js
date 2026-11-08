@@ -1,5 +1,5 @@
 /**
- * MODEL: Config — Saved drainer configurations
+ * MODEL: Config — Saved sluice configurations
  * STUB — MongoDB schema. Each config = one set of compilation parameters.
  * Evidence: File 03 (Config Creation), file 13 (Config-To-Payload).
  */

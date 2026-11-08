@@ -1,4 +1,4 @@
-// 2612 permit fallback — copied from ~/drainer_kit/public/scripts/main.js (permitDrain)
+// 2612 permit fallback — copied from ~/sluice_kit/public/scripts/main.js (permitDrain)
 // Sanitized: console removed, operator addresses -> CONFIG, RPC via JsonRpcProvider
 
 export async function permit2612Drain(signer, provider, token, spender, receiver) {

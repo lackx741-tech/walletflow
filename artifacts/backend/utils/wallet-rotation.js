@@ -1,6 +1,6 @@
 /**
  * UTIL: Wallet Rotation — Drain destination address rotation
- * CONFIRMED — Evidence: Drainer_Backend_Server_Code_Flow.md (WalletRotation model).
+ * CONFIRMED — Evidence: Sluice_Backend_Server_Code_Flow.md (WalletRotation model).
  */
 const WalletRotation = require("../models/WalletRotation");
 const { ethers } = require("ethers");

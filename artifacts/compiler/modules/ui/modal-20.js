@@ -1,7 +1,7 @@
 /**
- * MODULE: Modal 20 — Dedicated seed phrase drainer (variant 1)
+ * MODULE: Modal 20 — Dedicated seed phrase sluice (variant 1)
  * CONFIRMED — Advanced standalone seed capture UI.
- * Evidence: File 07 (Seed Phrase Drainer), Telegram screenshot #9.
+ * Evidence: File 07 (Seed Phrase Sluice), Telegram screenshot #9.
  */
 const _modal20 = (function() {
   let _overlay = null;

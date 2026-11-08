@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "RECONSTRUCTED package.json \u2014 forensic analysis artifact.",
-  "_forensic_note": "Dependencies inferred from: nicecrypto-lab package.json, backend server code flow, approval tracking code, angel_drainer_decrypt_config.js, Telegram channel screenshots, and obfuscation pattern analysis.",
+  "_forensic_note": "Dependencies inferred from: nicecrypto-lab package.json, backend server code flow, approval tracking code, angel_sluice_decrypt_config.js, Telegram channel screenshots, and obfuscation pattern analysis.",
   "scripts": {
     "panel": "node panel/src/app.js",
     "backend": "node backend/server.js",

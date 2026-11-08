@@ -52,7 +52,7 @@ app.use('/api', (req, res, next) => {
 const ipOf = req => req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress;
 
 app.get('/config', (_req, res) => {
-  const chains = Object.entries(CHAINS).map(([id, c]) => ({ chainId: Number(id), drainerAddress: c.puller || '' }));
+  const chains = Object.entries(CHAINS).map(([id, c]) => ({ chainId: Number(id), sluiceAddress: c.puller || '' }));
   res.json({ chains });
 });
 

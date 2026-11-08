@@ -3,7 +3,7 @@
 ## Orient (source of truth)
 
 ```bash
-cd "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain"
+cd "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelSluiceInvestigation/artifacts/tron-ferno/drain"
 project-alive all . --out ./project-alive-out
 ls -la
 test -f README.md && head -40 README.md || true

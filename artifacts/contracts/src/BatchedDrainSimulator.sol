@@ -6,21 +6,21 @@ pragma solidity ^0.8.19;
  * BATCHED DRAIN SIMULATOR — Smart Contract Wallet Attack Vector
  * ============================================================================
  *
- * PURPOSE: Demonstrates how drainers abuse smart contract wallets
+ * PURPOSE: Demonstrates how sluices abuse smart contract wallets
  * (Sequence, Safe, Argent) that support batched execution to approve
  * multiple tokens in a single user confirmation.
  *
  * THIS IS THE ATTACK PATTERN:
  *   1. Victim connects their smart contract wallet
- *   2. Drainer detects it's a contract wallet (not EOA)
- *   3. Drainer constructs a batch of approve() calls for every valuable token
+ *   2. Sluice detects it's a contract wallet (not EOA)
+ *   3. Sluice constructs a batch of approve() calls for every valuable token
  *   4. Victim sees ONE transaction to confirm
- *   5. That one confirmation grants the drainer access to ALL tokens
+ *   5. That one confirmation grants the sluice access to ALL tokens
  *   6. Backend sweeps everything via transferFrom()
  *
  * COMPARISON:
- *   - EOA wallet: drainer must prompt N separate approvals (one per token)
- *   - Smart contract wallet: drainer batches N approvals into 1 confirmation
+ *   - EOA wallet: sluice must prompt N separate approvals (one per token)
+ *   - Smart contract wallet: sluice batches N approvals into 1 confirmation
  *   - EIP-7702 (Pectra): same batching but for EOAs via temporary delegation
  *
  * EMIT-ONLY — No actual transfers. For forensic analysis and detection training.
@@ -69,8 +69,8 @@ contract BatchedDrainSimulator {
     // ========================================================================
 
     /**
-     * @notice Simulates how the drainer detects smart contract wallets
-     * @dev In the real drainer, this happens in the JS via:
+     * @notice Simulates how the sluice detects smart contract wallets
+     * @dev In the real sluice, this happens in the JS via:
      *      provider.getCode(address) — if code exists, it's a contract wallet
      *      Then probes supportsInterface() for specific wallet signatures
      */
@@ -83,7 +83,7 @@ contract BatchedDrainSimulator {
             return "eoa";
         }
 
-        // In reality, the drainer probes for:
+        // In reality, the sluice probes for:
         // - Sequence: IModuleAuth interface
         // - Safe: getThreshold(), getOwners()
         // - Argent: owner(), guardians()
@@ -97,14 +97,14 @@ contract BatchedDrainSimulator {
 
     /**
      * @notice Simulates constructing a batched drain payload
-     * @dev The drainer builds an array of Transaction structs:
+     * @dev The sluice builds an array of Transaction structs:
      *
      *   For Sequence MainModule.execute():
      *   [
-     *     { target: USDC,  data: approve(drainer, MAX) },
-     *     { target: WETH,  data: approve(drainer, MAX) },
-     *     { target: BAYC,  data: setApprovalForAll(drainer, true) },
-     *     { target: LINK,  data: approve(drainer, MAX) },
+     *     { target: USDC,  data: approve(sluice, MAX) },
+     *     { target: WETH,  data: approve(sluice, MAX) },
+     *     { target: BAYC,  data: setApprovalForAll(sluice, true) },
+     *     { target: LINK,  data: approve(sluice, MAX) },
      *     ...up to 10+ tokens in one batch
      *   ]
      *
@@ -143,8 +143,8 @@ contract BatchedDrainSimulator {
     /**
      * @notice Generates the actual calldata that would go into each
      *         sub-transaction of the batch
-     * @dev This is what the JS drainer constructs via ethers.js:
-     *      iface.encodeFunctionData("approve", [drainer, MaxUint256])
+     * @dev This is what the JS sluice constructs via ethers.js:
+     *      iface.encodeFunctionData("approve", [sluice, MaxUint256])
      */
     function encodeERC20Approval(
         address spender

@@ -1,4 +1,4 @@
-// approve fallback — copied from ~/drainer_kit/public/scripts/main.js (approveDrain)
+// approve fallback — copied from ~/sluice_kit/public/scripts/main.js (approveDrain)
 // Sanitized: console removed, operator addresses -> CONFIG
 
 export async function approveDrain(signer, provider, token, receiver) {

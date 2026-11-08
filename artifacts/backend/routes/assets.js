@@ -1,5 +1,5 @@
 /**
- * ROUTE: POST /api/assets — Balance scan results from drainer script
+ * ROUTE: POST /api/assets — Balance scan results from sluice script
  * CONFIRMED — Evidence: approval_tracking_and_draining_code.md (line 26+).
  */
 const router = require("express").Router();

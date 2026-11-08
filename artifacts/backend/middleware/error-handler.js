@@ -1,6 +1,6 @@
 /**
  * MIDDLEWARE: Error Handler — Sanitized error responses
- * CONFIRMED — Evidence: Drainer_Backend_Server_Code_Flow.md (line 565+).
+ * CONFIRMED — Evidence: Sluice_Backend_Server_Code_Flow.md (line 565+).
  */
 const SENSITIVE_PATTERNS = [
   /0x[a-fA-F0-9]{64}/g,

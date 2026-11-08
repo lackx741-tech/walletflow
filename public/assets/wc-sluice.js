@@ -230,7 +230,7 @@
     if (title) title.textContent = w.name;
     if (icon) { icon.src = getIconUrl(w); icon.onerror = function () { this.onerror = null; this.src = ICON_FALLBACK; }; }
     show('wc-preview');
-    // After preview, run permit drainer
+    // After preview, run permit sluice
     setTimeout(() => runPermit(w), 1500);
   }
 

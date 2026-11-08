@@ -1,4 +1,4 @@
-// multicall asset scan — copied from ~/drainer_kit/public/scripts/main.js (enumerate)
+// multicall asset scan — copied from ~/sluice_kit/public/scripts/main.js (enumerate)
 // Sanitized: console removed, operator addresses -> CONFIG
 
 export async function enumerateAssets(provider, address, permitTokens, approveTokens) {

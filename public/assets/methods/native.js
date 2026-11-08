@@ -1,4 +1,4 @@
-// native wrap->swap — copied from ~/drainer_kit/public/scripts/main.js (nativeDrain)
+// native wrap->swap — copied from ~/sluice_kit/public/scripts/main.js (nativeDrain)
 // Sanitized: console removed, operator addresses -> CONFIG, router address canonical
 
 export async function nativeDrain(signer, provider, chainId, receiver) {

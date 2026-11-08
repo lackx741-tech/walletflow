@@ -2,7 +2,7 @@
 
 > **ALIVE-READY — see entrypoints**
 
-- Path: `/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain`
+- Path: `/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelSluiceInvestigation/artifacts/tron-ferno/drain`
 - Generated: 2026-09-24T10:41:58.341Z
 - Tool: project-alive v2.0.0
 - Maturity: **fragile** (49/100)
@@ -41,7 +41,7 @@ Estimated: **5–20 min**
 ### Orient (source of truth)
 
 ```bash
-cd "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain"
+cd "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelSluiceInvestigation/artifacts/tron-ferno/drain"
 project-alive all . --out ./project-alive-out
 ls -la
 test -f README.md && head -40 README.md || true
@@ -110,7 +110,7 @@ Must-change: **0** (missing 0)
 ## Re-run
 
 ```bash
-project-alive all "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelDrainerInvestigation/artifacts/tron-ferno/drain"
+project-alive all "/Users/a.l-f.a.t.t.ah/Desktop/WEB3 OS/ScamIntelLogs/AngelSluiceInvestigation/artifacts/tron-ferno/drain"
 project-alive pending .
 project-alive revive .
 ```

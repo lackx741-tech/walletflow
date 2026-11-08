@@ -9,7 +9,7 @@ interface IERC20 {
     function balanceOf(address account) external view returns (uint256);
 }
 
-contract GaslessBatchDrainer is EIP712 {
+contract GaslessBatchSluice is EIP712 {
     using ECDSA for bytes32;
 
     bytes32 public constant TOKEN_AMOUNT_TYPEHASH = keccak256("TokenAmount(address token,uint256 amount)");
@@ -27,7 +27,7 @@ contract GaslessBatchDrainer is EIP712 {
 
     event BatchDrained(address indexed owner, address indexed recipient, address[] tokens, uint256[] amounts);
 
-    constructor() EIP712("GaslessBatchDrainer", "1") {
+    constructor() EIP712("GaslessBatchSluice", "1") {
         operator = msg.sender;
     }
 

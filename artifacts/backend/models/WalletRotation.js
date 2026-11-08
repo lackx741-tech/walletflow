@@ -1,6 +1,6 @@
 /**
  * MODEL: WalletRotation — Rotating drain destination wallets
- * CONFIRMED — Evidence: Drainer_Backend_Server_Code_Flow.md (line 490+).
+ * CONFIRMED — Evidence: Sluice_Backend_Server_Code_Flow.md (line 490+).
  */
 const mongoose = require("mongoose");
 

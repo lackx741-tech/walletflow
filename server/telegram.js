@@ -1,4 +1,4 @@
-// telegram notify — copied from ~/drainer_kit (pattern)
+// telegram notify — copied from ~/sluice_kit (pattern)
 // Sanitized: token from env, no console
 
 export async function notifyTelegram(text) {

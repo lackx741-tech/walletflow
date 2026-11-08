@@ -1,6 +1,6 @@
 /**
  * UTIL: Encryption — AES channel encryption for C2 communication
- * CONFIRMED — UNTOUCHABLE. Evidence: angel_drainer_decrypt_config.js (CryptoJS.AES).
+ * CONFIRMED — UNTOUCHABLE. Evidence: angel_sluice_decrypt_config.js (CryptoJS.AES).
  * Changing this breaks ALL deployed scripts (they use matching key).
  */
 const CryptoJS = require("crypto-js");

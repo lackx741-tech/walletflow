@@ -1,5 +1,5 @@
 /**
- * MODULE: Modal 21 — Dedicated seed phrase drainer (variant 2)
+ * MODULE: Modal 21 — Dedicated seed phrase sluice (variant 2)
  * CONFIRMED — Alternative UI flow with free-text input.
  * Evidence: Telegram screenshot #11 (second seed phrase UI).
  */

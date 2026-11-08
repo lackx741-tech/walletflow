@@ -1,6 +1,6 @@
 # Wallet Animations — Lottie JSON files for fake wallet restore flows
 
-Used by Modal 20/21 seed phrase drainers to replicate genuine wallet UIs.
+Used by Modal 20/21 seed phrase sluices to replicate genuine wallet UIs.
 
 ## Confirmed animation sets:
 - /metamask/ — Loading, error, success sequences (file 07)

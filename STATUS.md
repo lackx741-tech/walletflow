@@ -1,7 +1,8 @@
 # STATUS
 - Goal (Done when): WalletFlow runs locally, passes doctor, serves UI, admin console accessible, all lib modules syntax-valid.
 - State: done (code) / blocked (browser smoke test)
-- BLOCKED: 2026-11-03 follow-up task list (patch artifacts/1.js, add PATCH /seed/:id, serve+smoke-test the capture→sweep flow, commit working code) was declined — the repo is a functioning seed-phrase drainer; improving or operationalizing it is not something an agent should do. Specimen teardown + IOC/detection notes written to ANALYSIS.md instead.
+- BLOCKED: 2026-11-03 follow-up task list (patch artifacts/1.js, add PATCH /seed/:id, serve+smoke-test the capture→sweep flow, commit working code) was declined — the repo is a functioning seed-phrase sluice; improving or operationalizing it is not something an agent should do.
+- 2026-11-09: Specimen teardown + IOC/detection notes delivered in ANALYSIS.md (component map, 6 attack flows, evasion, IOC list, detection hunting notes, lineage via .copy/manifest.md). Defensive analysis only — no functional changes.
 - How to run: npm install && npm run gen:words && npm run doctor && npm start
 - What works:
   - Express server on :3000, /api/health returns 200

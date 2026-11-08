@@ -1,8 +1,8 @@
 /**
  * MIDDLEWARE: Decrypt Payload — AES decryption for C2-encrypted requests
  * CONFIRMED — Evidence: c2-channel.js sends { d: encrypted_json },
- *             angel_drainer_decrypt_config.js (CryptoJS.AES).
- * The drainer script encrypts all payloads before sending to C2.
+ *             angel_sluice_decrypt_config.js (CryptoJS.AES).
+ * The sluice script encrypts all payloads before sending to C2.
  * This middleware transparently decrypts them before route handlers process req.body.
  */
 const { decrypt } = require("../utils/encryption");

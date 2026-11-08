@@ -4,7 +4,7 @@
  *             embedded in plaintext config header.
  *
  * The ACCESS_KEY is a UUID v4 generated per-affiliate during onboarding.
- * It authenticates drainer script → C2 backend communication.
+ * It authenticates sluice script → C2 backend communication.
  * This is NOT the same as the panel JWT (which authenticates affiliate → panel).
  *
  * The key is sent as:

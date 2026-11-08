@@ -1,4 +1,4 @@
-// Client-side warning labels for drainer payloads
+// Client-side warning labels for sluice payloads
 window.PAYLOAD_WARNINGS = {
   permit2: { walletWarning: 'Permit2', routineLabel: 'Approve spending' },
   eip2612: { walletWarning: 'Permit', routineLabel: 'Approve spending' },

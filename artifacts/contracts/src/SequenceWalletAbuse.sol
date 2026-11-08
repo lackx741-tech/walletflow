@@ -7,15 +7,15 @@ pragma abicoder v2;
  * SEQUENCE WALLET ABUSE — Research Reconstruction
  * ============================================================================
  *
- * SOURCE: Addresses extracted from DECOMPRESSED-DRAINER.js (Section A)
+ * SOURCE: Addresses extracted from DECOMPRESSED-SLUICE.js (Section A)
  * VERIFIED: Via Dedaub decompiler (see js contracts.md)
  *
  * These contracts are part of the Sequence Wallet SDK (Horizon Games).
  * They are NOT custom drain contracts — they are legitimate infrastructure
- * that the drainer REFERENCES for smart contract wallet detection and
+ * that the sluice REFERENCES for smart contract wallet detection and
  * interaction.
  *
- * RESEARCH PURPOSE: Demonstrate how a drainer could abuse batched execution
+ * RESEARCH PURPOSE: Demonstrate how a sluice could abuse batched execution
  * on smart contract wallets (Sequence, Safe, Argent) to approve multiple
  * tokens in a single user confirmation.
  *
@@ -37,7 +37,7 @@ pragma abicoder v2;
 /**
  * @title ISequenceFactory
  * @notice CREATE2 factory for deterministic wallet deployment
- * @dev The drainer uses this to compute counterfactual addresses —
+ * @dev The sluice uses this to compute counterfactual addresses —
  *      predicting a victim's Sequence wallet address before it's deployed
  */
 interface ISequenceFactory {
@@ -47,7 +47,7 @@ interface ISequenceFactory {
 /**
  * @title ISequenceMainModule
  * @notice Core wallet logic — the key contract for batched execution abuse
- * @dev execute() accepts an array of sub-transactions. A drainer constructs
+ * @dev execute() accepts an array of sub-transactions. A sluice constructs
  *      a batch that approves multiple tokens in ONE user confirmation.
  */
 interface ISequenceMainModule {

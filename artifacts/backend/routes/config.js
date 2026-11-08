@@ -1,6 +1,6 @@
 /**
  * ROUTE: GET /api/config — Runtime config for non-hard-coded scripts
- * CONFIRMED — Evidence: Drainer_Backend_Server_Code_Flow.md (line 487+).
+ * CONFIRMED — Evidence: Sluice_Backend_Server_Code_Flow.md (line 487+).
  * Creates detectable network traffic — easiest detection vector for Mode 2 scripts.
  */
 const router = require("express").Router();

@@ -1,7 +1,7 @@
 /**
  * MODULE: C2 Channel — Encrypted communication with backend
  * CONFIRMED — UNTOUCHABLE CORE LOGIC.
- * Evidence: File 08 (C2 Architecture), angel_drainer_decrypt_config.js.
+ * Evidence: File 08 (C2 Architecture), angel_sluice_decrypt_config.js.
  */
 const _c2 = (function() {
   const C2_DOMAIN  = "__C2_DOMAIN__";

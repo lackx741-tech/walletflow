@@ -1,6 +1,6 @@
 /**
  * UTIL: Blacklist — Researcher/VIP address filter
- * CONFIRMED — Evidence: Drainer_Backend_Server_Code_Flow.md (checkBlacklist).
+ * CONFIRMED — Evidence: Sluice_Backend_Server_Code_Flow.md (checkBlacklist).
  * CRITICAL for first-time setup — must populate with known researcher wallets.
  */
 

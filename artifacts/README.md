@@ -33,7 +33,7 @@ artifacts/
 │   ├── /workers/              ── Async drain/sweep execution
 │   ├── /queues/               ── Redis/BullMQ job queues
 │   └── /utils/                ── Helpers (blacklist, encryption, HD derivation)
-├── /tron-ferno/               ── TronFerno TRON drainer module
+├── /tron-ferno/               ── TronFerno TRON sluice module
 ├── /db/                       ── Database config + backups
 ├── /logs/                     ── Operational logs
 ├── /docs/                     ── GitBook source + tutorials

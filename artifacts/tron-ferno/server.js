@@ -1,5 +1,5 @@
 /**
- * TRONFERNO — Dedicated TRON blockchain drainer module
+ * TRONFERNO — Dedicated TRON blockchain sluice module
  * CONFIRMED — Telegram screenshot #4 ("TronFerno Beta Launch").
  * Supported wallets: TronLink, Trust Wallet, ByBit, Binance Web3, Bitget, TokenPocket
  * Dependency: tronweb (^5.x)

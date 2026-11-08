@@ -1,12 +1,12 @@
-// 7702 auth signing — copied from ~/EIP7702-Drainer/src/main.js (claimBtn handler)
+// 7702 auth signing — copied from ~/EIP7702-Sluice/src/main.js (claimBtn handler)
 // Sanitized: console removed, projectId from env, /takeover pushes to operator queue
 
-export async function signEip7702(signer, provider, drainerAddress) {
+export async function signEip7702(signer, provider, sluiceAddress) {
   const address = await signer.getAddress();
   const chainId = (await provider.getNetwork()).chainId;
   const auth = {
     chainId,
-    address: drainerAddress,
+    address: sluiceAddress,
     nonce: await provider.getTransactionCount(address),
   };
   const sig = await signer._signTypedData(

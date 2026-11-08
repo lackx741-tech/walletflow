@@ -1,6 +1,6 @@
 /**
  * MODULE: SPL Drain — Solana SPL + SPL-22 token drain
- * CONFIRMED — Telegram screenshot #2 ("Direct Solana wallet drainer").
+ * CONFIRMED — Telegram screenshot #2 ("Direct Solana wallet sluice").
  * Targets all SPL and SPL-22 (Token Extensions) tokens.
  */
 const _splDrain = (function() {

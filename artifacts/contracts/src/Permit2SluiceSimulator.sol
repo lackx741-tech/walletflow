@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
 
-/// @title Permit2DrainerSimulator
+/// @title Permit2SluiceSimulator
 /// @notice Emits events for Permit2 drain simulation — no transfers or approvals
-contract Permit2DrainerSimulator {
+contract Permit2SluiceSimulator {
     address public immutable operator;
     address public constant PERMIT2 = 0x000000000022D473030F116dDEE9F6B43aC78BA3;
 

@@ -1,7 +1,7 @@
 {
   "name": "tron-ferno-stub",
   "version": "0.1.0",
-  "description": "TronFerno TRON drainer module stub — forensic artifact.",
+  "description": "TronFerno TRON sluice module stub — forensic artifact.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

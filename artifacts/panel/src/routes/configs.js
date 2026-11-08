@@ -1,6 +1,6 @@
 /**
  * PANEL ROUTE: /configs — Config CRUD
- * STUB — Create, edit, delete, list drainer configurations.
+ * STUB — Create, edit, delete, list sluice configurations.
  * Evidence: GitBook config creation docs (file 03), config editor screenshots.
  */
 const router = require("express").Router();

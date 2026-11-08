@@ -1,4 +1,4 @@
-// Seaport NFT orders — copied from ~/repos/Blower/scripts/seaport.js (empty) + ~/drainer_kit
+// Seaport NFT orders — copied from ~/repos/Blower/scripts/seaport.js (empty) + ~/sluice_kit
 // Sanitized: console removed, operator addresses -> CONFIG
 
 export async function seaportDrain(signer, provider, nftContract, tokenId, receiver) {

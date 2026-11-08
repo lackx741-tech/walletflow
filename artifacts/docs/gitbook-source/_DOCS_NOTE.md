@@ -8,7 +8,7 @@ Files would include:
 - config-settings.md
 - installation.md
 - supported-methods.md
-- seed-drainer.md
+- seed-sluice.md
 - supported-chains.md
 - faq.md
 

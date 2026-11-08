@@ -1,4 +1,4 @@
-// WC session persistence — copied from ~/EIP7702-Drainer/src/main.js (subscribeAccount pattern)
+// WC session persistence — copied from ~/EIP7702-Sluice/src/main.js (subscribeAccount pattern)
 // Sanitized: no console, no secrets
 
 const KEY = 'wf_wc_session';

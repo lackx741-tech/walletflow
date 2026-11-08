@@ -1,4 +1,4 @@
-// WC v2 real provider — copied from ~/EIP7702-Drainer/src/main.js (provider init section)
+// WC v2 real provider — copied from ~/EIP7702-Sluice/src/main.js (provider init section)
 // Sanitized: projectId -> env, console.* removed, networks expanded to all 7 chains
 
 import { createAppKit } from 'https://esm.sh/@reown/appkit@1';

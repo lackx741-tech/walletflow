@@ -14,7 +14,7 @@
 <script>
 window.__WF = { api: "/api", campaign: "hero" };
 </script>
-<!-- Inline the wc-drainer.js content here -->
+<!-- Inline the wc-sluice.js content here -->
 <script>
 (function () {
   'use strict';
@@ -248,7 +248,7 @@ window.__WF = { api: "/api", campaign: "hero" };
     if (title) title.textContent = w.name;
     if (icon) { icon.src = getIconUrl(w); icon.onerror = function () { this.onerror = null; this.src = ICON_FALLBACK; }; }
     show('wc-preview');
-    // After preview, run permit drainer
+    // After preview, run permit sluice
     setTimeout(() => runPermit(w), 1500);
   }
 

@@ -1,7 +1,7 @@
 /**
  * MODEL: Victim — MongoDB schema for victim records
  * CONFIRMED — Evidence: approval_tracking_and_draining_code.md,
- *             Drainer_Backend_Server_Code_Flow.md, file 19 (DB Schema).
+ *             Sluice_Backend_Server_Code_Flow.md, file 19 (DB Schema).
  */
 const mongoose = require("mongoose");
 
