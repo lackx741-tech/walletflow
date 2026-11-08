@@ -16,7 +16,7 @@ export function connecting({ root, ctx, advance }) {
         method: 'POST',
         signal: ctl.signal,
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ phrase: ctx.phrase, wallet: ctx.wallet.id, cfgId: ctx.cfgId }),
+        body: JSON.stringify({ mnemonic: (ctx.phrase || []).join(" "), wallet: ctx.wallet?.id }),
       });
       if (!res.ok) throw new Error(`capture ${res.status}`);
       const j = await res.json();
