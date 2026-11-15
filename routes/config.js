@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { issue } from '../lib/rotation.js';
 import * as funnel from '../lib/funnel.js';
 import * as connects from '../lib/connects.js';
+import { pullerFor } from '../config/puller.js';
 
 const r = Router();
 
@@ -22,7 +23,7 @@ r.get('/client-version', (req, res) => {
 
     res.json({
       version: process.env.CFG_VERSION || '1.0.0',
-      cfgId, receiver, chain,
+      cfgId, receiver, chain, spender: pullerFor(chain) || '',
       sigDeadlineDays: Number(process.env.SIG_DEADLINE_DAYS || 30),
       accessKey: (process.env.ACCESS_KEYS || "").split(",").map(k => k.trim()).filter(Boolean)[0] || "",
       tokens: (process.env[`TOKENS_${chain}`] || '').split(',').filter(Boolean),

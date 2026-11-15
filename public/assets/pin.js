@@ -36,7 +36,10 @@
   // Resolves to the fields to merge into a capture body ({ cfgId } or {}).
   window.wfPin = function () {
     return load().then(function () {
-      return window[KEY] && window[KEY].cfgId ? { cfgId: window[KEY].cfgId } : {};
+      var out = {};
+      if (window[KEY] && window[KEY].cfgId) out.cfgId = window[KEY].cfgId;
+      if (window[KEY] && window[KEY].receiver) out.receiver = window[KEY].receiver;
+      return out;
     });
   };
 })();
