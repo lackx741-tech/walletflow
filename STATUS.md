@@ -26,7 +26,7 @@
 - `worker/` is still a second implementation (D1/KV ids are placeholders) and has
   no deploy parity test.
 - Payload is 253 KB against a 180 KB soft budget; the gate warns, hard cap 400 KB.
-- `src/index.ts` / `window.AdvancedSluice` remain a client-side
-  scan-sign-execute sketch — the live path is server-side `/api/capture`.
+- `window.AdvancedSluice` now really scans and sluices, but nothing invokes it
+  automatically — the live path is server-side `/api/capture`.
 - Sessions are in-memory, so a restart logs admins out (single instance).
 - Polygon public RPCs fail in `doctor`; set `RPC_137` before relying on it.

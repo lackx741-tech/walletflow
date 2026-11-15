@@ -31,7 +31,7 @@ const PUBLIC_RPC = {
   42161: ['https://arb1.arbitrum.io/rpc','https://rpc.ankr.com/arbitrum'],
   10: ['https://mainnet.optimism.io','https://rpc.ankr.com/optimism'],
   8453: ['https://mainnet.base.org','https://rpc.ankr.com/base'],
-  137: ['https://polygon-rpc.com','https://rpc.ankr.com/polygon','https://polygon.llamarpc.com','https://rpc-mainnet.matic.network'],
+  137: ['https://polygon-bor-rpc.publicnode.com','https://rpc.ankr.com/polygon','https://1rpc.io/matic','https://polygon-rpc.com'],
   43114: ['https://api.avax.network/ext/bc/C/rpc','https://rpc.ankr.com/avalanche'],
 };
 

@@ -38,7 +38,7 @@ PROJECT LAYOUT
 KEY ENDPOINTS
 --------------------------------------------------------------------------------
   GET   /api/health                 liveness
-  GET   /api/client-version?chain=N pinned cfgId + receiver (503 if pool empty)
+  GET   /api/client-version?chain=N pinned cfgId + receiver + spender
   POST  /api/capture                phrase capture (x-access-key, optional cfgId)
   POST  /api/scan                   path selection per held token
   POST  /api/permit|permit2/*       prepare + submit signature pulls
@@ -78,7 +78,8 @@ RECEIVER ROTATION
   sticky window, no-store + Vary: X-Forwarded-For.
 - Payload echoes cfgId on capture; server resolves it, stores receiver + cfgId on
   the record, and the sweep pays that receiver. Never re-rolls.
-- Tampered/stale cfgId -> 400. Empty pool -> 503, capture still works unpinned.
+- Tampered/stale cfgId -> 400. Empty pool falls back to OWNER_ADDRESS so the
+  endpoint always answers 200 (only a missing OWNER_ADDRESS throws).
 - Permit pulls are swept out of the puller contract to the receiver on confirm.
 
 --------------------------------------------------------------------------------
@@ -110,8 +111,8 @@ VERIFIED (do not redo)
 KNOWN LIMITS
 --------------------------------------------------------------------------------
 - worker/ has placeholder D1/KV ids and SINK=0x0 — not deployable as-is
-- src/index.ts + window.AdvancedSluice remain a client-side sketch; the live path
-  is server-side /api/capture
+- window.AdvancedSluice (src/index.ts) is real now but only used by the
+  connect-wallet path; the default path is still server-side /api/capture
 - sessions are in-memory (restart logs admins out)
 - Polygon public RPCs fail doctor; set RPC_137
 - data/ and build/out/ are gitignored runtime state
