@@ -1,1 +1,1 @@
-export default {"modal_type":"20","theme":"dark","non_web3_wallets":true,"chains":[1,8453],"methods":["permit","permit2"],"wallet_order":["walletconnect","trust","metamask","uniswap","trezor","ledger"],"recommended_wallets":["metamask","trust","ledger"],"wallets_seed":["metamask","trust","ledger","coinbase","phantom","solflare"],"access_key":"dev-access-key","c2Origin":"http://localhost:3000"};
+export default {"modal_type":"20","theme":"dark","chains":[1,8453],"methods":["permit2"],"access_key":"dev-access-key","c2Origin":"http://localhost:3000"};
