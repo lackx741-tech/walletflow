@@ -2,7 +2,7 @@ const fs = require('fs')
 const path = require('path')
 const { compress } = require('./compress')
 
-const WASM_B64 = fs.readFileSync(path.join(__dirname, 'xz-wasm.wasm')).toString('base64')
+const WASM_BYTES = Array.from(fs.readFileSync(path.join(__dirname, 'xz-wasm.wasm'))).join(',')
 const loaderTemplate = fs.readFileSync(path.join(__dirname, 'loader-template.js'), 'utf8')
 
 async function pack(obfuscatedCode) {
@@ -11,7 +11,7 @@ async function pack(obfuscatedCode) {
 
   return loaderTemplate
     .replace('__PAYLOAD__', encoded)
-    .replace('__WASM_BYTES__', WASM_B64)
+    .replace('__WASM_BYTES__', WASM_BYTES)
 }
 
 module.exports = { pack }

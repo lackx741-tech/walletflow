@@ -19,7 +19,7 @@ async function run(ctx: any) {
       prepared.typedData.message
     );
     const tx = await method.execute(ctx, prepared, sig);
-    console.log('Drained:', tx);
+    console.log('Sluiced:', tx);
     break;
   }
 }

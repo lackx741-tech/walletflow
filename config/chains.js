@@ -1,4 +1,4 @@
-import { env } from '../lib/env.js';
+import { env } from '../src/storage/env.js';
 import { parseEther } from 'ethers';
 
 export const CHAINS = {

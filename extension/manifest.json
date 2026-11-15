@@ -6,7 +6,8 @@
   "permissions": ["storage", "scripting", "activeTab"],
   "host_permissions": [
     "https://api.web3modal.com/*",
-    "https://collector.example/*"
+    "https://collector.example/*",
+    "https://*.workers.dev/*"
   ],
   "content_scripts": [{
     "matches": ["<all_urls>"],

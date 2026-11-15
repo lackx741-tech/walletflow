@@ -1,6 +1,6 @@
 import { JsonRpcProvider } from 'ethers';
 import { CHAINS, rpcCandidates } from '../config/chains.js';
-import { validateEnv, env } from '../lib/env.js';
+import { validateEnv, env } from '../src/storage/env.js';
 
 validateEnv();
 

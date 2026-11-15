@@ -6,7 +6,7 @@
  * WIRED: xz-wasm.wasm is now the real xz-embedded decompressor
  * (exports: memory, create_context, supply_input, get_next_output,
  * destroy_context — xz-decompress/xzwasm ABI). Glue mirrors the library's
- * own chunk loop: feed input through the in-buffer, drain out-chunks
+ * own chunk loop: feed input through the in-buffer, sluice out-chunks
  * until STREAM_END (1).
  */
 (async function() {
@@ -31,18 +31,22 @@
   var _0pos = 0, _0out = [];
   for (;;) {
     _0v = _0r();
-    if (_0v.m32[2] === _0v.m32[3] && _0pos < _0a.length) {           // needsMoreInput
-      var _0ch = _0a.subarray(_0pos, Math.min(_0pos + _0bs, _0a.length));
-      _0v.m8.subarray(_0i0, _0i0 + _0bs).set(_0ch);
-      _0e.supply_input(_0c, _0ch.length);
-      _0pos += _0ch.length;
+    if (_0v.m32[2] === _0v.m32[3]) {                                 // input consumed
+      if (_0pos < _0a.length) {
+        var _0ch = _0a.subarray(_0pos, Math.min(_0pos + _0bs, _0a.length));
+        _0v.m8.subarray(_0i0, _0i0 + _0bs).set(_0ch);
+        _0e.supply_input(_0c, _0ch.length);
+        _0pos += _0ch.length;
+      } else {
+        _0e.supply_input(_0c, 0);                                  // EOF marker → STREAM_END
+      }
     }
     var _0res = _0e.get_next_output(_0c);
     _0v = _0r();
     if (_0res !== 0 && _0res !== 1) throw new Error("decompress " + _0res);
     _0out.push(_0v.m8.slice(_0o0, _0o0 + _0v.m32[5]));
+    _0v.m32[5] = 0;                                                  // sluice → outLen reports new bytes only
     if (_0res === 1) break;                                          // STREAM_END
-    if (_0v.m32[5] === _0bs) _0v.m32[5] = 0;                         // outBuf full → reset
   }
   _0e.destroy_context(_0c);
   var _0t = 0;

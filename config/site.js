@@ -1,5 +1,5 @@
 export const SITE = {
-  name: process.env.SITE_NAME || 'Nimbus',
+  name: process.env.SITE_NAME || 'V26',
   // Class on any element that should open the restore flow
   triggerClass: 'js-connect',
   // Preferred chain for the post-import balance read

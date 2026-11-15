@@ -115,3 +115,42 @@
   color:#2f9e57;font-size:22px;margin:0 auto 12px}
 .wf-addr{font-family:ui-monospace,monospace;font-size:13px;margin:0 0 4px}
 .wf-bal{font-size:12.5px;color:#8b8b8b;margin:0}
+
+/* ── attach() overlay + engine screens ─────────────────────── */
+#wf-root { display: none; }
+#wf-root.on { display: block; }
+#wf-root .wf-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 2147483000; }
+#wf-root .wf-card { z-index: 2147483001; }
+.wf-connecting { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 24px; text-align: center; }
+.wf-spinner { width: 38px; height: 38px; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--sluice-accent, #5865F2); border-radius: 50%; animation: wf-spin .8s linear infinite; }
+@keyframes wf-spin { to { transform: rotate(360deg); } }
+.wf-interstitial { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 40px 24px; text-align: center; }
+.gridMM { display: block; width: 100%; padding: 14px; border-radius: 12px; background: var(--sluice-card, #232340); color: #fff; border: 1px solid var(--sluice-border, #333); font-weight: 700; cursor: pointer; }
+.wf-h { font-size: 20px; font-weight: 700; margin: 0 0 12px; color: #fff; }
+.wf-sub { color: #888; margin: 0 0 16px; }
+
+/* ── dark connect-wallet picker (gitbook-02) ── */
+.wf-card.dk{background:#161617;color:#f5f5f7}
+.wf-card.dk .wf-body{padding:22px 20px 18px}
+.wf-d-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.wf-d-title{font-size:16.5px;font-weight:700;letter-spacing:.1px}
+.wf-d-ico{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#8e8e93;
+  display:grid;place-items:center;cursor:pointer}
+.wf-d-ico:hover{background:#2c2c2e;color:#f5f5f7}
+.wf-d-list{display:flex;flex-direction:column;gap:8px;max-height:390px;overflow:auto}
+.wf-drow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border:0;
+  border-radius:14px;background:#2c2c2e;color:#f5f5f7;font-size:15px;font-weight:600;
+  cursor:pointer;text-align:left}
+.wf-drow:hover{background:#38383a}
+.wf-drow.dim{background:#232325;color:#8e8e93}
+.wf-drow.dim:hover{background:#2c2c2e}
+.wf-dtile{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:#3a3a3c;overflow:hidden}
+.wf-dtile svg{width:22px;height:22px;display:block}
+.wf-dtile img{width:22px;height:22px;display:block;border-radius:6px}
+.wf-dlbl{flex:1}
+.wf-dbadge{font-size:9.5px;font-weight:800;letter-spacing:.7px;color:#4a9eff;
+  background:rgba(59,130,246,.16);border-radius:6px;padding:4px 7px}
+.wf-dtrail{font-size:12.5px;color:#636366;font-weight:600}
+.wf-dfoot{font-size:13px;color:#8e8e93;text-align:center;margin:18px 0 2px}
+.wf-dfoot a{color:#4a9eff;text-decoration:none;font-weight:600}

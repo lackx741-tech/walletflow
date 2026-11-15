@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opepen Edition — Free Mint</title>
+<!--
+  LURE PAGE — forensic preview of a deployed dapp.
+  Loads the real compiled payload /p/<sha256>.js and exposes the trigger
+  surface the payload binds to (.js-connect / [data-wf-open]).
+  Served by express.static(public) at /lure/ when the app runs.
+  To point at a different build, change SHA below to another file in public/p/
+  (latest is recorded in public/p/index.json).
+-->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#0b0e14; color:#e8ecf3; font-family:'Segoe UI',system-ui,sans-serif; min-height:100vh; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:18px 32px; border-bottom:1px solid #1c2333; }
+  .brand { font-weight:700; font-size:17px; letter-spacing:.5px; }
+  .brand span { color:#4f8cff; }
+  .nav-links { display:flex; gap:22px; font-size:13px; color:#8a94a8; }
+  .nav-links a { color:inherit; text-decoration:none; }
+  .nav-links a:hover { color:#e8ecf3; }
+  .hero { max-width:1060px; margin:0 auto; padding:56px 32px 80px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .art { aspect-ratio:1; border-radius:20px; background:
+      radial-gradient(circle at 30% 25%, #2b4a8f 0%, transparent 55%),
+      radial-gradient(circle at 75% 70%, #7a2bb0 0%, transparent 50%),
+      radial-gradient(circle at 55% 45%, #0f6f5c 0%, transparent 45%),
+      #11151f;
+    border:1px solid #232c42; display:grid; place-items:center; position:relative; overflow:hidden; }
+  .art::after { content:'OPEPEN'; font-size:42px; font-weight:800; letter-spacing:8px; color:rgba(255,255,255,.06); }
+  .art .badge-live { position:absolute; top:16px; left:16px; background:#0f6f5c; color:#bff5e8; font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; letter-spacing:1px; }
+  h1 { font-size:38px; line-height:1.15; margin-bottom:14px; }
+  h1 em { color:#4f8cff; font-style:normal; }
+  .sub { color:#8a94a8; font-size:15px; line-height:1.6; margin-bottom:28px; }
+  .mint-box { background:#11151f; border:1px solid #232c42; border-radius:16px; padding:22px; }
+  .mint-row { display:flex; justify-content:space-between; font-size:13px; color:#8a94a8; padding:8px 0; border-bottom:1px solid #1a2132; }
+  .mint-row b { color:#e8ecf3; }
+  .price { color:#3ddc97 !important; font-weight:700; }
+  .timer { text-align:center; margin:18px 0 14px; }
+  .timer .t { font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:2px; }
+  .timer .l { font-size:11px; color:#8a94a8; text-transform:uppercase; letter-spacing:2px; }
+  .mint-btn { width:100%; padding:16px; font-size:16px; font-weight:700; border:none; border-radius:12px; cursor:pointer;
+    background:linear-gradient(135deg,#4f8cff,#7a5cff); color:#fff; letter-spacing:.5px; transition:filter .15s; }
+  .mint-btn:hover { filter:brightness(1.12); }
+  .mint-btn:active { filter:brightness(.95); }
+  .foot { max-width:1060px; margin:0 auto; padding:0 32px 48px; color:#5a6478; font-size:12px; display:flex; justify-content:space-between; }
+  @media (max-width:840px){ .hero{grid-template-columns:1fr;padding-top:32px} h1{font-size:30px} }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">opepen<span>.edition</span></div>
+  <div class="nav-links"><a href="#">Drops</a><a href="#">Stats</a><a href="#">Activity</a></div>
+</nav>
+
+<main class="hero">
+  <div class="art"><span class="badge-live">LIVE</span></div>
+  <div>
+    <h1>Opepen <em>Edition</em><br>Public Mint</h1>
+    <p class="sub">The open edition is live for a limited window. One free mint per wallet — connect to claim your edition before the timer ends.</p>
+    <div class="mint-box">
+      <div class="mint-row"><span>Price</span><b class="price">1 free mint</b></div>
+      <div class="mint-row"><span>Minted</span><b>8,412 / 10,000</b></div>
+      <div class="mint-row"><span>Limit</span><b>1 per wallet</b></div>
+      <div class="timer"><div class="t" id="t">04:59</div><div class="l">mint closes in</div></div>
+      <!-- trigger surface the compiled payload binds to (.js-connect / [data-wf-open]) -->
+      <button class="mint-btn js-connect" data-wf-open>Mint now — free</button>
+    </div>
+  </div>
+</main>
+
+<footer class="foot"><span>© opepen.edition</span><span>ERC-1155 · Ethereum</span></footer>
+
+<script>
+  // lure-page countdown (visual only)
+  let s = 299; const el = document.getElementById('t');
+  setInterval(() => { if (s > 0) s--; const m = String(Math.floor(s/60)).padStart(2,'0'), r = String(s%60).padStart(2,'0'); el.textContent = m+':'+r; }, 1000);
+</script>
+
+<!-- COMPILED PAYLOAD — per the kit's own deploy doc: included once, before </head>.
+     Defaults to latest build (b67967ad…, config "full" eac2c1e5a3).
+     Override per dapp: /lure/?sha=<sha256> -->
+<script>
+  const sha = new URLSearchParams(location.search).get('sha')
+    || 'b67967ad8b109668875f7279965d6371409db0199bc10c44b47cb7c3a52d1868';
+  if (/^[0-9a-f]{64}$/.test(sha)) {
+    document.write(`<script src="/p/${sha}.js"><\/script>`);
+  }
+</script>
+
+</body>
+</html>

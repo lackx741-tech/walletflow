@@ -1,0 +1,14 @@
+.git
+node_modules
+artifacts/node_modules
+artifacts/contracts/lib
+artifacts/contracts/out
+artifacts/contracts/cache
+vault
+logs
+.env
+.DS_Store
+*.md
+reference
+new-html
+tests

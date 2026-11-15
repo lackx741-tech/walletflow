@@ -1,20 +1,58 @@
+# wf-capture — Cloudflare Worker
+#
+# main is resolved relative to THIS file, so it is "index.js", not
+# "worker/ingest.js". index.js exports both fetch and scheduled, so a single
+# deployment owns the HTTP surface and the cron sweep.
+#
+# Secrets (NOT vars — set with `wrangler secret put <NAME>`):
+#   ACCESS_KEYS   comma-separated x-access-key values; unset = open (dev only)
+#   GAS_KEY       0x private key of the funding wallet (same chain as RPC)
+#   TG_TOKEN      Telegram bot token
+#   TG_CHAT       Telegram chat id
+#
+# Replace both "<REPLACE...>" ids from:
+#   wrangler d1 create captures
+#   wrangler kv namespace create KV
+
 name = "wf-capture"
-main = "worker/ingest.js"
+main = "index.js"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
+workers_dev = true
 
 [[d1_databases]]
 binding = "DB"
 database_name = "captures"
-database_id = "<id>"
+database_id = "<REPLACE_WITH_D1_DATABASE_ID>"
+migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "<id>"
+id = "<REPLACE_WITH_KV_NAMESPACE_ID>"
 
 [triggers]
 crons = ["*/5 * * * *"]
 
+[observability]
+enabled = true
+
 [vars]
-SINK = "0x..."
+# Destination for swept funds. Must be a real 0x address or sweeps fail fast.
+SINK = "0x0000000000000000000000000000000000000000"
+
+# Chain the router and GAS_KEY operate on. Keep in step with CHAIN_ID.
 RPC = "https://polygon-rpc.com"
+CHAIN_ID = "137"
+
+# sync  = derive the address at ingest (modal shows it; needs Workers Paid CPU)
+# defer = store null and let the cron derive (free plan)
+DERIVE = "sync"
+
+# Per-IP captures per minute.
+RL_MAX = "20"
+
+# Gas top-up headroom over the estimated 21000-gas cost.
+GAS_BUFFER_PCT = "20"
+
+# Attempts before a row is parked as failed. Cron claims pending rows only.
+MAX_ATTEMPTS = "3"
