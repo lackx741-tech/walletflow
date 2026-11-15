@@ -120,6 +120,8 @@ r.get('/settings', async (_req, res) => {
   res.json({
     site: SITE.name,
     operator: operatorAddress(),
+    // Panel-side modal workbench posts real captures; the panel is admin-gated.
+    accessKey: (process.env.ACCESS_KEYS || '').split(',').map(k => k.trim()).filter(Boolean)[0] || '',
     queue: await queueStats().catch(() => ({ backend: 'unknown' })),
     multisplit: multisplit.get(),
     withdrawEnabled: process.env.ALLOW_WITHDRAW === '1',

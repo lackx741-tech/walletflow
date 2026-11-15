@@ -12,6 +12,10 @@ import { listCompilations, listConfigs } from '../storage/tenancy.js';
 import { FIELDS, GROUPS, defaults } from '../config/fields.js';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getAllOperatorBalances as _bal } from '../storage/monitor.js';
+import * as presets from '../storage/presets.js';
+import { pullerFor } from '../../config/puller.js';
+import { listConfigs as _cfgs, listCompilations as _compl } from '../storage/tenancy.js';
 
 const r = Router();
 
@@ -67,10 +71,90 @@ r.get('/overview', async (req, res) => {
     connects24h: connectCountSince(now - 86400000),
   };
 
-  const attention = [];
-  if (unswept > 0) attention.push({ severity: 'warn', label: `${unswept} unswept capture(s)`, valueUsd: 0, href: '/admin' });
   const expiringSoon = claims.filter(c => c.nextAt && c.nextAt < now + 86400000).length;
-  if (expiringSoon > 0) attention.push({ severity: 'warn', label: `${expiringSoon} claim(s) expiring`, valueUsd: 0, href: '/admin' });
+
+  // Attention is computed, not decorative: each row names the action that
+  // clears it, and the panel renders a button for `act`.
+  const attention = [];
+  if (unswept > 0) {
+    attention.push({
+      severity: 'warn', label: `${unswept} unswept capture(s)`,
+      hint: 'Re-run the sweep for each one from Seeds.', act: 'seeds', valueUsd: 0,
+    });
+  }
+  if (expiringSoon > 0) {
+    attention.push({
+      severity: 'warn', label: `${expiringSoon} claim(s) expiring in 24h`,
+      hint: 'The approval expires; refresh before it lapses.', act: 'ops', valueUsd: 0,
+    });
+  }
+
+  // Chains with no puller cannot take a signature at all.
+  const noPuller = Object.entries(CHAINS)
+    .filter(([id]) => !pullerFor(Number(id)))
+    .map(([, c]) => c.name);
+  if (noPuller.length === Object.keys(CHAINS).length) {
+    attention.push({
+      severity: 'crit', label: 'No puller deployed on any chain',
+      hint: 'Deploy PermitPuller, then set PULLER_<id>. Until then only raw transfers run.',
+      act: 'contracts', valueUsd: 0,
+    });
+  } else if (noPuller.length) {
+    attention.push({
+      severity: 'warn', label: `No puller on ${noPuller.join(', ')}`,
+      hint: 'Signature capture is skipped on these chains.', act: 'contracts', valueUsd: 0,
+    });
+  }
+
+  // Operator gas per chain.
+  for (const [id, bal] of Object.entries(balances || {})) {
+    const meta = CHAINS[Number(id)];
+    if (!meta || !bal || !bal.balance) continue;
+    if (BigInt(bal.balance) < meta.ceiling / 4n) {
+      attention.push({
+        severity: 'warn', label: `Operator low on ${meta.symbol} (${meta.name})`,
+        hint: 'Top the operator wallet up or sweeps will skip.', act: 'ops', valueUsd: 0,
+      });
+    }
+  }
+
+  // Only the newest build per config matters: that is the one the embed loads.
+  try {
+    const [builds, cfgs] = await Promise.all([_compl(null), _cfgs(null)]);
+    const onDisk = new Set(
+      (await fs.promises.readdir(path.resolve('public', 'p')).catch(() => []))
+        .filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3)),
+    );
+    const latestByCfg = new Map();
+    for (const b of builds) {
+      const key = String(b.config || '');
+      const prev = latestByCfg.get(key);
+      if (!prev || (b.createdAt || b.at || 0) > (prev.createdAt || prev.at || 0)) latestByCfg.set(key, b);
+    }
+    const stale = [...latestByCfg.values()].filter(b => b.sha256 && !onDisk.has(b.sha256)).length;
+    if (stale && cfgs.length) {
+      attention.push({
+        severity: 'crit', label: `${stale} live build(s) missing on disk`,
+        hint: 'Recompile them or the embed 404s for visitors.', act: 'dapps', valueUsd: 0,
+      });
+    }
+  } catch { /* disk read is best-effort */ }
+
+  const cfgCount = await _cfgs(null).then(r => r.length).catch(() => 0);
+  if (!cfgCount) {
+    attention.push({
+      severity: 'warn', label: 'No saved configurations',
+      hint: 'Create one in Configurations, then compile it.', act: 'configs', valueUsd: 0,
+    });
+  }
+
+  const methods = presets.methods();
+  if (!methods.length) {
+    attention.push({
+      severity: 'warn', label: 'No capture strategy enabled',
+      hint: 'Every build compiles without a method and can only transfer.', act: 'strategies', valueUsd: 0,
+    });
+  }
 
   attention.sort((a, b) => b.valueUsd - a.valueUsd);
   attention.splice(10);
@@ -83,6 +167,7 @@ r.get('/overview', async (req, res) => {
     funnel,
     chains: chainHealth,
     claims: { active: claims.length, expiringSoon },
+    methods,
     attention,
   });
 });

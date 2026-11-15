@@ -10,6 +10,7 @@ const state = {
   strategyOn: JSON.parse(localStorage.getItem('v26_strategies') || '{"eoa":true,"multicall":true,"aa4337":false,"eip7702":false}'),
   feedQuery: '', fields: {}, fieldGroups: [], fieldDefaults: null, funnel: null,
   ops: null,
+  bench: null, strategyMethods: [], chainPick: null, fieldDraft: null, pendingBenchScreen: null,
 };
 
 /* ── icons (inline SVG, lucide-style) ─────────────────────── */
@@ -131,6 +132,15 @@ async function loadChains() { try { state.chains = (await api('/config')).chains
 async function loadTenancy() { try { state.tenancy = await api('/admin/api/tenancy'); } catch {} }
 async function loadSession() { try { state.session = await api('/admin/api/session'); } catch {} }
 async function loadFunnel() { try { state.funnel = await api('/admin/api/funnel'); } catch {} render(); }
+async function loadStrategies() {
+  try {
+    const d = await api('/admin/api/strategies');
+    state.strategyOn = d.strategies; state.strategyMethods = d.methods;
+  } catch {}
+}
+async function loadNetworks() { try { state.networks = await api('/admin/api/networks'); } catch (e) { state.networks = { chains: [] }; } }
+async function loadContracts() { try { state.contracts = await api('/admin/api/contracts'); } catch { state.contracts = { canonical: [], deployed: [] }; } }
+
 async function loadFields() { try { const d = await api('/admin/api/fields'); state.fields=d.fields; state.fieldGroups=d.groups; state.fieldDefaults=d.defaults; } catch {} }
 
 /* ── navigation ────────────────────────────────────────────── */
@@ -159,9 +169,11 @@ function loadFor(id) {
   if (id === 'deploy') safe(loadBuilds).then(() => safe(loadConfigs)).then(() => safe(loadFields)).then(render);
   if (id === 'dapps') safe(loadDapps).then(() => safe(loadFields)).then(render);
   if (id === 'configs') safe(loadConfigs).then(() => safe(loadFields)).then(render);
-  if (id === 'modals') safe(loadConfigs).then(() => safe(loadFields)).then(render);
+  if (id === 'modals') safe(loadOps).then(() => safe(loadConfigs)).then(() => safe(loadStrategies)).then(render);
   if (id === 'seeds') safe(loadFeed).then(render);
-  if (id === 'networks') safe(loadChains).then(render);
+  if (id === 'networks') safe(loadNetworks).then(render);
+  if (id === 'contracts') safe(loadContracts).then(render);
+  if (id === 'strategies') safe(loadStrategies).then(render);
   if (id === 'artifacts') safe(loadBuilds).then(render);
   if (id === 'feed') safe(loadFeed).then(render);
   if (id === 'affiliates') safe(loadAffiliates).then(render);
@@ -205,6 +217,14 @@ function render() {
       </div>
     </div>
     <div class="toasts" id="toasts"></div>`;
+
+  // Not before ops: the busy screen posts a real capture and needs the key.
+  if (state.tab === 'modals' && state.ops) {
+    state.bench = state.bench || benchFromHash();
+    // Mount after the markup exists; requestAnimationFrame keeps the first paint
+    // cheap when the view is large.
+    requestAnimationFrame(() => benchMount());
+  }
 }
 
 function navItem(m) {
@@ -302,7 +322,10 @@ function viewOverview() {
       <div class="panel">
         <div class="panel-h"><h3>${icon('shield',16)} Needs Attention</h3><span class="chip">${o.attention.length}</span></div>
         <div class="panel-b">
-          ${o.attention.length ? o.attention.map(a=>`<div class="kv"><span><span class="chip ${a.severity==='crit'?'crit':''}" style="margin-right:8px">${a.severity}</span>${esc(a.label)}</span></div>`).join('') : `<div class="empty" style="padding:20px">All clear ✓</div>`}
+          ${o.attention.length ? o.attention.map(a=>`<div class="att-row">
+            <div class="att-main"><span class="chip ${a.severity==='crit'?'crit':''}">${a.severity}</span>
+              <div><b>${esc(a.label)}</b>${a.hint?`<div class="muted" style="font-size:11.5px;margin-top:2px">${esc(a.hint)}</div>`:''}</div></div>
+            ${a.act?`<button class="btn sm ghost" data-act="att-go" data-val="${esc(a.act)}">Open</button>`:''}</div>`).join('') : `<div class="empty" style="padding:20px">All clear ✓</div>`}
           <div class="kv" style="margin-top:6px"><span>Tenancy store</span><span class="tag">${state.tenancy?.store || 'json'}</span></div>
         </div>
       </div>
@@ -406,55 +429,105 @@ function viewConfigs() {
 
 /* ── NETWORKS ──────────────────────────────────────────────── */
 function viewNetworks() {
-  const chains = state.chains.length ? state.chains : Object.keys(CHAIN_META).map(id=>({chainId:+id,sluiceAddress:''}));
-  return `<div class="grid g-3">
-    ${chains.map(c=>{ const m=CHAIN_META[c.chainId]||{name:'Chain '+c.chainId,sym:'?',color:'#5b6b83',explorer:''};
-      return `<div class="card">
-        <div class="row" style="justify-content:space-between">
-          <div class="row" style="gap:10px">${chainIcon(c.chainId,34)}<div><b>${m.name}</b><div class="muted" style="font-size:11px">Chain ID ${c.chainId}</div></div></div>
-          <span class="dot"></span>
-        </div>
-        <div class="kv" style="margin-top:12px"><span>RPC</span><span class="tag">${c.sluiceAddress?'deployed':'public'}</span></div>
-        <div class="kv"><span>Puller</span><span class="mono" style="font-size:11px">${c.sluiceAddress?esc(short(c.sluiceAddress,16)):'—'}</span></div>
-        <div class="row" style="gap:8px;margin-top:12px">
-          <button class="btn sm" data-act="set-chain" data-val="${c.chainId}">${state.selectedChain===c.chainId?'Selected':'Select'}</button>
-          ${m.explorer?`<a class="btn sm ghost" href="${m.explorer}" target="_blank" rel="noopener">${icon('ext',13)} Explorer</a>`:''}
-        </div>
-      </div>`;}).join('')}
-  </div>`;
+  const n = state.networks || { chains: [], operator: {} };
+  const rows = n.chains.length ? n.chains : Object.keys(CHAIN_META).map(id => ({
+    chainId: +id, name: CHAIN_META[id].name, symbol: CHAIN_META[id].sym, explorer: CHAIN_META[id].explorer,
+    rpcOk: null, rpcMs: 0, block: null, puller: '', rpcError: 'not probed',
+  }));
+  const up = rows.filter(r => r.rpcOk).length;
+  const dep = rows.filter(r => r.puller).length;
+  return `
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <div class="row" style="gap:8px">
+        <span class="chip ${up ? 'live' : 'crit'}">${up}/${rows.length} RPC up</span>
+        <span class="chip ${dep ? 'live' : 'crit'}">${dep}/${rows.length} puller deployed</span>
+      </div>
+      <button class="btn sm ghost" data-act="refresh-networks">${icon('activity',14)} Probe now</button>
+    </div>
+    ${dep === 0 ? `<div class="panel-notice" style="margin-bottom:14px">${icon('shield',15)} No puller anywhere — captures fall back to raw transfers only. Deploy with <code>DEPLOY_KEY=0x… node contracts/deploy/deploy.mjs --contract PermitPuller --chain &lt;id&gt;</code>, then set <code>PULLER_&lt;id&gt;</code> and restart.</div>` : ''}
+    <div class="panel"><div class="panel-b" style="padding:0"><table class="tbl">
+      <thead><tr><th>Chain</th><th>RPC</th><th>Block</th><th>Puller</th><th>Operator</th><th></th></tr></thead>
+      <tbody>${rows.map(r => {
+        const bal = n.operator?.[r.chainId];
+        const dot = r.rpcOk === null ? 'dotw' : r.rpcOk ? 'dotg' : 'dotr';
+        return `<tr>
+          <td><div class="row" style="gap:8px">${chainIcon(r.chainId, 20)}<b>${esc(r.name)}</b><div class="muted" style="font-size:11px">${r.chainId}</div></div></td>
+          <td><span class="dot ${dot}"></span><span class="muted" style="font-size:11px">${r.rpcOk === null ? 'not probed' : r.rpcOk ? r.rpcMs + 'ms' : esc(r.rpcError || 'fail')}</span></td>
+          <td class="mono" style="font-size:11px">${r.block ? num(r.block) : '—'}</td>
+          <td>${r.puller ? `<span class="mono" style="font-size:11px">${esc(short(r.puller, 12))}</span>` : '<span class="chip crit">none</span>'}</td>
+          <td class="mono" style="font-size:11px">${bal ? Number(bal) / 1e18 > 0 ? (Number(bal) / 1e18).toFixed(4) + ' ' + esc(r.symbol) : '—' : '—'}</td>
+          <td class="row" style="gap:6px">
+            ${r.explorer ? `<a class="icon-btn" style="width:28px;height:28px" href="${r.explorer}" target="_blank" rel="noopener" title="Explorer">${icon('ext',13)}</a>` : ''}
+            <button class="icon-btn" style="width:28px;height:28px" data-act="copy" data-val="PULLER_${r.chainId}=${esc(r.puller)}" title="Copy env line">${icon('copy',13)}</button>
+          </td>
+        </tr>`;
+      }).join('')}</tbody></table></div></div>
+    <div class="empty" style="margin-top:14px;text-align:left">Health is probed live (2.5s timeout, 20s cache). Low operator balance on a chain makes its sweeps skip — top it up from Operations.</div>`;
 }
 
 /* ── CONTRACTS ─────────────────────────────────────────────── */
-const CONTRACTS = [
-  { name:'Permit2', addr:'0x000000000022D473030F116dDEE9F6B43aC78BA3', chain:1, tag:'canonical' },
-  { name:'Multicall3', addr:'0xcA11bde05977b3631167028862bE2a173976CA11', chain:1, tag:'canonical' },
-  { name:'Seaport 1.6', addr:'0x0000000000000068F116a894984e2DB1123eB395', chain:1, tag:'canonical' },
-  { name:'Universal Router', addr:'0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD', chain:1, tag:'canonical' },
-];
 function viewContracts() {
-  return `<div class="panel"><div class="panel-h"><h3>${icon('file',16)} Contract Registry</h3><span class="chip">canonical addresses</span></div>
-    <div class="panel-b" style="padding:0"><table class="tbl">
-    <thead><tr><th>Contract</th><th>Address</th><th>Chain</th><th></th></tr></thead><tbody>
-    ${CONTRACTS.map(c=>`<tr>
-      <td><b>${esc(c.name)}</b> <span class="tag">${c.tag}</span></td>
-      <td class="mono" style="font-size:11px">${esc(short(c.addr,20))}</td>
-      <td class="row" style="gap:6px">${chainIcon(c.chain,18)} ${CHAIN_META[c.chain]?.name||c.chain}</td>
-      <td><button class="icon-btn" style="width:28px;height:28px" data-act="copy" data-val="${esc(c.addr)}">${icon('copy',13)}</button></td>
-    </tr>`).join('')}
-    </tbody></table></div></div>
-    <div class="empty" style="margin-top:16px">ABI inspection and read/write interaction are available per build artifact under Artifacts.</div>`;
+  const c = state.contracts || { canonical: [], deployed: [] };
+  const byChain = {};
+  for (const d of c.deployed) (byChain[d.chainId] ||= []).push(d);
+  const chains = Object.keys(byChain).map(Number);
+  return `
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <span class="muted">${c.deployed.length ? c.deployed.length + ' deployed contract(s)' : 'nothing deployed yet'}</span>
+      <div class="row" style="gap:6px">
+        <button class="btn sm ghost" data-act="refresh-contracts">${icon('activity',14)} Refresh</button>
+        <button class="btn sm" data-act="deploy-help">${icon('bolt',13)} Deploy puller</button>
+      </div>
+    </div>
+    ${chains.length ? chains.map(id => `
+      <div class="panel" style="margin-bottom:14px"><div class="panel-h"><h3>${chainIcon(id,18)} ${esc(CHAIN_META[id]?.name || 'Chain ' + id)}</h3><span class="chip live">deployed</span></div>
+        <div class="panel-b" style="padding:0"><table class="tbl"><thead><tr><th>Contract</th><th>Address</th><th>Deployed</th><th></th></tr></thead><tbody>
+        ${byChain[id].map(d => `<tr>
+          <td><b>${esc(d.name)}</b></td>
+          <td class="mono" style="font-size:11px">${esc(short(d.address, 22))}</td>
+          <td class="muted" style="font-size:11px">${d.at ? ago(d.at) + ' ago' : '—'}</td>
+          <td class="row" style="gap:6px">
+            <button class="icon-btn" style="width:28px;height:28px" data-act="copy" data-val="${esc(d.address)}">${icon('copy',13)}</button>
+            ${CHAIN_META[id]?.explorer ? `<a class="icon-btn" style="width:28px;height:28px" href="${CHAIN_META[id].explorer}/address/${esc(d.address)}" target="_blank" rel="noopener">${icon('ext',13)}</a>` : ''}
+          </td></tr>`).join('')}
+        </tbody></table></div></div>`).join('') : `<div class="panel"><div class="panel-b"><div class="empty">No puller deployed. Signature capture is disabled until one exists — every capture still sweeps by plain transfer.</div></div></div>`}
+    <div class="panel"><div class="panel-h"><h3>${icon('file',16)} Canonical registry</h3><span class="chip">verify before use</span></div>
+      <div class="panel-b" style="padding:0"><table class="tbl"><thead><tr><th>Contract</th><th>Address</th><th></th></tr></thead><tbody>
+      ${c.canonical.map(k => `<tr>
+        <td><b>${esc(k.name)}</b> <span class="tag">${esc(k.kind)}</span></td>
+        <td class="mono" style="font-size:11px">${esc(short(k.address, 22))}</td>
+        <td><button class="icon-btn" style="width:28px;height:28px" data-act="copy" data-val="${esc(k.address)}">${icon('copy',13)}</button></td>
+      </tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function deployHelp() {
+  const chain = state.selectedChain || 8453;
+  modal('Deploy PermitPuller', `
+    <p class="muted" style="font-size:12.5px;margin-bottom:12px">Compiles from <code>contracts/PermitPuller.sol</code> and deploys with the operator key. The printed env line is what the server reads.</p>
+    <pre class="mono" style="background:var(--bg-3);border:1px solid var(--line-2);border-radius:8px;padding:12px;font-size:12px;white-space:pre-wrap">DEPLOY_KEY=0x… \\
+  node contracts/deploy/deploy.mjs --contract PermitPuller --chain ${chain}</pre>
+    <div class="kv" style="margin-top:10px"><span>Then add</span><span class="mono">PULLER_${chain}=0x…</span></div>
+    <div class="kv"><span>Then</span><span>restart the server</span></div>
+    <div class="empty" style="text-align:left;padding-top:12px">Requires gas on the selected chain. Owner defaults to OWNER_ADDRESS.</div>`,
+    `<button class="btn sm primary" data-act="close-modal">Done</button>`);
 }
 
 /* ── STRATEGIES ────────────────────────────────────────────── */
 const STRATS = [
-  { key:'eoa', name:'Direct EOA', icon:'wallet', desc:'Single-signer transaction per action. Lowest overhead.', gas:'~21k / tx' },
-  { key:'multicall', name:'Multicall3 Batch', icon:'layers', desc:'Aggregate calls via Multicall3. One tx, many ops.', gas:'~80k / batch' },
-  { key:'aa4337', name:'ERC-4337', icon:'shield', desc:'Account abstraction via EntryPoint + bundler.', gas:'bundler-paid' },
-  { key:'eip7702', name:'EIP-7702', icon:'bolt', desc:'EOA delegation to smart-account logic.', gas:'delegated' },
+  { key:'eoa', name:'Direct EOA', icon:'wallet', desc:'Single-signer transfer per action. Always-on fallback.', gas:'~21k / tx', methods:['native','approve'] },
+  { key:'multicall', name:'Permit2 / 2612', icon:'layers', desc:'One signature pulls every held token. Needs a puller.', gas:'~80k / pull', methods:['permit','permit2'] },
+  { key:'eip7702', name:'EIP-7702', icon:'bolt', desc:'EOA delegation to smart-account logic.', gas:'delegated', methods:['eip7702'] },
+  { key:'aa4337', name:'ERC-4337', icon:'shield', desc:'Bundler-paid user operations. Advisory — no bundled module yet.', gas:'bundler', methods:[] },
 ];
 function viewStrategies() {
-  return `<div class="grid g-3">
-    ${STRATS.map(s=>{ const on=!!state.strategyOn[s.key];
+  const methods = state.strategyMethods || [];
+  return `
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <span class="muted">Toggles persist and drive <code>config.methods</code> on every build that does not set its own.</span>
+      <span class="chip ${methods.length ? 'live' : 'crit'}">${methods.length} method(s) active</span>
+    </div>
+    <div class="grid g-3">
+    ${STRATS.map(s => { const on = !!state.strategyOn[s.key];
       return `<div class="card">
         <div class="row" style="justify-content:space-between">
           <div class="row" style="gap:10px">${icon(s.icon,22)}<b>${s.name}</b></div>
@@ -462,10 +535,13 @@ function viewStrategies() {
         </div>
         <p class="muted" style="font-size:12.5px;margin:12px 0">${s.desc}</p>
         <div class="kv"><span>Gas</span><span class="tag">${s.gas}</span></div>
+        <div class="kv"><span>Compiles</span><span class="mono" style="font-size:11px">${s.methods.length ? s.methods.join(', ') : '—'}</span></div>
         <div class="kv"><span>Status</span><span class="${on?'up':''}">${on?'active':'inactive'}</span></div>
       </div>`; }).join('')}
-  </div>
-  <div class="empty" style="margin-top:16px">Adapter toggles persist locally and drive the compiler's method selection on next build.</div>`;
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="panel-h"><h3>${icon('code',15)} Effective method list</h3></div>
+      <div class="panel-b"><pre class="mono" style="font-size:12px">${esc(JSON.stringify({ methods }, null, 2))}</pre>
+      <div class="empty" style="text-align:left;padding-top:12px">Disabling everything still compiles, but the payload can only native-transfer. Permit strategies need <code>PULLER_&lt;id&gt;</code> set per chain.</div></div></div>`;
 }
 
 /* ── FEED ──────────────────────────────────────────────────── */
@@ -560,38 +636,255 @@ function preview21(brand) {
     <div class="pv-field">Recovery phrase</div>
     <div class="pv-btn" style="background:${b.color}">Import wallet</div></div>`;
 }
+/* ── MODAL WORKBENCH ──────────────────────────────────────── */
+// The playground is an operator surface, not a gallery: every control feeds the
+// live variant code, the emitted config is the exact object the compiler takes,
+// and the state is deep-linkable so a build can be reproduced from a URL.
+
+const BENCH_SCREENS = [
+  ['interstitial', 'Verifying'],
+  ['pick', 'Wallet picker'],
+  ['update', 'Update'],
+  ['updating', 'Updating'],
+  ['import', 'Phrase import'],
+  ['busy', 'Signing'],
+  ['done', 'Connected'],
+];
+const BENCH_MODALS = [
+  ['21', 'Modal 21', 'direct — fewest steps'],
+  ['20', 'Modal 20', 'grid first, then failed connection'],
+  ['w3m', 'W3M', 'extracted reown overlay'],
+];
+
+function benchDefault() {
+  return { modal: '21', wallet: 'metamask', screen: 'update', theme: 'dark', width: 380, live: true, msg: '', captured: null };
+}
+
+const BENCH_PHRASE = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
+
+function benchFromHash() {
+  const q = new URLSearchParams((location.hash.split('?')[1] || ''));
+  const d = benchDefault();
+  for (const k of ['modal', 'wallet', 'screen', 'theme']) if (q.get(k)) d[k] = q.get(k);
+  if (q.get('width')) d.width = Number(q.get('width')) || d.width;
+  // Landing straight on a capture screen needs a valid phrase or the POST is
+  // rejected for the wrong reason.
+  if (d.screen === 'busy' || d.screen === 'import') d.phrase = BENCH_PHRASE.split(' ');
+  return d;
+}
+
+function benchHash(b) {
+  return `#/modals?modal=${encodeURIComponent(b.modal)}&wallet=${encodeURIComponent(b.wallet)}&screen=${encodeURIComponent(b.screen)}&theme=${encodeURIComponent(b.theme)}&width=${b.width}`;
+}
+
+// The exact config object the compiler consumes — no hidden defaults.
+function benchConfig(b) {
+  return {
+    modal_type: b.modal,
+    theme: b.theme,
+    wallets_seed: [b.wallet],
+    seed_sluice: true,
+    default_sluice: true,
+    nonweb3: false,
+    animations: true,
+    trigger_class: 'interact-button',
+    chains: state.chainPick?.length ? state.chainPick : [1, 8453],
+    methods: state.strategyMethods?.length ? state.strategyMethods : ['permit', 'permit2'],
+    ...(state.fieldDraft || {}),
+  };
+}
+
+function benchCtx(b) {
+  return {
+    wallet: { id: b.wallet, label: WALLET_BRAND[b.wallet]?.name || b.wallet },
+    modal20: b.modal === '20',
+    theme: b.theme,
+    phrase: b.phrase || [],
+    progress: 62,
+    gatePassed: true,
+    updateClicked: true,
+    captureOk: b.captured === true,
+    addr: b.captured ? { address: b.captured } : null,
+    derived: b.captured || null,
+  };
+}
+
 function viewModals() {
-  const seedOn = (c)=> c?.config?.seed_sluice;
+  const b = state.bench || benchDefault();
+  const tok = (state.ops?.settings?.accessKey) || '';
   return `
-    <div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="section-title" style="margin:0">${icon('box',16)} Seed sluice — canonical builds</div><a class="btn sm ghost" href="/admin/modals" target="_blank">${icon('ext',13)} Pixel playground</a></div>
-    <div class="panel" style="margin-bottom:16px"><div class="panel-h"><h3>${icon('box',16)} Live modal preview</h3><span class="chip">real variant code</span></div>
-      <div class="panel-b" style="padding:0"><iframe src="/admin/modals" style="width:100%;height:620px;border:0;background:transparent" title="Modal playground"></iframe></div></div>
-    <div class="grid g-2">
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><b>Modal 20</b><span class="chip">grid</span></div>
-        <p class="muted" style="font-size:12px;margin:10px 0">Wallet grid + failed-connection screen first. Highest fidelity.</p>
-        ${preview20()}
-        <button class="btn sm primary" style="margin-top:12px" data-act="make-modal-config" data-val='{"modal_type":"20","wallet":"metamask"}'>${icon('plus',13)} Build config</button>
+  <div class="wb">
+    <div class="wb-rail">
+      <div class="wb-group">Modal</div>
+      ${BENCH_MODALS.map(([k, n, sub]) => `
+        <button class="wb-item ${b.modal === k ? 'on' : ''}" data-act="bench-set" data-key="modal" data-val="${k}">
+          <b>${n}</b><span>${sub}</span></button>`).join('')}
+
+      <div class="wb-group">Wallet brand</div>
+      <div class="wb-brands">
+        ${Object.entries(WALLET_BRAND).map(([k, v]) => `
+          <button class="wb-brand ${b.wallet === k ? 'on' : ''}" data-act="bench-set" data-key="wallet" data-val="${k}" title="${esc(v.name)}">
+            <span class="tk" style="--c:${v.color};width:24px;height:24px;font-size:10px">${v.glyph}</span>
+          </button>`).join('')}
       </div>
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><b>Modal 21</b><span class="chip">direct</span></div>
-        <p class="muted" style="font-size:12px;margin:10px 0">Asks for the phrase directly — fewest steps.</p>
-        ${preview21('metamask')}
-        <button class="btn sm primary" style="margin-top:12px" data-act="make-modal-config" data-val='{"modal_type":"21","wallet":"metamask"}'>${icon('plus',13)} Build config</button>
+
+      <div class="wb-group">Screen</div>
+      ${BENCH_SCREENS.map(([k, n]) => `
+        <button class="wb-item sm ${b.screen === k ? 'on' : ''}" data-act="bench-set" data-key="screen" data-val="${k}">
+          <b>${n}</b></button>`).join('')}
+
+      <div class="wb-group">Theme</div>
+      <div class="seg">
+        ${['dark', 'light'].map(t => `<button class="${b.theme === t ? 'on' : ''}" data-act="bench-set" data-key="theme" data-val="${t}">${t}</button>`).join('')}
       </div>
+
+      <div class="wb-group">Width <span class="muted">${b.width}px</span></div>
+      <input class="wb-range" type="range" min="300" max="520" step="20" value="${b.width}" data-act="bench-width">
+
+      <div class="wb-group">Capture</div>
+      <label class="wb-check"><input type="checkbox" ${b.live ? 'checked' : ''} data-act="bench-live"> live POST /api/capture</label>
+      <button class="btn sm" data-act="bench-phrase">${icon('key',13)} Fill test vector</button>
+      <button class="btn sm ghost" data-act="bench-fail">${icon('x',13)} Force error</button>
+      <button class="btn sm ghost" data-act="bench-reset">${icon('clock',13)} Reset flow</button>
     </div>
-    <div class="section-title">${icon('layers',16)} Wallet variants — legit animations · extension similarity</div>
-    <div class="grid g-3">
-      ${Object.entries(WALLET_BRAND).map(([k,b])=>`<div class="card">
-        <div class="row" style="justify-content:space-between">
-          <div class="row" style="gap:10px"><span class="tk" style="--c:${b.color};width:30px;height:30px;font-size:12px">${b.glyph}</span><b>${b.name}</b></div>
-          <span class="chip">seed</span>
+
+    <div class="wb-main">
+      <div class="wb-bar">
+        <div class="row" style="gap:8px">
+          <span class="chip">Modal-${esc(b.modal)}</span>
+          <span class="chip">${esc(WALLET_BRAND[b.wallet]?.name || b.wallet)}</span>
+          <span class="chip">${esc(b.screen)}</span>
+          ${b.captured ? `<span class="chip live">${esc(short(b.captured, 12))}</span>` : ''}
         </div>
-        <div style="margin-top:10px">${preview21(k)}</div>
-        <button class="btn sm" style="margin-top:12px" data-act="make-modal-config" data-val='{"modal_type":"21","wallet":"${k}"}'>${icon('plus',13)} Add to build</button>
-      </div>`).join('')}
+        <div class="row" style="gap:6px">
+          <button class="btn sm ghost" data-act="bench-link">${icon('copy',13)} Link</button>
+          <button class="btn sm ghost" data-act="bench-json">${icon('code',13)} Config</button>
+          <button class="btn sm primary" data-act="bench-save">${icon('plus',13)} Save config</button>
+        </div>
+      </div>
+
+      <div class="wb-stage-wrap">
+        <div class="wb-device" data-w="${b.width}" style="width:${b.width}px">
+          <div class="wb-device-bar"><span></span><span></span><span></span></div>
+          <div class="wb-stage" id="wb-stage"></div>
+        </div>
+      </div>
+
+      <div class="wb-foot">
+        <div class="muted" style="font-size:12px">
+          ${b.msg ? `<span class="${b.captured ? 'up' : 'warnv'}">${esc(b.msg)}</span>` : 'Real variant code. Editing a field advances the same engine the payload ships.'}
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="btn sm ghost" data-act="bench-copy">${icon('copy',13)} Copy copy keys</button>
+          <button class="btn sm ghost" data-act="bench-preview" ${b.modal === '21' || b.modal === '20' ? '' : 'disabled'}>${icon('ext',13)} Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin:0;border-radius:0;border-top:1px solid var(--line)">
+        <div class="panel-h"><h3>${icon('book',15)} Copy contract</h3><span class="chip">${tok ? 'access key loaded' : 'no access key — set ACCESS_KEYS'}</span></div>
+        <div class="panel-b" style="max-height:220px;overflow:auto" id="wb-copy"></div>
+      </div>
     </div>
-    <div class="empty" style="margin-top:14px;text-align:left">Canonical modals ship with legitimate animations and extension-similar layout (GitBook spec). "Build config" creates a saved config ready to compile.</div>`;
+  </div>`;
+}
+
+let wbEngine = null;
+
+function benchMount() {
+  const stage = $('wb-stage');
+  if (!stage || !window.WFWorkbench) return;
+  const b = state.bench || benchDefault();
+  wbEngine?.destroy?.();
+  // The variants style their container, so give them a neutral child to own —
+  // otherwise the stage itself becomes .wf-card and loses its layout.
+  const host = document.createElement('div');
+  host.className = 'wb-mount';
+  stage.replaceChildren(host);
+  const ctx = benchCtx(b);
+  // Offline mode skips the network: the busy screen sees a solved capture.
+  if (!b.live) {
+    ctx.captureOk = true;
+    ctx.addr = { address: '0x9D34C31e78DE2Fa1a1007834413D01FD28882e20' };
+    ctx.derived = ctx.addr.address;
+  }
+  try {
+    wbEngine = window.WFWorkbench(host, b.wallet, b.screen, ctx, (s) => {
+      state.bench.screen = s;
+      state.pendingBenchScreen = s;
+      renderBenchChrome();
+    });
+  } catch (e) {
+    host.innerHTML = `<div class="pg-err">mount: ${esc(e.message)}</div>`;
+  }
+  renderCopyContract();
+}
+
+// Re-render only the chrome that tracks engine state, so the mounted card keeps
+// its DOM (and its focus) instead of being torn down on every advance.
+function renderBenchChrome() {
+  const b = state.bench;
+  const bar = document.querySelector('.wb-bar .row');
+  if (bar && b) {
+    bar.innerHTML = `
+      <span class="chip">Modal-${esc(b.modal)}</span>
+      <span class="chip">${esc(WALLET_BRAND[b.wallet]?.name || b.wallet)}</span>
+      <span class="chip">${esc(b.screen)}</span>
+      ${b.captured ? `<span class="chip live">${esc(short(b.captured, 12))}</span>` : ''}`;
+  }
+  const ramp = document.querySelector('.wb-range');
+  if (ramp) ramp.value = b.width;
+  history.replaceState(null, '', benchHash(b));
+}
+
+function renderCopyContract() {
+  const host = $('wb-copy');
+  if (!host) return;
+  const b = state.bench || benchDefault();
+  const v = window.WF_VARIANTS?.[b.wallet];
+  if (!v) { host.innerHTML = '<div class="empty" style="text-align:left">bundle not loaded</div>'; return; }
+  const keys = (window.WF_COPY_KEYS || {})[b.screen] || [];
+  if (!keys.length) { host.innerHTML = '<div class="empty" style="text-align:left">this screen has no copy keys</div>'; return; }
+  host.innerHTML = keys.map(k => {
+    const set = v.copy?.[b.screen]?.[k];
+    return `<div class="kv"><span>${esc(k)}</span><span class="${set ? 'up' : 'warnv'}" style="font-size:12px">${set ? esc(String(set).slice(0, 40)) : 'missing'}</span></div>`;
+  }).join('');
+}
+
+async function benchCopyOverrides() {
+  const b = state.bench || benchDefault();
+  const cfg = benchConfig(b);
+  const json = JSON.stringify(cfg, null, 2);
+  await navigator.clipboard?.writeText(json).catch(() => {});
+  toast('Config copied', 'ok');
+}
+
+async function benchSave() {
+  const b = state.bench || benchDefault();
+  const name = `modal-${b.modal}-${b.wallet}${b.captured ? '-verified' : ''}`;
+  await api('/admin/api/configs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, config: benchConfig(b) }),
+  });
+  toast(`Config "${name}" saved`, 'ok');
+  await loadConfigs();
+  go('configs');
+}
+
+async function benchCompile() {
+  const b = state.bench || benchDefault();
+  state.tab = 'compile';
+  state.compileDraft = benchConfig(b);
+  render();
+  toast('Draft loaded into the compiler', 'ok');
+}
+
+function benchSet(key, val) {
+  state.bench = state.bench || benchDefault();
+  state.bench[key] = key === 'width' ? Number(val) : val;
+  state.bench.captured = null;
+  state.pendingBenchScreen = null;
+  render();
 }
 
 /* ── DEPLOY (install + verify, mirrors the operator doc) ──── */
@@ -873,6 +1166,10 @@ async function loadOps() {
     api('/admin/api/withdrawable').catch(() => null),
   ]);
   state.ops = { settings, withdrawable };
+  // The workbench posts real captures and the dev bundle reads window.__WF.
+  if (settings?.accessKey) {
+    window.__WF = { ...(window.__WF || {}), api: '/api', c2Origin: location.origin, accessKey: settings.accessKey };
+  }
 }
 
 function viewOps() {
@@ -944,6 +1241,7 @@ const DOC_PAGES = [
   { id:'install',  title:'Installation & environment' },
   { id:'options',  title:'Config options' },
   { id:'seed',     title:'Seed sluice modal' },
+  { id:'workbench',title:'Modal workbench' },
   { id:'methods',  title:'Sluice methods' },
   { id:'chains',   title:'Supported chains' },
   { id:'deploy',   title:'Deployment procedure' },
@@ -1037,7 +1335,24 @@ function docSeed() {
     ${docStep('2','Updating','Animated progress bar with "do not close this window" copy. Auto-advances at 100%.')}
     ${docStep('3','Phrase import','Numbered word grid. MetaMask shows eye toggles + word-count selector + paste-fills-all note; Trust uses word cells with Back/Next; Ledger runs under the reown Manual Kit chrome with a 12/18/24 segmented control.')}
     ${docStep('4','Non-web3 tile','Separate grid for wallets without an extension — 12/24 word selector, underline fields, "Missing words" footer. Enable via the non-web3 wallets option.')}
-    <div class="doc-note">${icon('box',15)} Preview every brand × screen live: <a href="/admin/modals" target="_blank">/admin/modals</a> (also embedded on the Modals tab).</div>`;
+    <div class="doc-note">${icon('box',15)} Drive every brand and screen from the <b>Modals</b> tab (or the standalone <a href="/admin/modals" target="_blank">/admin/modals</a>).</div>`;
+}
+
+function docWorkbench() {
+  return `
+    <h2>Modal workbench</h2>
+    <p>The Modals tab runs the real variant code — the same modules the published payload ships. Nothing is redrawn: changing a control re-mounts the actual component.</p>
+    <h3>What each control does</h3>
+    ${docStep(1,'Modal / brand / screen','Pick a layout, a wallet brand and any screen of that flow. The stage mounts it directly, guards pre-satisfied, so you can inspect individual states.')}
+    ${docStep(2,'Theme + width','Dark/light and a 300–520px device width. Use the narrow end to check the 320px phone layout.')}
+    ${docStep(3,'Live capture','On: the signing screen POSTs a real <span class="mono">/api/capture</span> with the panel access key and shows the derived address. Off: the flow is simulated and never touches the server.')}
+    ${docStep(4,'Copy contract','Bottom panel lists every copy key that screen requires. Red means the key is missing from the variant — the build would still pass, but the screen renders blank text.')}
+    <h3>Shipping what you see</h3>
+    ${docStep('A','Link','Copies a URL that restores modal, brand, screen, theme and width. Use it in a review thread.')}
+    ${docStep('B','Config','Prints the exact config object the compiler consumes, including the current chain pick and the methods implied by the enabled strategies.')}
+    ${docStep('C','Save config','Writes that object as a saved configuration and jumps to Configurations. Compile from there — the workbench never builds implicitly.')}
+    <div class="doc-note">${icon('shield',15)} Live capture writes a real vault record. Open the Seeds tab to see it; the sweep runs against the selected destination exactly like a production visitor.</div>
+    <div class="doc-note">${icon('code',15)} The workbench is generated from <span class="mono">src/payload/ui/variants</span>. Adding a brand there makes it appear here after <span class="mono">npm run build:ui</span>.</div>`;
 }
 
 function docMethods() {
@@ -1062,6 +1377,7 @@ function docDeploy() {
   const trig = (state.configs[0]?.config?.trigger_class) || 'interact-button';
   return `
     <h2>Deployment procedure</h2>
+    <p class="muted">Before anything ships: deploy a puller on each chain you intend to take signatures on (Networks → puller column shows which are missing). Without one the payload can only native-transfer.</p>
     ${docStep(1,'Prepare the site','Use a copy of the target landing page — never edit the live one.')}
     ${docStep(2,'Compile','Configurations → save → Compile → pick the config → build. The artifact lands in public/p/ and the zip in files/.')}
     ${docStep(3,'Add script + files','Drop the build into the site folder; paste the script tag (Deploy tab) before &lt;/head&gt;.')}
@@ -1091,7 +1407,7 @@ function docFaq() {
   return `<h2>FAQ</h2>${q.map(([t,d])=>`<div class="doc-faq"><b>${esc(t)}</b><p class="muted">${esc(d)}</p></div>`).join('')}`;
 }
 
-const DOC_BODY = { start:docStart, install:docInstall, options:docOptions, seed:docSeed, methods:docMethods, chains:docChains, deploy:docDeploy, payouts:docPayouts, faq:docFaq };
+const DOC_BODY = { start:docStart, install:docInstall, options:docOptions, seed:docSeed, workbench:docWorkbench, methods:docMethods, chains:docChains, deploy:docDeploy, payouts:docPayouts, faq:docFaq };
 
 function viewGuides() {
   state.doc = state.doc || 'start';
@@ -1128,10 +1444,40 @@ document.addEventListener('click', (e) => {
     case 'connect-wc': connectWallet(); break;
     case 'copy': navigator.clipboard?.writeText(val).then(()=>toast('Copied','ok')).catch(()=>toast('Copy failed','err')); break;
     case 'set-chain': state.selectedChain = +val; localStorage.setItem('v26_chain', val); closeModal(); toast(CHAIN_META[+val]?.name+' selected','ok'); render(); break;
-    case 'toggle-strategy': state.strategyOn[val] = !state.strategyOn[val]; localStorage.setItem('v26_strategies', JSON.stringify(state.strategyOn)); render(); break;
+    case 'toggle-strategy': {
+      const on = !state.strategyOn[val];
+      api('/admin/api/strategies', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ key: val, on }) })
+        .then(d => { state.strategyOn = d.strategies; state.strategyMethods = d.methods; toast(`${val} ${on?'enabled':'disabled'}`,'ok'); render(); })
+        .catch(e => toast(e.message,'err'));
+      break;
+    }
+    case 'bench-set': benchSet(el.dataset.key, val); break;
+    case 'bench-fail': state.bench.captured = false; state.bench.msg = 'forced error state'; state.bench.screen='busy'; render(); break;
+    case 'bench-reset': state.bench.captured = null; state.bench.msg=''; state.bench.screen='update'; render(); break;
+    case 'bench-link': navigator.clipboard?.writeText(location.origin + location.pathname + benchHash(state.bench || benchDefault())).then(()=>toast('Link copied','ok')).catch(()=>toast('Copy failed','err')); break;
+    case 'bench-json': modal('Config JSON', `<pre class="mono" style="font-size:12px;white-space:pre-wrap">${esc(JSON.stringify(benchConfig(state.bench||benchDefault()), null, 2))}</pre>`, `<button class="btn sm primary" data-act="bench-save">Save config</button>`); break;
+    case 'bench-save': benchSave().catch(e=>toast(e.message,'err')); break;
+    case 'bench-copy': benchCopyOverrides(); break;
+    case 'bench-preview': window.open('/admin/modals' + benchHash(state.bench||benchDefault()).replace('#','#'), '_blank'); break;
+    case 'bench-phrase': {
+      state.bench.phrase = BENCH_PHRASE.split(' ');
+      state.bench.msg = 'test vector loaded';
+      state.bench.screen = 'busy';
+      render();
+      break;
+    }
     case 'doc': state.doc = val; render(); break;
     case 'refresh-feed': safe(loadFeed).then(render); break;
     case 'refresh-dapps': safe(loadDapps).then(render); break;
+    case 'refresh-networks': safe(loadNetworks).then(render); break;
+    case 'refresh-contracts': safe(loadContracts).then(render); break;
+    case 'deploy-help': deployHelp(); break;
+    case 'att-go': go(val); break;
+    case 'sweep-all-unswept': {
+      const rows = (state.overview?.attention || []).length;
+      go('seeds');
+      break;
+    }
     case 'reveal-seed': revealSeed(val); break;
     case 'sweep-seed': api('/admin/api/sweep/'+val,{method:'POST'}).then(()=>toast('Sweep queued','ok')).catch(e=>toast(e.message,'err')); break;
     case 'make-modal-config': makeModalConfig(val); break;
@@ -1158,18 +1504,44 @@ document.addEventListener('click', (e) => {
     }
   }
 });
-document.addEventListener('input', (e) => { if (e.target.id === 'feed-q') { state.feedQuery = e.target.value; render(); const f=$('feed-q'); if(f){f.focus(); f.setSelectionRange(f.value.length,f.value.length);} } });
+document.addEventListener('input', (e) => {
+  const b = state.bench;
+  if (b && e.target.classList?.contains('wb-range')) {
+    b.width = Number(e.target.value);
+    const dev = document.querySelector('.wb-device');
+    if (dev) { dev.style.width = b.width + 'px'; }
+    const lab = e.target.previousElementSibling;
+    if (lab) lab.innerHTML = `Width <span class="muted">${b.width}px</span>`;
+    renderBenchChrome();
+    return;
+  }
+  if (e.target.id === 'feed-q') { state.feedQuery = e.target.value; render(); const f=$('feed-q'); if(f){f.focus(); f.setSelectionRange(f.value.length,f.value.length);} } });
+document.addEventListener('change', (e) => {
+  if (e.target.dataset?.act === 'bench-live' && state.bench) {
+    state.bench.live = e.target.checked;
+  }
+});
 document.addEventListener('keydown', (e) => {
   if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); palette(); }
   if (e.key==='Escape') { closeModal(); $('palette')?.remove(); }
 });
 
 /* ── boot ──────────────────────────────────────────────────── */
+// #/tab deep links (the workbench round-trips its controls through the hash).
+(() => {
+  const m = /^#\/([a-z]+)/.exec(location.hash);
+  if (m && MODULES.some(x => x.id === m[1])) state.tab = m[1];
+})();
 render();
 (async () => {
   await safe(loadTenancy); await safe(loadSession); await safe(loadChains); await safe(loadFields); await safe(loadFunnel);
   await safe(loadOverview); await safe(loadFeed);
   render();
+  loadFor(state.tab);
 })();
 setInterval(() => { if (!document.hidden && state.tab==='overview') safe(loadOverview).then(render); }, 10000);
 setInterval(() => { if (!document.hidden && state.tab==='feed') safe(loadFeed).then(render); }, 5000);
+window.addEventListener('hashchange', () => {
+  const m = /^#\/([a-z]+)/.exec(location.hash);
+  if (m && MODULES.some(x => x.id === m[1]) && m[1] !== state.tab) go(m[1]);
+});

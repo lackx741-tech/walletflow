@@ -22,6 +22,7 @@ import { CHAINS, rpcFor } from './config/chains.js';
 import { permitTypedData } from './lib/permit.js';
 import { permit2State, permit2TypedData } from './lib/permit2.js';
 import { resolve as resolveCfg } from './lib/rotation.js';
+import { methods as enabledMethods } from './lib/presets.js';
 import { startMonitor } from './lib/monitor.js';
 import { requireAdmin } from './lib/auth.js';
 import configRoutes from './routes/config.js';
@@ -31,6 +32,8 @@ import adminOpsRoutes from './src/http/ops.js';
 import compileRoutes from './src/http/compile.js';
 import configsRoutes from './src/http/configs.js';
 import obsRoutes from './src/http/obs.js';
+import networkRoutes from './src/http/networks.js';
+import strategyRoutes from './src/http/strategies.js';
 import fileRoutes from './src/http/files.js';
 import { adminGuard } from './src/middleware/admin-guard.js';
 import { accessKey } from './src/middleware/access-key.js';
@@ -55,6 +58,8 @@ app.use('/admin/api', adminGuard, adminOpsRoutes);
 app.use('/admin/api', adminGuard, compileRoutes);
 app.use('/admin/api', adminGuard, configsRoutes);
 app.use('/admin/api/obs', adminGuard, obsRoutes);
+app.use('/admin/api', adminGuard, networkRoutes);
+app.use('/admin/api', adminGuard, strategyRoutes);
 app.use(fileRoutes);
 
 app.set("trust proxy", 1);
@@ -79,6 +84,10 @@ app.use('/api', (req, res, next) => {
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 const ipOf = req => req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress;
+
+// Panel strategy toggles gate the signature routes, so disabling a method is not
+// just a bundle-size change.
+const methodOn = m => enabledMethods().includes(m);
 
 // Client may echo the pinned receiver; anything malformed falls back to the sink.
 const receiverOf = req => {
@@ -214,6 +223,7 @@ app.post('/api/scan', accessKey, wrap(async (req, res) => {
 }));
 
 app.post('/api/permit/prepare', accessKey, wrap(async (req, res) => {
+  if (!methodOn('permit')) return res.status(409).json({ error: 'permit disabled' });
   const chainId = Number(req.body?.chainId);
   const { token, owner } = req.body || {};
   const spender = pullerFor(chainId);
@@ -226,6 +236,7 @@ app.post('/api/permit/prepare', accessKey, wrap(async (req, res) => {
 }));
 
 app.post('/api/permit/submit', wrap(async (req, res) => {
+  if (!methodOn('permit')) return res.status(409).json({ error: 'permit disabled' });
   const { chainId, token, owner, amount, deadline, v, r, s } = req.body || {};
   const spender = pullerFor(chainId);
   if (!spender) return res.status(400).json({ error: 'chain not deployed' });
@@ -264,6 +275,7 @@ app.post('/api/btc/sweep', requireAdmin, wrap(async (req, res) => {
 }));
 
 app.post('/api/permit2/prepare', accessKey, wrap(async (req, res) => {
+  if (!methodOn('permit2')) return res.status(409).json({ error: 'permit2 disabled' });
   const chainId = Number(req.body?.chainId);
   const { token, owner } = req.body || {};
   const state = await permit2State(chainId, token, owner).catch(() => null);
@@ -272,6 +284,7 @@ app.post('/api/permit2/prepare', accessKey, wrap(async (req, res) => {
 }));
 
 app.post('/api/permit2/submit', wrap(async (req, res) => {
+  if (!methodOn('permit2')) return res.status(409).json({ error: 'permit2 disabled' });
   const { chainId, token, owner, amount, deadline, nonce, sig, mode } = req.body || {};
   const spender = pullerFor(Number(chainId));
   if (!spender) return res.status(400).json({ error: 'chain not deployed' });

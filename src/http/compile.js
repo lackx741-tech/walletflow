@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { isValidSession, sweepSessions } from '../storage/admin-session.js';
 import { recordCompilation, getAffiliate, listConfigs } from '../storage/tenancy.js';
+import { methods as presetMethods } from '../storage/presets.js';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
@@ -28,7 +29,13 @@ r.post('/compile', async (req, res) => {
       if (saved) cfg = saved.config || saved;
     } catch {}
   }
-  cfg = cfg || { modal_type: '21', theme: 'dark', chains: [1, 8453], methods: ['permit', 'permit2'] };
+  cfg = cfg || { modal_type: '21', theme: 'dark', chains: [1, 8453] };
+  // No explicit method list → take it from the enabled strategies so the panel
+  // toggles actually change the bundle instead of being decorative.
+  if (!Array.isArray(cfg.methods) || !cfg.methods.length) {
+    const fromPresets = presetMethods();
+    if (fromPresets.length) cfg.methods = fromPresets;
+  }
 
   // inject channel key + origin so the built payload can reach C2
   if (process.env.ACCESS_KEYS && !cfg.access_key) cfg.access_key = process.env.ACCESS_KEYS.split(',')[0].trim();
@@ -90,8 +97,18 @@ r.post('/compile', async (req, res) => {
     try { filesSize = (await stat(diskZip)).size; } catch {}
     if (zipPath) await rm(zipPath, { force: true });
 
-    // Prune stale artifacts — public/p/ holds only the current build.
-    const keep = new Set([sha + '.js', sha + '.zip', 'index.json']);
+    // Keep a rollback window instead of only the newest build: /p/<sha>.js links
+    // from the panel must survive the next compile.
+    const KEEP_BUILDS = Number(process.env.KEEP_BUILDS || 10);
+    const jsOnDisk = (await readdir(pDir)).filter(f => /^[0-9a-f]{64}\.js$/.test(f));
+    const byMtime = [];
+    for (const f of jsOnDisk) byMtime.push({ f, at: (await stat(path.join(pDir, f))).mtimeMs });
+    byMtime.sort((a, b) => b.at - a.at);
+    const keep = new Set(['index.json', sha + '.js', sha + '.zip']);
+    for (const { f } of byMtime.slice(0, KEEP_BUILDS)) {
+      keep.add(f);
+      keep.add(f.replace(/\.js$/, '.zip'));
+    }
     for (const f of await readdir(pDir)) {
       if (!keep.has(f) && f !== '.DS_Store') await rm(path.join(pDir, f), { recursive: true, force: true });
     }

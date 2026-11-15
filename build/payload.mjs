@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -60,8 +60,17 @@ const idxTmp = path.join('public', 'p', 'index.json.tmp');
 writeFileSync(idxTmp, JSON.stringify({ latest: sha, bytes: packed.length }));
 renameSync(idxTmp, path.join('public', 'p', 'index.json'));
 
-// Prune stale artifacts — public/p/ holds only the current build.
-const keep = new Set([sha + '.js', sha + '.zip', 'index.json']);
+// Keep a rollback window — /p/<sha>.js links from the panel outlive one build.
+const KEEP_BUILDS = Number(process.env.KEEP_BUILDS || 10);
+const builds = readdirSync('public/p')
+  .filter(f => /^[0-9a-f]{64}\.js$/.test(f))
+  .map(f => ({ f, at: statSync(path.join('public', 'p', f)).mtimeMs }))
+  .sort((a, b) => b.at - a.at);
+const keep = new Set(['index.json', sha + '.js', sha + '.zip']);
+for (const { f } of builds.slice(0, KEEP_BUILDS)) {
+  keep.add(f);
+  keep.add(f.replace(/\.js$/, '.zip'));
+}
 for (const f of readdirSync('public/p')) {
   if (!keep.has(f) && f !== '.DS_Store') rmSync(path.join('public', 'p', f), { recursive: true, force: true });
 }
