@@ -1,7 +1,3 @@
-let tail = Promise.resolve();
-
-export function enqueue(fn) {
-  const run = tail.then(fn, fn);
-  tail = run.catch(() => {});
-  return run;
-}
+// Compatibility shim — single module instance lives in lib/ so the express
+// surface and the admin routers never see two copies of the same state.
+export * from '../../lib/queue.js';

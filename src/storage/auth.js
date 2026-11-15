@@ -1,9 +1,3 @@
-import { env } from './env.js';
-
-export function requireAdmin(req, res, next) {
-  const sent = req.headers['x-admin-token'] || req.query.t;
-  if (!sent || sent !== env('ADMIN_TOKEN')) {
-    return res.status(401).json({ error: 'unauthorized' });
-  }
-  next();
-}
+// Compatibility shim — single module instance lives in lib/ so the express
+// surface and the admin routers never see two copies of the same state.
+export * from '../../lib/auth.js';
