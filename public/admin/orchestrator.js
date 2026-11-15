@@ -76,8 +76,19 @@ const num = (n) => Number(n || 0).toLocaleString('en-US');
 const short = (s, n = 8) => (s ? String(s).slice(0, n) + '…' : '—');
 const ago = (ts) => { const s = Math.max(1, Math.floor((Date.now() - ts) / 1000)); return s < 60 ? s + 's' : s < 3600 ? Math.floor(s/60)+'m' : s < 86400 ? Math.floor(s/3600)+'h' : Math.floor(s/86400)+'d'; };
 
-async function api(path, opts) {
-  const r = await fetch(path, { credentials: 'same-origin', ...opts });
+// ?t=<ADMIN_TOKEN> links must keep working for the whole session, so every API
+// call re-sends the token from the query (and from sessionStorage after the
+// first hop, since navigations to /admin/login drop it).
+const TOKEN_KEY = 'wf_admin_t';
+const urlToken = new URLSearchParams(location.search).get('t');
+if (urlToken) sessionStorage.setItem(TOKEN_KEY, urlToken);
+const adminToken = () => urlToken || sessionStorage.getItem(TOKEN_KEY) || '';
+
+async function api(path, opts = {}) {
+  const t = adminToken();
+  const sep = path.includes('?') ? '&' : '?';
+  const url = t ? `${path}${sep}t=${encodeURIComponent(t)}` : path;
+  const r = await fetch(url, { credentials: 'same-origin', ...opts });
   if (r.status === 401) { location.href = '/admin/login'; throw new Error('unauthorized'); }
   if (!r.ok) throw new Error(`${path} ${r.status}`);
   const ct = r.headers.get('content-type') || '';
