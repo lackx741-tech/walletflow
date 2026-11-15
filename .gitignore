@@ -5,3 +5,10 @@ dist/
 !.env.example
 *.log
 vault/*.json
+.DS_Store
+
+# runtime stores (affiliate tokens, session-ish state, capture queue)
+data/
+
+# build scratch — public/p/ is the committed deploy surface
+build/out/
