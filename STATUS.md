@@ -4,6 +4,15 @@
   without Mongo, and nothing in the request path can end the process.
 - State: green. `npm test` 18/18, `npm run test:e2e` 45/45.
 
+## Panel
+
+- Modals is a workbench over the real variant code: deep-linkable controls, live
+  capture, copy-contract panel, config emitter. W3M mounts the extracted overlay.
+- Networks/Contracts/Strategies are live: RPC health per candidate, puller and
+  deploy state, server-persisted strategy toggles that gate compile and the
+  permit routes (409 when off).
+- Overview attention is computed with the action that clears each row.
+
 ## Verified
 
 - `/p/` reads the `public/p/index.json` pointer; no Mongo on the hot path, 503

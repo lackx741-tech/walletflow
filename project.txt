@@ -58,6 +58,21 @@ HOW TO RUN
 5. npm test / npm run test:e2e (e2e needs the server up)
 
 --------------------------------------------------------------------------------
+PANEL
+--------------------------------------------------------------------------------
+- /admin Modals is a workbench: modal/brand/screen/theme/width from the hash,
+  live capture with the panel access key, per-screen copy contract, config
+  emitter that saves into Configurations. W3M mounts the extracted overlay.
+- Networks probes every RPC candidate (health, block), shows puller + operator
+  balance, and flags chains with no puller. Contracts reads deployed.json.
+- Strategies persist in data/settings.json and drive BOTH the compile method
+  list and the permit routes (409 when disabled). Keep the map in lib/presets.js
+  in sync with public/assets/methods/.
+- Overview attention is computed from state; each row carries its clearing action.
+- build/payload.mjs and the compile route keep the 10 newest builds
+  (KEEP_BUILDS) so /p/<sha>.js links survive a recompile.
+
+--------------------------------------------------------------------------------
 LOAD-BEARING RULES
 --------------------------------------------------------------------------------
 - instances: 1 — in-process queue, single operator nonce stream. Never scale.
