@@ -728,9 +728,9 @@ function viewModals() {
           </button>`).join('')}
       </div>
 
-      <div class="wb-group">Screen</div>
+      <div class="wb-group" style="${b.modal === 'w3m' ? 'opacity:.4' : ''}">Screen${b.modal === 'w3m' ? ' (brand flows)' : ''}</div>
       ${BENCH_SCREENS.map(([k, n]) => `
-        <button class="wb-item sm ${b.screen === k ? 'on' : ''}" data-act="bench-set" data-key="screen" data-val="${k}">
+        <button class="wb-item sm ${b.screen === k && b.modal !== 'w3m' ? 'on' : ''}" data-act="bench-set" data-key="screen" data-val="${k}" ${b.modal === 'w3m' ? 'style="opacity:.55"' : ''}>
           <b>${n}</b></button>`).join('')}
 
       <div class="wb-group">Theme</div>
@@ -800,6 +800,16 @@ function benchMount() {
   const host = document.createElement('div');
   host.className = 'wb-mount';
   stage.replaceChildren(host);
+  // The extracted reown overlay is a different capture, not a brand variant.
+  if (b.modal === 'w3m') {
+    const frame = document.createElement('iframe');
+    frame.src = '/assets/w3m-capture.html';
+    frame.style.cssText = 'width:100%;height:100%;min-height:520px;border:0;border-radius:10px;background:#0b0b0b';
+    frame.title = 'reown capture';
+    stage.replaceChildren(frame);
+    renderCopyContract();
+    return;
+  }
   const ctx = benchCtx(b);
   // Offline mode skips the network: the busy screen sees a solved capture.
   if (!b.live) {
