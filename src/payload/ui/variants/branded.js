@@ -1,0 +1,16 @@
+// Branded variant factory. All brands share the gitbook screens; the screens
+// dispatch on ctx.wallet.id so a pick in the list switches the whole flow.
+import mm from './metamask/index.js';
+
+export function makeBrand({ id, name, color }) {
+  return {
+    interstitial: mm.interstitial,
+    pick: mm.pick,
+    update: mm.update,
+    updating: mm.updating,
+    'import': mm['import'],
+    busy: mm.busy,
+    done: mm.done,
+    copy: { ...mm.copy, pick: { title: name, subtitle: 'Connect your wallet to continue' } },
+  };
+}

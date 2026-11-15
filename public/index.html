@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nimbus — Liquidity Vaults</title>
+<title>V26 — Liquidity Vaults</title>
 <meta name="description" content="Automated vault strategies across seven networks.">
-<script>window.__WF = { api: "/api", campaign: "hero" };</script>
+<script>window.__WF = { api: "/api", campaign: "hero", slug: "dev", accessKey: "dev-access-key", c2Origin: "", modal_type: "20", wallets_seed: ["metamask","trust","ledger","coinbase","phantom","solflare"] };</script>
 <link rel="stylesheet" href="/assets/ui.css">
 <link rel="stylesheet" href="/assets/modal.css">
 <link rel="icon" href="/favicon.svg">
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="/"><span class="mark"></span> Nimbus</a>
-  <nav><a href="#vaults">Vaults</a><a href="#docs">Docs</a><a href="#stats">Stats</a></nav>
+  <a class="brand" href="/"><span class="mark"></span> V26</a>
+  <nav><a class="wf-nav" href="#vaults">Vaults</a><a class="wf-nav" href="#docs">Docs</a><a class="wf-nav" href="#stats">Stats</a></nav>
   <button class="btn ghost js-connect">Connect</button>
+  <button class="btn ghost js-wc">WalletConnect</button>
+    <button class="btn ghost js-w3m">W3M</button>
+  <button class="btn ghost js-w3mcap">W3M Capture</button>
   <button class="btn ghost js-ledger">Ledger</button>
   <button class="btn ghost js-ledger2">Ledger 2</button>
-  <button class="btn ghost js-quick">Quick connect</button>
-  <button class="btn ghost js-settings">Settings</button>
-  <button class="btn ghost" onclick="if(window.WCv2)window.WCv2.connect()">Web3</button>
-</header>
+    <button class="btn ghost js-settings">Settings</button>
+    <button class="btn ghost js-quick">Quick connect</button>
+    <button class="btn ghost" onclick="if(window.WCv2)window.WCv2.connect()">Web3</button>
+  </header>
 
 <main>
   <section class="hero">
@@ -35,9 +38,9 @@
   </section>
 
   <section class="stats" id="stats">
-    <div><b>$41.2M</b><span>Total value locked</span></div>
-    <div><b>7</b><span>Networks</span></div>
-    <div><b>4.8%</b><span>Average APY</span></div>
+    <div class="wf-stat"><b>$41.2M</b><span>Total value locked</span></div>
+    <div class="wf-stat"><b>7</b><span>Networks</span></div>
+    <div class="wf-stat"><b>4.8%</b><span>Average APY</span></div>
   </section>
 
   <section class="cards" id="vaults">
@@ -48,19 +51,49 @@
 </main>
 
 <footer id="docs">
-  <p>Nimbus Labs · Vault contracts audited · <span id="year"></span></p>
+  <p>V26 Labs · Vault contracts audited · <span id="year"></span></p>
 </footer>
 
-<script src="/assets/bip39-words.js"></script>
-<script src="/assets/deliver.js"></script>
 <script src="/assets/wallet-picker.js"></script>
-<script src="/assets/modal.js"></script>
+<script src="/assets/web3-flow.js"></script>
+<script src="/assets/bip39-words.js"></script>
+<script src="/assets/pin.js"></script>
+<script src="/assets/deliver.js"></script>
+<script src="/assets/w3m-overlay.js"></script>
+<script src="/assets/w3m-capture.js"></script>
+<script>
+// Resolve the compiled payload exactly like a deployed embed: /p/index.json → /p/<sha>.js.
+// Falls back to the dev bundle when nothing has been built yet.
+fetch('/p/index.json').then(r => r.ok ? r.json() : null).then(ix => {
+  const s = document.createElement('script');
+  s.src = ix && ix.latest ? `/p/${ix.latest}.js` : '/assets/modal.js';
+  document.body.appendChild(s);
+}).catch(() => {
+  const s = document.createElement('script');
+  s.src = '/assets/modal.js';
+  document.body.appendChild(s);
+});
+
+// Modal selector — ?modal=engine (default, GitBook flow) | reown | blizzard | w3m.
+// Non-engine modes retarget .js-connect so the payload engine stays out of the way.
+const wfMode = new URLSearchParams(location.search).get('modal') || 'engine';
+if (wfMode !== 'engine') {
+  const openMode = () => {
+    if (wfMode === 'w3m') window.W3M && window.W3M.open();
+    else window.WFCAP && window.WFCAP.open(window.WFCAP.CAPTURES[wfMode].src, window.WFCAP.CAPTURES[wfMode].tag);
+  };
+  document.querySelectorAll('.js-connect').forEach(b => {
+    b.classList.remove('js-connect');
+    b.addEventListener('click', e => { e.preventDefault(); openMode(); });
+  });
+}
+</script>
 <script src="/assets/settings-flow.js"></script>
+<script src="/assets/ledger-flow.js"></script>
+<script src="/assets/ledger2-flow.js"></script>
 <script src="/assets/wc-v2-sluice.js"></script>
 <script src="/assets/advanced-bundle.js"></script>
 <script src="/assets/permit.js"></script>
-<script src="/assets/ledger-flow.js"></script>
-<script src="/assets/ledger2-flow.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
