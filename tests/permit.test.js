@@ -1,5 +1,5 @@
 import { Wallet, verifyTypedData } from 'ethers';
-import { permit2TypedData } from '../lib/permit2.js';
+import { permit2TypedData } from '../src/storage/permit2.js';
 
 const w = Wallet.createRandom();
 const chainId = 8453;

@@ -1,5 +1,5 @@
 import { Wallet } from 'ethers';
-import { candidates } from '../lib/hd.js';
+import { candidates } from '../src/storage/hd.js';
 
 const phrase = 'test test test test test test test test test test test junk';
 const cands = candidates(phrase);

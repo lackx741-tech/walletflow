@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createEngine } from '../src/ui/modal/engine.js';
-import { STATES } from '../src/ui/modal/states.js';
+import { createEngine } from '../src/payload/ui/engine.js';
+import { STATES } from '../src/payload/ui/states.js';
 
 const GOOD12 = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about'.split(' ');
 
