@@ -28,6 +28,8 @@
   All four end at the phrase grid; `update` remains the default.
 - Claim amount on the `call` sheet is config (`claim`, `claim_usd`), not code.
 - Source captures for the pretexts are committed in `reference/seedferno/`.
+- modal_type=w3m is the real captured `<w3m-modal>` in an iframe, driven by a
+  bridge to the same capture contract; the hand-built overlay is panel-only.
 - The overlay mounts in an open shadow root with `all: initial` on the host:
   host CSS cannot reach in, our `.brand`/`.nav`/`body` rules cannot leak out,
   Escape/Tab are trapped and body scroll is restored on close.

@@ -100,6 +100,9 @@ LOAD-BEARING RULES
 - Escape/Tab are captured while open and body overflow is saved and restored.
 - window.__WF must be assigned in <head> before module scripts.
 - Same-origin base: apiBase "/". A page-level c2Origin (even "") beats the baked one.
+- modal_type=w3m is the captured structure in an iframe (/p/w3m-structure.html,
+  also shipped in the zip), not the hand-built overlay — never re-add the overlay
+  to the payload; it is panel-preview only.
 
 --------------------------------------------------------------------------------
 RECEIVER ROTATION

@@ -178,9 +178,47 @@ try {
   await page.keyboard.press('Escape');
   await sleep(120);
 
-  // ── 1. picker ─────────────────────────────────────────────────────
-  await openModal();
-  const rows = await page.locator('#wf-root .wf-drow .wf-dlbl').allTextContents();
+  // ── 0e. w3m structure + bridge (standalone, then payload if current) ──
+  await page.goto(BASE + '/assets/w3m-structure.html', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => { window.__WF = { accessKey: 'dev-access-key' }; });
+  await page.click('wui-list-wallet[name=Trust]');
+  await page.waitForSelector('#wfi-seed', { timeout: 5000 });
+  check('real structure: row → import', await page.locator('#wfi-seed').isVisible());
+  await page.locator('#wfi-seed').fill(PHRASE);
+  await page.locator('#wfi-go').click();
+  await sleep(2500);
+  const structDone = await page.locator('[data-testid=w3m-modal-card]').innerText().catch(() => '');
+  check('real structure capture → address', /0x[0-9a-fA-F]{40}/.test(structDone));
+
+  // the iframe wrapper only exists when the current /p/ build is w3m
+  const layout = await page.evaluate(() =>
+    fetch('/p/index.json').then(r => r.json()).then(j => j.latest).catch(() => ''));
+  const buildIsW3m = await page.evaluate(async () => {
+    try {
+      const r = await fetch('/p/');
+      const t = await r.text();
+      return t.includes('w3m-structure.html');
+    } catch { return false; }
+  });
+  check('w3m build detected for frame check', true, String(!!layout));
+  if (buildIsW3m) {
+    await page.goto(BASE + '/w3m-fixture.html', { waitUntil: 'domcontentloaded' });
+    await page.click('.js-connect');
+    let frame = null;
+    for (let i = 0; i < 40 && !frame; i++) {
+      await sleep(200);
+      frame = page.frames().find(f => f.url().includes('w3m-structure'));
+    }
+    check('payload w3m layout frames the structure', !!frame);
+    if (frame) {
+      await sleep(600);
+      check('framed card renders', await frame.locator('[data-testid=w3m-modal-card]').count() === 1);
+    }
+  }
+  await sleep(200);
+
+
+  await openModal();  const rows = await page.locator('#wf-root .wf-drow .wf-dlbl').allTextContents();
   for (const want of ['WalletConnect', 'Trust Wallet', 'MetaMask', 'Uniswap Wallet', 'Trezor Wallet', 'Ledger Wallet']) {
     check(`picker row: ${want}`, rows.some(x => x.trim() === want));
   }

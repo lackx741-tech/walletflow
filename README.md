@@ -102,8 +102,9 @@ writes `public/p/release.json` (sha256, bytes, layout, pretext, origin, time).
 Warnings, not failures: dirty tree, no `PULLER_*`/`FACTORY_*` (permit routes will
 400 until one is deployed), artifact over the 180 KB soft budget.
 
-Layout decides what ships: `w3m` bundles the overlay, `20`/`21` builds drop it
-(~45 KB) and WalletConnect falls through to the Manual Kit instead of
+Layout decides what ships: `w3m` frames `w3m-structure.html` (the real captured
+modal, shipped in the zip and served at `/p/w3m-structure.html`); `20`/`21` drop
+the overlay and WalletConnect falls through to the Manual Kit instead of
 dead-ending.
 
 ## Modal structure
@@ -122,9 +123,13 @@ config ─┬─ copy/claim overrides (ctx.copy)
 ```
 
 Copy is resolved through `src/payload/ui/text.js`: screens ask `t(ctx, state, key,
-fallback)` and `ctx.copy` is the merged default+config map. The W3M overlay is a
-layout, not a product — same host, same config, same capture contract; it reads
-`window.__WF.copy.w3m` and only exists in `w3m` builds.
+fallback)` and `ctx.copy` is the merged default+config map.
+
+The `w3m` layout is the captured `<w3m-modal>` (structure in
+`public/assets/w3m-structure.html`, source in `reference/tower/`) inside an iframe
+on the same shadow host. The bridge is the only script in that file: row → import
+→ `POST /api/capture`, and a `close` postMessage back. It reads
+`window.__WF.copy.w3m` for its four strings.
 
 ## Permit path
 

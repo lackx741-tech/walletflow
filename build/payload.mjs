@@ -30,7 +30,9 @@ writeFileSync('build/methods.generated.js',
 // Layout registry — the W3M overlay is only bundled when the config asks for
 // that modal type, so 20/21 builds do not pay ~45 KB for an unreachable modal.
 const LAYOUT_IMPORTS = {
-  w3m: "import '../public/assets/w3m-overlay.js';",
+  // w3m renders the real captured structure in an iframe; the overlay stays
+  // for the panel preview only.
+  w3m: '',
 };
 writeFileSync('build/layouts.generated.js',
   (LAYOUT_IMPORTS[cfg.modal_type] || '') + `\nexport const LAYOUT = ${JSON.stringify(cfg.modal_type || '21')};\n`);
@@ -134,6 +136,7 @@ const extra = [];
 const addFile = (src, dest) => { try { extra.push({ name: dest, data: readFileSync(src) }); } catch {} };
 addFile('public/assets/bip39-words.js', 'scripts/bip39.js');
 // Capture-modal builds ship the extracted HTML next to payload.js as capture.html
+if (cfg.modal_type === 'w3m')      addFile('public/assets/w3m-structure.html', 'w3m-structure.html');
 if (cfg.modal_type === 'reown')    addFile('public/assets/w3m-capture.html', 'capture.html');
 if (cfg.modal_type === 'blizzard') addFile('public/assets/blizzard-capture.html', 'capture.html');
 for (const ic of ['metamask','trust','wallet-connect','generic-wallet','ledger','coinbase','phantom','solflare']) {

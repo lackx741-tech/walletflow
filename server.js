@@ -491,6 +491,15 @@ app.post('/takeover', wrap(async (req, res) => {
 
 // Latest compiled payload. Reads the pointer written by the compile route so
 // Mongo stays entirely off the hot path (it is optional here).
+// Served next to payload.js so the w3m layout can iframe it relatively, both
+// from /p/ here and from the deployment zip. Root alias covers pages that do
+// not live under /p/.
+app.get(['/w3m-structure.html', '/p/w3m-structure.html'], (_req, res) => {
+  res.type('text/html')
+    .set('Cache-Control', 'no-store')
+    .sendFile(path.join(dir, 'public', 'assets', 'w3m-structure.html'));
+});
+
 app.get('/p/', (_req, res) => {
   const dirP = path.join(dir, 'public', 'p');
   let latest = null;

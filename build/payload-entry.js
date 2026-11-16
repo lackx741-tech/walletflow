@@ -28,11 +28,41 @@ const mt = cfg.modal_type || '21';
 const SEL = (cfg.trigger_class ? '.' + cfg.trigger_class + ', ' : '') + '.js-connect, [data-wf-open]';
 
 if (mt === 'w3m') {
-  // Reown-style overlay modal — engine stays out of the way
+  // Renders the real captured structure (reference/tower) in an iframe, on the
+  // same shadow host as the engine. Isolation is the iframe's own; the frame is
+  // handed __WF and speaks two messages: nothing in, "close" out.
+  const host = window.__WFHost('w3m');
+  host.z = 2147483001;
+  // Resolve beside payload.js: works from /p/ (route) and from a deployment zip.
+  const here = document.currentScript && document.currentScript.src;
+  const SRC = here ? new URL('w3m-structure.html', here).href : 'w3m-structure.html';
+  let frame = null;
+  function open() {
+    host.mount(':host{background:transparent}');
+    if (!frame) {
+      const scrim = document.createElement('div');
+      scrim.style.cssText = 'position:fixed;inset:0;background:rgba(20,20,20,.8)';
+      scrim.onclick = () => host.close();
+      frame = document.createElement('iframe');
+      frame.src = SRC;
+      frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent';
+      frame.addEventListener('load', () => {
+        try { frame.contentWindow.__WF = window.__WF; } catch { /* cross-origin zip */ }
+      });
+      host.shadow.append(scrim, frame);
+    }
+    host.open();
+  }
+  host.onClose = () => {};
+  window.addEventListener('message', (e) => { if (e.data && e.data.wf === 'close') host.close(); });
   document.addEventListener('click', (e) => {
-    const t = e.target && e.target.closest && e.target.closest(SEL);
-    if (t) { e.preventDefault(); window.W3M && window.W3M.open(); }
+    const t = (e.composedPath ? e.composedPath() : [])
+      .find((n) => n.matches && n.matches(SEL));
+    if (!t) return;
+    e.preventDefault();
+    open();
   });
+  window.W3M = { open, close: () => host.close() };
 } else if (mt === 'reown' || mt === 'blizzard') {
   // Extracted capture modal — capture.html ships alongside payload.js in the deploy zip
     const CSS = `#wfcap{position:fixed;inset:0;z-index:2147483002;display:none;background:rgba(20,20,20,.8)}
