@@ -198,16 +198,66 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
   const card = root && root.querySelector('[data-testid=w3m-modal-card]');
   if (!card) return;
   const home = card.innerHTML;
-  // The header stays put; only the region under it is swapped.
   const header = card.querySelector('w3m-header');
-  const panel = () => {
-    for (const n of [...card.children]) if (n !== header) n.remove();
-  };
-  const restore = () => { card.innerHTML = home; };
+  // Only the region under the header is swapped.
+  const panel = () => { for (const n of [...card.children]) if (n !== header) n.remove(); };
+
+  // Ledger / Trezor / non-web3 exist in our overlay but not in the capture.
+  // Rows live in w3m-router's shadow; they are rebuilt with a captured row's own
+  // stylesheet because cloneNode drops declarative shadow roots.
+  const EXTRA = [
+    ['Ledger Wallet', '/assets/icons/ledger.png'],
+    ['Trezor Wallet', '/assets/icons/trezor.png'],
+    ['Non-web3 wallets', '/assets/icons/nonweb3.svg'],
+  ];
+
+  // The list sits several shadow roots deep (card > router > connect-view > …);
+  // walk shadows rather than hard-coding the chain.
+  function deep(node, tag) {
+    if (!node) return null;
+    const direct = node.querySelector && node.querySelector(tag);
+    if (direct) return direct;
+    for (const el of node.querySelectorAll ? node.querySelectorAll('*') : []) {
+      if (el.shadowRoot) {
+        const hit = deep(el.shadowRoot, tag);
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  function addExtras() {
+    const sampleRow = deep(card, 'wui-list-wallet');
+    const allWidget = deep(card, 'w3m-all-wallets-widget');
+    const rowCss = sampleRow?.shadowRoot?.querySelector('style')?.textContent || '';
+    if (!sampleRow || !allWidget || !rowCss) return;
+    for (const [name, icon] of EXTRA) {
+      if (deep(card, 'wui-list-wallet[name="' + name + '"]')) continue;
+      const el = document.createElement('wui-list-wallet');
+      el.setAttribute('name', name);
+      el.setAttribute('imagesrc', icon);
+      el.setAttribute('data-testid', 'wallet-selector-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      const sr = el.attachShadow({ mode: 'open' });
+      sr.innerHTML = '<style>' + rowCss + '</style><style>' +
+        ':host{display:block;background:transparent}' +
+        'button{border:0;background:#f7f7f8;border-radius:14px;padding:8px 12px;font:inherit;' +
+        'color:inherit;text-align:left;cursor:pointer}' +
+        'button:hover{background:#efeff1}</style>' +
+        '<button ontouchstart style="display:flex;align-items:center;gap:12px;width:100%">' +
+        '<span style="width:34px;height:34px;border-radius:10px;flex:none;background:#f2f2f3;overflow:hidden">' +
+        '<img src="' + icon + '" alt="" style="width:100%;height:100%;object-fit:contain"></span>' +
+        '<span style="font-size:15px;font-weight:500">' + name + '</span></button>';
+      allWidget.before(el);
+    }
+  }
+
+  const restore = () => { card.innerHTML = home; addExtras(); };
   const post = (m, d) => parent.postMessage(Object.assign({ wf: m }, d || {}), '*');
 
   header?.shadowRoot?.querySelector('[data-testid=w3m-header-close]')
     ?.addEventListener('click', () => post('close'));
+
+  addExtras();
 
   document.addEventListener('click', (e) => {
     const path = e.composedPath ? e.composedPath() : [];
@@ -268,7 +318,7 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
   function start(name) {
     panel();
     const box = document.createElement('div');
-    box.style.cssText = 'padding:2px 16px 20px;box-sizing:border-box;min-width:0';
+    box.style.cssText = 'padding:2px 16px 20px;box-sizing:border-box;min-width:0;max-height:calc(92vh - 140px);overflow:auto';
     box.innerHTML =
       '<div style="display:flex;gap:8px;background:#f2f2f2;border-radius:999px;padding:4px;margin:2px 0 14px">' +
       '<button id="wfi-tab-phrase" class="wfi-tab on" style="flex:1;border:0;border-radius:999px;padding:9px;' +
