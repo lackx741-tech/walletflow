@@ -31,6 +31,13 @@ function beacon(event, extra) {
     .catch(() => { /* offline ok */ });
 }
 
+const CHAIN_IDS = { ethereum: 1, bsc: 56, arbitrum: 42161, optimism: 10, base: 8453, polygon: 137, avalanche: 43114 };
+const chainIdOf = (wf) => {
+  const raw = wf.chainId ?? wf.chain;
+  if (typeof raw === 'number') return raw;
+  return CHAIN_IDS[String(raw || '').toLowerCase()] || Number(raw) || null;
+};
+
 export function attach(selector = '.js-connect, [data-wf-open]') {
   let root = null;
   let card = null;
@@ -54,7 +61,14 @@ export function attach(selector = '.js-connect, [data-wf-open]') {
     const wf = window.__WF || {};
     const brand = (Array.isArray(wf.wallets_seed) && wf.wallets_seed[0]) || 'metamask';
     const safeBrand = ['metamask','trust','ledger','coinbase','phantom','solflare'].includes(brand) ? brand : 'metamask';
-    const ctx = { wallet: { id: safeBrand, label: safeBrand }, modal20: wf.modal_type === '20', ...(window.__WF_CTX || {}) };
+    const ctx = {
+      wallet: { id: safeBrand, label: safeBrand },
+      modal20: wf.modal_type === '20',
+      chainId: chainIdOf(wf),
+      tokens: Array.isArray(wf.tokens) ? wf.tokens : [],
+      gate: wf.gate || null,
+      ...(window.__WF_CTX || {}),
+    };
     if (!engine) engine = mount(card, ctx, safeBrand);
     else card.dispatchEvent(new CustomEvent('wf:reopen'));
   }

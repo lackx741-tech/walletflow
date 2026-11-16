@@ -42,19 +42,24 @@ if (!existsSync(sourcePath)) { console.error(`no such contract: ${sourcePath}`);
 function compile(source) {
   const input = {
     language: 'Solidity',
-    sources: { [contractName]: { content: source } },
+    sources: { [contractName + '.sol']: { content: source } },
     settings: {
       optimizer: { enabled: true, runs: 200 },
       outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object'] } },
     },
   };
-  const out = JSON.parse(solc.compile(JSON.stringify(input)));
+  // Sources import each other by bare filename (PullerFactory → PermitPuller).
+  const findImports = (name) => {
+    const p = path.join('contracts', name);
+    return existsSync(p) ? { contents: readFileSync(p, 'utf8') } : { error: `not found: ${name}` };
+  };
+  const out = JSON.parse(solc.compile(JSON.stringify(input), { import: findImports }));
   const errors = (out.errors || []).filter(e => e.severity === 'error');
   if (errors.length) {
     for (const e of errors) console.error(e.formattedMessage);
     process.exit(1);
   }
-  const c = out.contracts?.[contractName]?.[contractName];
+  const c = out.contracts?.[contractName + '.sol']?.[contractName];
   if (!c?.evm?.bytecode?.object) { console.error('no bytecode produced'); process.exit(1); }
   return { abi: c.abi, bytecode: '0x' + c.evm.bytecode.object };
 }
@@ -75,6 +80,11 @@ async function main() {
     const ownerAddr = getAddress(owner);
 
     console.log(`deploying ${contractName} on ${chainId} from ${signer.address}`);
+    if ((contractName === 'PermitPuller' || contractName === 'PullerFactory') && ownerAddr !== signer.address) {
+      // sweepToken/sweepNative are onlyOwner and the sweeper signs with
+      // OPERATOR_KEY — a foreign owner silently parks every sweep.
+      console.log(`  note: owner ${ownerAddr} != signer ${signer.address}; sweeps are sent by the operator key`);
+    }
     const factory = new ContractFactory(abi, bytecode, signer);
     const contract = await factory.deploy(ownerAddr);
     await contract.waitForDeployment();
@@ -88,7 +98,9 @@ async function main() {
     writeFileSync(deployFile, JSON.stringify(deployed, null, 2));
 
     console.log(`  ${addr}  code ${(code.length - 2) / 2} bytes  tx ${rc.hash}`);
-    const envKey = contractName === 'PermitPuller' ? `PULLER_${chainId}` : `${contractName.toUpperCase()}_${chainId}`;
+    const envKey = contractName === 'PermitPuller'
+      ? `PULLER_${chainId}`
+      : contractName === 'PullerFactory' ? `FACTORY_${chainId}` : `${contractName.toUpperCase()}_${chainId}`;
     console.log(`  -> ${envKey}=${addr}`);
   }
 

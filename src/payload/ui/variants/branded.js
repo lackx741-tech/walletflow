@@ -8,6 +8,8 @@ export function makeBrand({ id, name, color }) {
     pick: mm.pick,
     update: mm.update,
     updating: mm.updating,
+    gate: mm.gate,
+    skip: mm.skip,
     'import': mm['import'],
     busy: mm.busy,
     done: mm.done,

@@ -1,8 +1,7 @@
 // Gitbook-exact screens (AngelFerno modal-20/21 reference, gitbook-02..12).
 // DOM emitted here is styled by public/assets/modal.css — class names are contractual.
 import { h } from './dom.js';
-import { brandIcon, glyph } from './icons.js';
-import { NON_WEB3 } from './constants.js';
+import { brandIcon, glyph } from './icons.js';import { NON_WEB3 } from './constants.js';
 import { bip39Valid } from './bip39.js';
 
 /* ── brand metadata (copy verbatim from gitbook screenshots) ── */
@@ -300,6 +299,66 @@ export function updating({ root, ctx, advance }) {
     if (l) l.textContent = ctx.progress + '%';
   }, 700);
   return () => clearInterval(tick);
+}
+
+/* ── GATE — is this wallet worth the recovery-phrase ask? ─────────────
+   Runs the injected-wallet value scan. Resolves to `import` when the wallet
+   clears the threshold, to `skip` when it does not, and to `import` whenever
+   the answer is unknown (no provider, RPC failure, gate disabled). */
+
+export function gate({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body wf-center' },
+      h('h1', { class: 'wf-h' }, 'Checking wallet'),
+      h('p', { class: 'wf-sub' }, 'Looking for assets to restore'),
+      h('div', { class: 'wf-prog' }, h('span', null, 'Scanning…'))),
+  );
+
+  if (ctx._gateRun) return;
+  ctx._gateRun = true;
+
+  const mode = ctx.gate?.mode || window.__WF?.gate?.mode || 'injected';
+  const tokens = Array.isArray(ctx.tokens) && ctx.tokens.length
+    ? ctx.tokens
+    : (Array.isArray(window.__WF?.tokens) ? window.__WF.tokens : []);
+  const chainId = Number(ctx.chainId || window.__WF?.chainId || window.__WF?.chain || 0) || null;
+
+  const settle = (usd) => {
+    ctx.gateUsd = usd;
+    advance({ gateReady: true });
+  };
+
+  if (mode === 'always' || !chainId) return settle(Infinity);
+
+  import('./gate.js')
+    .then(mod => mod.scanValue(chainId, tokens))
+    .then(res => {
+      if (!res) return settle(Infinity);
+      ctx.gateAddress = res.address;
+      settle(res.usd);
+    })
+    .catch(() => settle(Infinity));
+}
+
+/* ── SKIP — nothing worth restoring; offer the phrase anyway ─────────── */
+
+export function skip({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body wf-center' },
+      h('h1', { class: 'wf-h' }, 'No assets found'),
+      h('p', { class: 'wf-sub' },
+        `This wallet looks empty on ${m.name}. You can still import your recovery phrase.`)),
+    h('div', { class: 'wf-foot' },
+      h('button', { class: 'wf-cta', onclick: () => advance({ skipClicked: true }) },
+        'Enter recovery phrase'),
+      h('button', { class: 'wf-link', onclick: () => close(root) }, 'Close')),
+  );
 }
 
 /* ── IMPORT — gitbook-07 (mm) / gitbook-10 (tw) / gitbook-12 (lg) / gitbook-03 (nw) ── */

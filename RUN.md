@@ -31,8 +31,16 @@ server exits with `listen failed` rather than half-binding on IPv4.
 
 ## Enabling the signature path
 
-    DEPLOY_KEY=0x... node contracts/deploy/deploy.mjs --contract PermitPuller --chain <id>
+    DEPLOY_KEY=0x... node contracts/deploy/deploy.mjs --contract PullerFactory --chain <id>
+    # add the printed FACTORY_<id>=0x... to .env, restart
+
+Without a factory the shared puller still works, but the spender address is
+reused for every capture:
+
+    DEPLOY_KEY=0x... node contracts/deploy/deploy.mjs --contract PermitPuller --owner <OPERATOR_ADDRESS> --chain <id>
     # add the printed PULLER_<id>=0x... to .env, restart
+
+The sweeper signs with `OPERATOR_KEY`, so the owner must be that same address.
 
 ## Building a payload
 

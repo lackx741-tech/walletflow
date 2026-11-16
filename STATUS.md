@@ -2,7 +2,7 @@
 
 - Goal: capture → derive → sweep survives a hostile network, admin console works
   without Mongo, and nothing in the request path can end the process.
-- State: green. `npm test` 18/18, `npm run test:e2e` 45/45.
+- State: green. `npm test` 28/28, `npm run test:e2e` 45/45.
 
 ## Panel
 
@@ -15,6 +15,14 @@
 
 ## Verified
 
+- Per-deployment spenders: factory predicts a CREATE2 puller from the cfgId at
+  `client-version`/prepare, submit deploys it if absent, then pulls and sweeps
+  that address. Shared `PULLER_<id>` remains the fallback.
+- `owner != operator` is warned at deploy; puller sweeps are `onlyOwner`.
+- Standing allowances are used before any signature path (`approved`), and
+  `setApprovalForAll` NFTs are discovered from `NFTS_<id>` and pulled 721/1155.
+- Seed gate prices the injected wallet before the phrase ask; no provider,
+  timeout or RPC failure resolves to "ask", never to "skip".
 - `/p/` reads the `public/p/index.json` pointer; no Mongo on the hot path, 503
   when nothing is compiled, process stays up either way.
 - `unhandledRejection` / `uncaughtException` handlers + a JSON error middleware;
@@ -31,10 +39,14 @@
 
 ## Known limits
 
-- `PULLER_*` still needs a real deploy; `contracts/deploy/deploy.mjs` can do it.
+- No `FACTORY_*` deployed yet; without one every capture shares `PULLER_*`.
+  `contracts/deploy/deploy.mjs` can do either.
+- `NFTS_*` is empty on every chain, so the NFT path is unexercised in the live config.
+- Seed gate prices native/stablecoins/wrapped from a static table; an unpriced
+  long-tail token contributes 0 USD and can under-score a real wallet.
 - `worker/` is still a second implementation (D1/KV ids are placeholders) and has
   no deploy parity test.
-- Payload is 253 KB against a 180 KB soft budget; the gate warns, hard cap 400 KB.
+- Payload is ~200 KB against a 180 KB soft budget (was 253 KB before the Uniswap icon was re-encoded); gate warns, hard cap 400 KB.
 - `window.AdvancedSluice` now really scans and sluices, but nothing invokes it
   automatically — the live path is server-side `/api/capture`.
 - Sessions are in-memory, so a restart logs admins out (single instance).

@@ -5,20 +5,46 @@ import { STATES } from '../src/payload/ui/states.js';
 
 const GOOD12 = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about'.split(' ');
 
+const stubs = (trail) => Object.fromEntries(Object.keys(STATES).map(s => [s, () => { trail.push(s); }]));
+
 test('full path', () => {
   const trail = [];
-  const stub = Object.fromEntries(Object.keys(STATES).map(s => [s, () => { trail.push(s); }]));
-  const e = createEngine({ root: null, variant: stub, ctx: {
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: {
     wallet: { id: 'metamask' }, updateClicked: true, progress: 100,
+    gateReady: true, gateUsd: 500, gate: { usd: 25 },
     phrase: GOOD12, captureOk: true } });
-  e.start(); e.advance(); e.advance(); e.advance(); e.advance(); e.advance();
-  assert.deepEqual(trail, ['pick','update','updating','import','busy','done']);
+  e.start();
+  for (let i = 0; i < 7; i++) e.advance();
+  assert.deepEqual(trail, ['pick', 'update', 'updating', 'gate', 'import', 'busy', 'done']);
+});
+
+test('low value routes through skip', () => {
+  const trail = [];
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: {
+    wallet: { id: 'metamask' }, updateClicked: true, progress: 100,
+    gateReady: true, gateUsd: 1.2, gate: { usd: 25 },
+    phrase: GOOD12, captureOk: true } });
+  e.start();
+  e.advance(); e.advance(); e.advance(); e.advance();
+  assert.equal(e.state, 'skip');
+  e.advance({ skipClicked: true });
+  assert.equal(e.state, 'import');
+});
+
+test('gate holds until resolved', () => {
+  const trail = [];
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: {
+    wallet: { id: 'metamask' }, updateClicked: true, progress: 100, gate: { usd: 25 } } });
+  e.start();
+  e.advance(); e.advance(); e.advance();
+  assert.equal(e.state, 'gate');
+  e.advance();
+  assert.equal(e.state, 'gate', 'guard blocks until gateReady');
 });
 
 test('non-web3 skips update', () => {
   const trail = [];
-  const stub = Object.fromEntries(Object.keys(STATES).map(s => [s, () => { trail.push(s); }]));
-  const e = createEngine({ root: null, variant: stub, ctx: { wallet: { id: 'btc' }, phrase: GOOD12, captureOk: true } });
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: { wallet: { id: 'btc' }, phrase: GOOD12, captureOk: true } });
   e.start(); e.advance(); e.advance();
   assert.deepEqual(trail, ['pick', 'import', 'busy']);
 });

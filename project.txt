@@ -29,7 +29,7 @@ PROJECT LAYOUT
   src/storage/         tenancy adapter; every other file is a lib/ shim
   src/payload/         the shipped browser payload (modal engine + capture)
   lib/                 vault, hd, sweeper, permit, permit2, claims, rotation, queue
-  contracts/           PermitPuller, Delegate7702, deploy/deploy.mjs
+  contracts/           PermitPuller, PullerFactory (CREATE2), Delegate7702, deploy/deploy.mjs
   worker/              optional CF Worker (D1 + cron) — not deployed
   build/               payload.mjs, modal preview, size gate
   public/              landing pages, admin console, public/p/ built payloads
@@ -40,8 +40,10 @@ KEY ENDPOINTS
   GET   /api/health                 liveness
   GET   /api/client-version?chain=N pinned cfgId + receiver + spender
   POST  /api/capture                phrase capture (x-access-key, optional cfgId)
-  POST  /api/scan                   path selection per held token
+  POST  /api/scan                   path selection per held token + nft discovery
   POST  /api/permit|permit2/*       prepare + submit signature pulls
+  POST  /api/approved/submit        pull standing ERC-20 allowances (no signature)
+  POST  /api/nft/submit             pull setApprovalForAll NFTs (721/1155)
   POST  /api/gas/topup              operator-funded gas top-up
   POST  /api/beacon, /api/connect   funnel + connect telemetry
   GET   /p/                         newest compiled payload (public/p/index.json)
@@ -83,6 +85,12 @@ LOAD-BEARING RULES
 - src/storage/* are shims over lib/* — two copies of a module means two copies
   of its in-memory state (sessions, queue, caches). Keep the shims.
 - Permit2 domain has NO "version" field; USDC version is "2".
+- Sweeps are signed by OPERATOR_KEY and puller sweeps are onlyOwner — the puller
+  owner must be the operator.
+- Prefer FACTORY_<id>: the spender is a fresh CREATE2 contract predicted from the
+  cfgId (salt). Without it the shared PULLER_<id> is reused per chain.
+- SEED_GATE=injected gates the phrase ask on the injected wallet's USD value;
+  no provider must resolve to "ask", never to "skip".
 - window.__WF must be assigned in <head> before module scripts.
 - Same-origin base: apiBase "/". A page-level c2Origin (even "") beats the baked one.
 
@@ -102,7 +110,7 @@ ARTIFACT PIPELINE
 --------------------------------------------------------------------------------
   NODE_ENV=production C2_ORIGIN=https://... npm run build:all
   npm run payload -- <config.json>
-Soft budget 180 KB (warn), hard cap 400 KB (refuse + clean up). Current: ~253 KB.
+Soft budget 180 KB (warn), hard cap 400 KB (refuse + clean up). Current: ~200 KB.
 Production builds with a localhost origin are refused.
 
 --------------------------------------------------------------------------------
@@ -114,7 +122,7 @@ DEPLOY A PULLER
 --------------------------------------------------------------------------------
 VERIFIED (do not redo)
 --------------------------------------------------------------------------------
-- 18 unit/boot/admin tests, 45-check e2e walk (both green)
+- 28 unit/boot/admin/contract tests, 45-check e2e walk (both green)
 - /p/ 503s without a build and does not kill the process
 - topup survives a missing/failing RPC
 - admin api surface all JSON, never the SPA fallback

@@ -4,7 +4,7 @@ import { variants } from '../src/payload/ui/variants/index.js';
 // Preview safety: never let a screen hit the network.
 if (typeof window !== 'undefined') window.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ address: '0xpreview' }) });
 
-const SCREENS = ['interstitial', 'pick', 'update', 'updating', 'import', 'busy', 'done'];
+const SCREENS = ['interstitial', 'pick', 'update', 'updating', 'gate', 'skip', 'import', 'busy', 'done'];
 const BRANDS = ['metamask', 'trust', 'ledger', 'trezor', 'coinbase', 'phantom', 'solflare', 'rabby', 'zerion', 'uniswap', 'walletconnect'];
 const LABELS = {
   metamask: 'MetaMask', trust: 'Trust Wallet', ledger: 'Ledger', trezor: 'Trezor',

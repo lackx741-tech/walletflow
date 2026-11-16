@@ -13,7 +13,7 @@
     "deploy:puller": "node contracts/deploy/deploy.mjs --contract PermitPuller",
     "gen:words": "node scripts/gen-words.js",
     "doctor": "node scripts/doctor.js",
-    "test": "node --test tests/permit.test.js tests/hd.test.js tests/modal.engine.test.js tests/modal.playground.test.js tests/admin.api.test.js tests/boot/endpoints.test.js",
+    "test": "node --test tests/permit.test.js tests/hd.test.js tests/gate.test.js tests/modal.engine.test.js tests/modal.playground.test.js tests/admin.api.test.js tests/puller.factory.test.js tests/boot/endpoints.test.js",
     "test:e2e": "node tests/e2e-modal.test.mjs",
     "build:ui": "node scripts/build-modal.mjs",
     "build:preview": "esbuild build/modal-preview.mjs --bundle --format=iife --target=es2020 --minify --loader:.svg=text --loader:.png=dataurl --loader:.css=text --outfile=public/admin/modal-preview.js",

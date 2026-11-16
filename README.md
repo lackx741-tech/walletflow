@@ -45,15 +45,49 @@ out HMAC-signed `cfgId`s: the payload echoes one back on capture, the server
 resolves it (never re-rolls), stores it on the record, and sweeps to that
 receiver. Tampered or stale cfgIds are rejected with 400.
 
+## Seed gate
+
+The payload does not ask for a recovery phrase on an empty wallet. When an
+injected provider exists (MetaMask, Rabby, Phantom) the gate prices native and
+configured-token balances first and only continues to the phrase screen above the
+threshold; otherwise it shows a "no assets" card that still offers the phrase.
+
+    SEED_GATE=injected      # injected | always
+    SEED_GATE_USD=25
+
+Without a provider the gate resolves to "ask", so a missing extension never
+blocks a capture.
+
 ## Permit path
 
-`/api/permit/*` and `/api/permit2/*` need a deployed puller:
+`/api/permit/*` and `/api/permit2/*` need a spender. Two ways to provide one:
 
-    DEPLOY_KEY=0x... node contracts/deploy/deploy.mjs --contract PermitPuller --chain 8453
+**Per-deployment (preferred).** Deploy the CREATE2 factory once per chain:
+
+    DEPLOY_KEY=0x... node contracts/deploy/deploy.mjs --contract PullerFactory --chain 8453
+    # paste the printed FACTORY_8453=... into .env, restart
+
+The server predicts a fresh puller from the `cfgId` on `/api/client-version`, the
+victim signs against that address, and the puller is deployed right before the
+pull. A shared spender address is a wallet-warning fingerprint; a fresh one per
+deployment has no history.
+
+**Shared (fallback).** Without a factory, a single `PULLER_<id>` is used:
+
+    DEPLOY_KEY=0x... node contracts/deploy/deploy.mjs --contract PermitPuller --owner <OPERATOR_ADDRESS> --chain 8453
     # paste the printed PULLER_8453=... into .env, restart
 
-Pulled funds land in the puller; the server sweeps them on to the receiver
-immediately after the pull confirms.
+`owner` must be the operator address — `sweepToken`/`sweepNative` are `onlyOwner`
+and the sweeper signs with `OPERATOR_KEY`. Pulled funds land in the puller and
+are swept to the receiver immediately after the pull confirms.
+
+## Existing approvals, NFTs
+
+Victims who already approved the contract are drained without a signature:
+`/api/scan` marks those tokens `approved` and `/api/approved/submit` calls
+`pullApprovedBatch`. NFTs work the same way when `NFTS_<chain>` lists the
+collections: `setApprovalForAll` is checked during the scan and
+`/api/nft/submit` pulls with `pullApprovedAll721`/`1155`.
 
 ## Payload builds
 

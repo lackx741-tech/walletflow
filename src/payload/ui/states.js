@@ -9,7 +9,12 @@ export const STATES = {
   pick:     { guard: c => Boolean(c.wallet),
               next:  c => (NON_WEB3.has(c.wallet.id) ? 'import' : 'update') },
   update:   { guard: c => c.updateClicked === true, next: () => 'updating' },
-  updating: { guard: c => c.progress >= 100,        next: () => 'import' },
+  updating: { guard: c => c.progress >= 100,        next: () => 'gate' },
+  // Value gate: the screen resolves asynchronously and hands back gateUsd.
+  // Worth the ask → import; not worth it → skip, which still offers the phrase.
+  gate:     { guard: c => c.gateReady === true,
+              next:  c => (Number(c.gateUsd || 0) >= Number(c.gate?.usd ?? 0) ? 'import' : 'skip') },
+  skip:     { guard: c => c.skipClicked === true,   next: () => 'import' },
   import:   { guard: c => bip39Valid(c.phrase),     next: () => 'busy' },
   busy:     { guard: c => c.captureOk === true,     next: () => 'done' },
   done:     { guard: () => false,                   next: () => null },

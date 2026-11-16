@@ -17,6 +17,8 @@
 .wf-cta{width:100%;border:0;border-radius:999px;padding:15px;font-size:15px;
   font-weight:600;color:#fff;background:#111;cursor:pointer}
 .wf-cta:disabled{background:#a9a9a9;cursor:default}
+.wf-link{display:block;width:100%;margin-top:10px;border:0;background:none;
+  font-size:14px;color:#7a7a7a;cursor:pointer}
 .wf-grid{display:grid;gap:8px}
 .wf-in{width:100%;box-sizing:border-box;border:1px solid #dcdcdc;border-radius:11px;
   padding:13px 12px;font-size:14px;background:#fff;color:#111}
