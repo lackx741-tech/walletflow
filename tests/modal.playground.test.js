@@ -19,7 +19,7 @@ class El {
 
 // Every brand in src/payload/ui/variants and every screen the playground draws.
 const BRANDS = 11;
-const SCREENS = 9;
+const SCREENS = 14;
 
 function loadPlayground() {
   global.window = {}; global.location = { origin: 'http://localhost:3000', hostname: 'localhost' };

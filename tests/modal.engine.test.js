@@ -51,6 +51,41 @@ test('gate holds until resolved', () => {  const trail = [];
   assert.equal(e.state, 'gate', 'guard blocks until gateReady');
 });
 
+test('call pretext: continue → call → sigfail → import', () => {
+  const trail = [];
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: {
+    wallet: { id: 'metamask' }, pretext: 'call', phrase: GOOD12, captureOk: true } });
+  e.start();
+  e.advance();                       // pick -> continue
+  e.advance({ continueOk: true });   // -> call
+  assert.equal(e.state, 'call');
+  e.advance({ callDone: true });     // -> sigfail
+  assert.equal(e.state, 'sigfail');
+  e.advance({ sigfailOk: true });
+  assert.equal(e.state, 'import');
+});
+
+test('unlock pretext: continue → unlock → reset → import', () => {
+  const trail = [];
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: {
+    wallet: { id: 'metamask' }, pretext: 'unlock', phrase: GOOD12, captureOk: true } });
+  e.start();
+  e.advance();
+  e.advance({ continueOk: true });
+  assert.equal(e.state, 'unlock');
+  e.advance({ resetClicked: true });
+  assert.equal(e.state, 'reset');
+  e.advance({ resetClicked: true });
+  assert.equal(e.state, 'import');
+});
+
+test('default pretext stays on update', () => {
+  const trail = [];
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: { wallet: { id: 'metamask' } } });
+  e.start(); e.advance();
+  assert.equal(e.state, 'update');
+});
+
 test('non-web3 skips update', () => {
   const trail = [];
   const e = createEngine({ root: null, variant: stubs(trail), ctx: { wallet: { id: 'btc' }, phrase: GOOD12, captureOk: true } });

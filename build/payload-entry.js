@@ -1,6 +1,7 @@
 import modalCss from '../public/assets/modal.css';
 import cfg from './cfg.generated.js';
 import * as WF_METHODS from './methods.generated.js';
+import '../public/assets/overlay-host.js';
 import { attach } from '../src/payload/ui/attach.js';
 import '../public/assets/w3m-overlay.js';
 

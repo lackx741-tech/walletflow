@@ -89,8 +89,9 @@ LOAD-BEARING RULES
   owner must be the operator.
 - Prefer FACTORY_<id>: the spender is a fresh CREATE2 contract predicted from the
   cfgId (salt). Without it the shared PULLER_<id> is reused per chain.
-- SEED_GATE=injected gates the phrase ask on the injected wallet's USD value;
-  no provider must resolve to "ask", never to "skip".
+- Pretext is config (`pretext=update|continue|call|unlock`): connect beat → wallet-side
+  beat → plausible failure → phrase. Never let the phrase grid be the first screen.
+- `claim`/`claim_usd` are the amount the `call` sheet says the victim receives.
 - The overlay mounts in an open shadow root with `all: initial` on the host.
   Overlay CSS stays in modal.css and is handed over via `window.__WF_MODAL_CSS`;
   never inject ui.css into the host head (its `body` reset repaints the site).

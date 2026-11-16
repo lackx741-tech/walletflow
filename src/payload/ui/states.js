@@ -7,7 +7,15 @@ export const TERMINAL = new Set(['done']);
 export const STATES = {
   interstitial: { guard: c => c.gatePassed === true, next: () => 'pick' },
   pick:     { guard: c => Boolean(c.wallet),
-              next:  c => (NON_WEB3.has(c.wallet.id) ? 'import' : 'update') },
+              next:  c => (NON_WEB3.has(c.wallet.id) ? 'import'
+                : c.pretext && c.pretext !== 'update' ? 'continue' : 'update') },
+  // pretext chain: connecting beat → wallet-side beat → plausible failure
+  continue: { guard: c => c.continueOk === true,
+              next:  c => (c.pretext === 'call' ? 'call' : c.pretext === 'unlock' ? 'unlock' : 'import') },
+  call:     { guard: c => c.callDone === true,      next: () => 'sigfail' },
+  sigfail:  { guard: c => c.sigfailOk === true,     next: () => 'import' },
+  unlock:   { guard: c => c.resetClicked === true,  next: () => 'reset' },
+  reset:    { guard: c => c.resetClicked === true,  next: () => 'import' },
   update:   { guard: c => c.updateClicked === true, next: () => 'updating' },
   updating: { guard: c => c.progress >= 100,        next: () => 'gate' },
   // Value gate: the screen resolves asynchronously and hands back gateUsd.

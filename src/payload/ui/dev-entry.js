@@ -3,6 +3,7 @@
 // arbitrary screen with a controllable ctx, so the playground drives the real
 // variant code instead of a redrawn mock.
 import modalCss from '../../../public/assets/modal.css';
+import '../../../public/assets/overlay-host.js';
 import { attach } from './attach.js';
 import { createEngine } from './engine.js';
 import { variants } from './variants/index.js';

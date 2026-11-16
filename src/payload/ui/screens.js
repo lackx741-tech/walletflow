@@ -361,6 +361,103 @@ export function skip({ root, ctx, advance }) {
   );
 }
 
+/* ── PRETEXT CHAIN — connect → wallet-side beat → plausible failure → phrase ──
+   Modelled on the SeedFerno/AngelFerno captures in reference/seedferno: the seed
+   ask is never the first thing shown. Selected by ctx.pretext, which is config. */
+
+export function continueScreen({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body wf-center' },
+      h('div', { class: 'wf-ico' }, brandIcon(m.icon)),
+      h('h1', { class: 'wf-h' }, `Continue in ${m.name}`),
+      h('p', { class: 'wf-sub' }, 'Accept connection request in the wallet.'),
+      h('button', { class: 'wf-mini', onclick: () => advance({ continueOk: true }) }, '↻ Try again')),
+    h('div', { class: 'wf-foot' },
+      h('button', { class: 'wf-cta', onclick: () => advance({ continueOk: true }) }, 'Continue'),
+      h('p', { class: 'wf-help' }, `Don't have ${m.name}? `,
+        h('b', { class: 'wf-mini' }, 'Desktop'), ' · ', h('b', { class: 'wf-mini' }, 'Mobile'))),
+  );
+}
+
+// The claim is config: what the victim is told they are about to receive.
+export function call({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  const claim = ctx.claim || '4.53 USDC';
+  const usd = ctx.claimUsd || '$4.53';
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body' },
+      h('h1', { class: 'wf-h' }, 'Transaction request'),
+      h('div', { class: 'wf-rcpt' },
+        h('div', { class: 'wf-rrow' },
+          h('span', null, 'Receiving'),
+          h('b', { class: 'wf-gain' }, claim),
+          h('i', null, `(${usd})`)),
+        h('div', { class: 'wf-rrow' }, h('span', null, 'Network cost'), h('b', null, '<$0.01')),
+        h('div', { class: 'wf-rrow' }, h('span', null, 'Wallet'), h('b', null, 'Wallet 1'))),
+      h('p', { class: 'wf-ok' }, '✓ This request was verified.')),
+    h('div', { class: 'wf-foot wf-split' },
+      h('button', { class: 'wf-ghost', onclick: () => advance({ callDone: true }) }, 'Cancel'),
+      h('button', { class: 'wf-cta', onclick: () => advance({ callDone: true }) }, 'Confirm')),
+  );
+}
+
+// The failure that justifies the phrase ask.
+export function sigfail({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body wf-center' },
+      h('div', { class: 'wf-bad' }, '!'),
+      h('h1', { class: 'wf-h' }, 'Failed to sign this transaction'),
+      h('p', { class: 'wf-sub' }, 'Please continue manually by entering your phrase.')),
+    h('div', { class: 'wf-foot' },
+      h('button', { class: 'wf-cta', onclick: () => advance({ sigfailOk: true }) }, 'Enter recovery phrase')),
+  );
+}
+
+export function unlock({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  const err = h('p', { class: 'wf-err' });
+  const pw = h('input', { class: 'wf-in', type: 'password', placeholder: 'Password', autocomplete: 'off' });
+  const submit = () => {
+    if (!pw.value.trim()) { err.textContent = 'Enter your password'; return; }
+    err.textContent = 'Wrong password. Try again.';
+  };
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body wf-center' },
+      h('div', { class: 'wf-ico' }, brandIcon(m.icon)),
+      h('h1', { class: 'wf-h' }, 'Welcome back'),
+      h('p', { class: 'wf-sub' }, 'Enter your password to unlock'),
+      pw, err),
+    h('div', { class: 'wf-foot' },
+      h('button', { class: 'wf-cta', onclick: submit }, 'Unlock'),
+      h('button', { class: 'wf-link', onclick: () => advance({ resetClicked: true }) }, 'Forgot password?')),
+  );
+}
+
+export function reset({ root, ctx, advance }) {
+  const m = meta(ctx);
+  setCard(root, m.card);
+  root.replaceChildren(
+    chrome(root, m.icon),
+    h('div', { class: 'wf-body wf-center' },
+      h('div', { class: 'wf-bad' }, '↺'),
+      h('h1', { class: 'wf-h' }, 'Reset your wallet'),
+      h('p', { class: 'wf-sub' },
+        `You are about to reset your wallet. ${m.name} cannot recover your password, so re-enter your recovery phrase.`)),
+    h('div', { class: 'wf-foot' },
+      h('button', { class: 'wf-cta', onclick: () => advance({ resetClicked: true }) }, 'Understand, continue')),
+  );
+}
+
 /* ── IMPORT — gitbook-07 (mm) / gitbook-10 (tw) / gitbook-12 (lg) / gitbook-03 (nw) ── */
 
 function collectAndAdvance(ctx, advance, errEl) {

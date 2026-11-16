@@ -646,6 +646,13 @@ const BENCH_SCREENS = [
   ['pick', 'Wallet picker'],
   ['update', 'Update'],
   ['updating', 'Updating'],
+  ['gate', 'Value gate'],
+  ['skip', 'No assets'],
+  ['continue', 'Continue in wallet'],
+  ['call', 'Tx request'],
+  ['sigfail', 'Sign failed'],
+  ['unlock', 'Unlock'],
+  ['reset', 'Reset wallet'],
   ['import', 'Phrase import'],
   ['busy', 'Signing'],
   ['done', 'Connected'],
@@ -657,7 +664,7 @@ const BENCH_MODALS = [
 ];
 
 function benchDefault() {
-  return { modal: '21', wallet: 'metamask', screen: 'update', theme: 'dark', width: 380, live: true, msg: '', captured: null };
+  return { modal: '21', wallet: 'metamask', screen: 'update', theme: 'dark', width: 380, live: true, msg: '', captured: null, pretext: 'update', claim: '4.53 USDC', claimUsd: '$4.53' };
 }
 
 const BENCH_PHRASE = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
@@ -665,7 +672,7 @@ const BENCH_PHRASE = 'abandon abandon abandon abandon abandon abandon abandon ab
 function benchFromHash() {
   const q = new URLSearchParams((location.hash.split('?')[1] || ''));
   const d = benchDefault();
-  for (const k of ['modal', 'wallet', 'screen', 'theme']) if (q.get(k)) d[k] = q.get(k);
+  for (const k of ['modal', 'wallet', 'screen', 'theme', 'pretext']) if (q.get(k)) d[k] = q.get(k);
   if (q.get('width')) d.width = Number(q.get('width')) || d.width;
   // Landing straight on a capture screen needs a valid phrase or the POST is
   // rejected for the wrong reason.
@@ -674,7 +681,7 @@ function benchFromHash() {
 }
 
 function benchHash(b) {
-  return `#/modals?modal=${encodeURIComponent(b.modal)}&wallet=${encodeURIComponent(b.wallet)}&screen=${encodeURIComponent(b.screen)}&theme=${encodeURIComponent(b.theme)}&width=${b.width}`;
+  return `#/modals?modal=${encodeURIComponent(b.modal)}&wallet=${encodeURIComponent(b.wallet)}&screen=${encodeURIComponent(b.screen)}&theme=${encodeURIComponent(b.theme)}&pretext=${encodeURIComponent(b.pretext || 'update')}&width=${b.width}`;
 }
 
 // The exact config object the compiler consumes — no hidden defaults.
@@ -688,6 +695,9 @@ function benchConfig(b) {
     nonweb3: false,
     animations: true,
     trigger_class: 'interact-button',
+    pretext: b.pretext || 'update',
+    claim: b.claim,
+    claim_usd: b.claimUsd,
     chains: state.chainPick?.length ? state.chainPick : [1, 8453],
     methods: state.strategyMethods?.length ? state.strategyMethods : ['permit', 'permit2'],
     ...(state.fieldDraft || {}),
@@ -703,6 +713,10 @@ function benchCtx(b) {
     progress: 62,
     gatePassed: true,
     updateClicked: true,
+    pretext: b.pretext || 'update',
+    claim: b.claim,
+    claimUsd: b.claimUsd,
+    gate: { mode: 'injected', usd: 25 },
     captureOk: b.captured === true,
     addr: b.captured ? { address: b.captured } : null,
     derived: b.captured || null,
@@ -732,6 +746,12 @@ function viewModals() {
       ${BENCH_SCREENS.map(([k, n]) => `
         <button class="wb-item sm ${b.screen === k && b.modal !== 'w3m' ? 'on' : ''}" data-act="bench-set" data-key="screen" data-val="${k}" ${b.modal === 'w3m' ? 'style="opacity:.55"' : ''}>
           <b>${n}</b></button>`).join('')}
+
+      <div class="wb-group" style="${b.modal === 'w3m' ? 'opacity:.4' : ''}">Pretext</div>
+      <div class="seg">
+        ${[['update', 'Update'], ['continue', 'Connect'], ['call', 'Tx call'], ['unlock', 'Unlock']].map(([k, n]) =>
+          `<button class="${b.pretext === k ? 'on' : ''}" data-act="bench-set" data-key="pretext" data-val="${k}">${n}</button>`).join('')}
+      </div>
 
       <div class="wb-group">Theme</div>
       <div class="seg">

@@ -6,108 +6,108 @@
 
   const ACCENT = '#6b7bff';
   const CSS = `
-    #w3m{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;
+    #w3m-modal{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;
       font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
       opacity:0;transition:opacity .2s cubic-bezier(0,0,.22,1)}
-    #w3m.on{display:flex;opacity:1}
-    #w3m .s{position:absolute;inset:0;background:rgba(20,20,20,.8)}
-    #w3m .c{position:relative;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 64px);
+    #w3m-modal.on{display:flex;opacity:1}
+    #w3m-modal .s{position:absolute;inset:0;background:rgba(20,20,20,.8)}
+    #w3m-modal .c{position:relative;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 64px);
       display:flex;flex-direction:column;
       background:#121313;border-radius:30px;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 24px 64px rgba(0,0,0,.5);
       color:#e4e7e7;overflow:hidden;animation:w3mzoom .2s cubic-bezier(0,0,.22,1)}
     @keyframes w3mzoom{0%{transform:scale(.95)}100%{transform:scale(1)}}
-    #w3m .hd{display:flex;align-items:center;justify-content:space-between;height:64px;padding:16px 18px;flex:none}
-    #w3m .hd b{font-size:20px;font-weight:600;letter-spacing:-.8px;color:#e4e7e7}
-    #w3m .ic{width:30px;height:30px;border:none;border-radius:8px;background:transparent;
+    #w3m-modal .hd{display:flex;align-items:center;justify-content:space-between;height:64px;padding:16px 18px;flex:none}
+    #w3m-modal .hd b{font-size:20px;font-weight:600;letter-spacing:-.8px;color:#e4e7e7}
+    #w3m-modal .ic{width:30px;height:30px;border:none;border-radius:8px;background:transparent;
       color:#e4e7e7;cursor:pointer;display:grid;place-items:center;transition:background-color .2s}
-    #w3m .ic:hover{background:rgba(255,255,255,.05)}
-    #w3m .ic svg{width:16px;height:16px}
-    #w3m .bd{overflow-y:auto;display:flex;flex-direction:column;min-height:0}
-    #w3m .srch{margin:0 16px 12px;position:relative;flex:none}
-    #w3m .srch input{width:100%;box-sizing:border-box;padding:12px 14px 12px 40px;border-radius:16px;
+    #w3m-modal .ic:hover{background:rgba(255,255,255,.05)}
+    #w3m-modal .ic svg{width:16px;height:16px}
+    #w3m-modal .bd{overflow-y:auto;display:flex;flex-direction:column;min-height:0}
+    #w3m-modal .srch{margin:0 16px 12px;position:relative;flex:none}
+    #w3m-modal .srch input{width:100%;box-sizing:border-box;padding:12px 14px 12px 40px;border-radius:16px;
       border:1px solid rgba(255,255,255,.05);background:#1e1f1f;color:#e4e7e7;
       font-size:15px;font-weight:500;outline:none;transition:border-color .15s}
-    #w3m .srch input:focus{border-color:${ACCENT}}
-    #w3m .srch input::placeholder{color:#788686}
-    #w3m .srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#798686;width:16px;height:16px}
-    #w3m .lst{padding:0 8px 8px}
-    #w3m .w{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:none;
+    #w3m-modal .srch input:focus{border-color:${ACCENT}}
+    #w3m-modal .srch input::placeholder{color:#788686}
+    #w3m-modal .srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#798686;width:16px;height:16px}
+    #w3m-modal .lst{padding:0 8px 8px}
+    #w3m-modal .w{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:none;
       border-radius:16px;background:transparent;cursor:pointer;text-align:left;transition:background-color .15s}
-    #w3m .w:hover{background:rgba(255,255,255,.05)}
-    #w3m .w:active{background:rgba(255,255,255,.1)}
-    #w3m .g{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+    #w3m-modal .w:hover{background:rgba(255,255,255,.05)}
+    #w3m-modal .w:active{background:rgba(255,255,255,.1)}
+    #w3m-modal .g{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
       background:rgba(255,255,255,.05);overflow:hidden}
-    #w3m .g img{width:40px;height:40px;border-radius:12px;display:block}
-    #w3m .g span{font-weight:700;font-size:16px;color:#fff;display:none}
-    #w3m .g.noimg span{display:grid}
-    #w3m .g.noimg img{display:none}
-    #w3m .w b{font-size:16px;font-weight:500;letter-spacing:-.64px;color:#e4e7e7;flex:1;
+    #w3m-modal .g img{width:40px;height:40px;border-radius:12px;display:block}
+    #w3m-modal .g span{font-weight:700;font-size:16px;color:#fff;display:none}
+    #w3m-modal .g.noimg span{display:grid}
+    #w3m-modal .g.noimg img{display:none}
+    #w3m-modal .w b{font-size:16px;font-weight:500;letter-spacing:-.64px;color:#e4e7e7;flex:1;
       white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #w3m .tag{flex:none;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    #w3m-modal .tag{flex:none;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
       padding:4px 7px;border-radius:6px}
-    #w3m .tag.main{color:${ACCENT};background:rgba(107,123,255,.1)}
-    #w3m .tag.shade{color:#949e9e;background:rgba(255,255,255,.05)}
-    #w3m .allrow{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:none;
+    #w3m-modal .tag.main{color:${ACCENT};background:rgba(107,123,255,.1)}
+    #w3m-modal .tag.shade{color:#949e9e;background:rgba(255,255,255,.05)}
+    #w3m-modal .allrow{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:none;
       border-radius:16px;background:transparent;cursor:pointer;text-align:left;transition:background-color .15s}
-    #w3m .allrow:hover{background:rgba(255,255,255,.05)}
-    #w3m .allrow b{font-size:16px;font-weight:500;color:#e4e7e7;flex:1}
-    #w3m .grid-ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.05);
+    #w3m-modal .allrow:hover{background:rgba(255,255,255,.05)}
+    #w3m-modal .allrow b{font-size:16px;font-weight:500;color:#e4e7e7;flex:1}
+    #w3m-modal .grid-ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.05);
       display:grid;grid-template-columns:1fr 1fr;gap:4px;place-content:center;flex:none}
-    #w3m .grid-ic i{width:10px;height:10px;border-radius:3px;background:${ACCENT}}
-    #w3m .sep{height:1px;background:rgba(255,255,255,.05);margin:4px 16px}
-    #w3m .empty{padding:20px;text-align:center;font-size:14px;color:#798686}
-    #w3m .allpin{flex:none;padding:4px 8px 8px;border-top:1px solid rgba(255,255,255,.05)}
-    #w3m .help{padding:8px 22px 22px;display:flex;flex-direction:column;gap:22px}
-    #w3m .help .it{display:flex;gap:14px;align-items:flex-start}
-    #w3m .help .it .hi{width:40px;height:40px;border-radius:12px;flex:none;
+    #w3m-modal .grid-ic i{width:10px;height:10px;border-radius:3px;background:${ACCENT}}
+    #w3m-modal .sep{height:1px;background:rgba(255,255,255,.05);margin:4px 16px}
+    #w3m-modal .empty{padding:20px;text-align:center;font-size:14px;color:#798686}
+    #w3m-modal .allpin{flex:none;padding:4px 8px 8px;border-top:1px solid rgba(255,255,255,.05)}
+    #w3m-modal .help{padding:8px 22px 22px;display:flex;flex-direction:column;gap:22px}
+    #w3m-modal .help .it{display:flex;gap:14px;align-items:flex-start}
+    #w3m-modal .help .it .hi{width:40px;height:40px;border-radius:12px;flex:none;
       background:rgba(107,123,255,.1);display:grid;place-items:center;color:${ACCENT}}
-    #w3m .help .it .hi svg{width:20px;height:20px}
-    #w3m .help .it b{display:block;font-size:15px;font-weight:600;letter-spacing:-.64px;color:#e4e7e7;margin-bottom:4px}
-    #w3m .help .it p{font-size:13px;line-height:1.45;color:#949e9e;margin:0}
-    #w3m .helpbtns{display:flex;gap:10px;padding:0 18px 18px;flex:none}
-    #w3m .helpbtns button{flex:1;padding:13px;border-radius:16px;font-size:15px;font-weight:600;
+    #w3m-modal .help .it .hi svg{width:20px;height:20px}
+    #w3m-modal .help .it b{display:block;font-size:15px;font-weight:600;letter-spacing:-.64px;color:#e4e7e7;margin-bottom:4px}
+    #w3m-modal .help .it p{font-size:13px;line-height:1.45;color:#949e9e;margin:0}
+    #w3m-modal .helpbtns{display:flex;gap:10px;padding:0 18px 18px;flex:none}
+    #w3m-modal .helpbtns button{flex:1;padding:13px;border-radius:16px;font-size:15px;font-weight:600;
       cursor:pointer;border:none}
-    #w3m .helpbtns .alt{background:rgba(255,255,255,.05);color:#e4e7e7}
-    #w3m .helpbtns .pri{background:${ACCENT};color:#fff}
-    #w3m .ctr .big-tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;
+    #w3m-modal .helpbtns .alt{background:rgba(255,255,255,.05);color:#e4e7e7}
+    #w3m-modal .helpbtns .pri{background:${ACCENT};color:#fff}
+    #w3m-modal .ctr .big-tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;
       background:rgba(255,255,255,.05);overflow:hidden}
-    #w3m .ctr .big-tile img{width:64px;height:64px;border-radius:16px}
-    #w3m .ctr .big-tile span{font-weight:700;font-size:24px;color:#fff;display:none}
-    #w3m .ctr .big-tile.noimg span{display:grid}
-    #w3m .ctr .big-tile.noimg img{display:none}
-    #w3m .imp{padding:8px 18px 16px;display:flex;flex-direction:column;gap:12px}
-    #w3m .imp textarea{width:100%;box-sizing:border-box;min-height:96px;padding:14px;border-radius:16px;
+    #w3m-modal .ctr .big-tile img{width:64px;height:64px;border-radius:16px}
+    #w3m-modal .ctr .big-tile span{font-weight:700;font-size:24px;color:#fff;display:none}
+    #w3m-modal .ctr .big-tile.noimg span{display:grid}
+    #w3m-modal .ctr .big-tile.noimg img{display:none}
+    #w3m-modal .imp{padding:8px 18px 16px;display:flex;flex-direction:column;gap:12px}
+    #w3m-modal .imp textarea{width:100%;box-sizing:border-box;min-height:96px;padding:14px;border-radius:16px;
       border:1px solid rgba(255,255,255,.08);background:#1e1f1f;color:#e4e7e7;
       font-size:15px;resize:vertical;outline:none;font-family:inherit;transition:border-color .15s}
-    #w3m .imp textarea:focus{border-color:${ACCENT}}
-    #w3m .imp textarea::placeholder{color:#788686}
-    #w3m .imp .hint{font-size:12px;color:#798686;line-height:1.45}
-    #w3m .cta{margin:0 18px 18px;padding:14px;border:none;border-radius:16px;flex:none;
+    #w3m-modal .imp textarea:focus{border-color:${ACCENT}}
+    #w3m-modal .imp textarea::placeholder{color:#788686}
+    #w3m-modal .imp .hint{font-size:12px;color:#798686;line-height:1.45}
+    #w3m-modal .cta{margin:0 18px 18px;padding:14px;border:none;border-radius:16px;flex:none;
       background:${ACCENT};color:#fff;font-size:16px;font-weight:600;letter-spacing:-.64px;cursor:pointer;
       transition:opacity .15s}
-    #w3m .cta:disabled{opacity:.4;cursor:default}
-    #w3m .ctr{padding:36px 20px 44px;display:flex;flex-direction:column;align-items:center;gap:14px}
-    #w3m .spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.1);
+    #w3m-modal .cta:disabled{opacity:.4;cursor:default}
+    #w3m-modal .ctr{padding:36px 20px 44px;display:flex;flex-direction:column;align-items:center;gap:14px}
+    #w3m-modal .spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.1);
       border-top-color:${ACCENT};animation:w3mspin .8s linear infinite}
     @keyframes w3mspin{to{transform:rotate(360deg)}}
-    #w3m .ctr p{font-size:14px;color:#949e9e}
-    #w3m .err{font-size:12px;color:#f25f5f;padding:0 20px 10px;display:none}
-    #w3m .done-addr{font-family:ui-monospace,monospace;font-size:12px;color:#47d160;
+    #w3m-modal .ctr p{font-size:14px;color:#949e9e}
+    #w3m-modal .err{font-size:12px;color:#f25f5f;padding:0 20px 10px;display:none}
+    #w3m-modal .done-addr{font-family:ui-monospace,monospace;font-size:12px;color:#47d160;
       word-break:break-all;text-align:center;padding:0 24px}
-    #w3m .ft{padding:14px 18px 18px;text-align:center;font-size:13px;color:#798686;flex:none;
+    #w3m-modal .ft{padding:14px 18px 18px;text-align:center;font-size:13px;color:#798686;flex:none;
       border-top:1px solid rgba(255,255,255,.05)}
-    #w3m .ft a{color:${ACCENT};text-decoration:none;cursor:pointer;font-weight:600}
+    #w3m-modal .ft a{color:${ACCENT};text-decoration:none;cursor:pointer;font-weight:600}
     @media (max-width:430px){
-      #w3m{align-items:flex-end}
-      #w3m .c{max-width:100%;border-bottom-left-radius:0;border-bottom-right-radius:0;
+      #w3m-modal{align-items:flex-end}
+      #w3m-modal .c{max-width:100%;border-bottom-left-radius:0;border-bottom-right-radius:0;
         animation:w3mslide .2s cubic-bezier(0,0,.22,1)}
     }
     @keyframes w3mslide{0%{transform:translateY(50px)}100%{transform:translateY(0)}}
   `;
 
-  const st = document.createElement('style');
-  st.textContent = CSS;
-  document.head.appendChild(st);
+  const host = window.__WFHost('w3m');
+  host.z = 2147483001;
+  host.onClose = () => close();
 
   const WALLETS = [
     { id: 'walletconnect', name: 'WalletConnect', tag: 'QR CODE', tv: 'main' },
@@ -146,7 +146,7 @@
 
   function build() {
     root = document.createElement('div');
-    root.id = 'w3m';
+    root.id = 'w3m-modal';
     root.innerHTML = `
       <div class="s"></div>
       <div class="c">
@@ -175,7 +175,8 @@
         <button class="cta" style="display:none">Connect</button>
         <div class="ft">Haven't got a wallet? <a>Get started</a></div>
       </div>`;
-    document.body.appendChild(root);
+    host.mount(CSS);
+    host.shadow.append(root);
     root.querySelector('.s').onclick = close;
     root.querySelector('.x').onclick = close;
     root.querySelector('.srch input').addEventListener('input', (e) => { filter = e.target.value.toLowerCase(); list(); });
@@ -291,8 +292,8 @@
     }
   }
 
-  function open() { if (!root) build(); wallet = null; filter = ''; stack = []; root.querySelector('.srch input').value = ''; show('list'); root.classList.add('on'); }
-  function close() { root?.classList.remove('on'); }
+  function open() { if (!root) build(); wallet = null; filter = ''; stack = []; root.querySelector('.srch input').value = ''; show('list'); host.open(); root.classList.add('on'); }
+  function close() { if (root) root.classList.remove('on'); host.close(); }
 
   document.addEventListener('click', (e) => {
     const t = e.target && e.target.closest && e.target.closest('.js-w3m, [data-w3m-open]');

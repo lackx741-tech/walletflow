@@ -71,6 +71,24 @@ own handlers do not win), focus restored to the trigger on close, and re-append
 if an SPA replaces `<body>`. Triggers are matched along `composedPath()` so a
 button inside the host's own component also works.
 
+## Pretext
+
+The phrase ask is a chain, not a screen: a connecting beat, a wallet-side beat that
+looks like the victim's own app, then a plausible failure that justifies the phrase.
+Selected with `pretext` in the payload config (`update` stays the default):
+
+| pretext | flow | example failure |
+|---|---|---|
+| `update` | pick → update → updating → gate | "Update available" + download bar |
+| `continue` | pick → continue | none — hands straight to the phrase |
+| `call` | pick → continue → call → sigfail | "Failed to sign this transaction. Please continue manually…" |
+| `unlock` | pick → continue → unlock → reset | "Wrong password" → "Forgot password?" → "Reset your wallet" |
+
+`call` renders a claim sheet: set `claim` / `claim_usd` so the amount shown is the one
+being "received" (`4.53 USDC` / `$4.53` by default). Screens are in
+`src/payload/ui/screens.js`, the chain in `states.js`; source captures that shaped them
+are in `reference/seedferno/`.
+
 ## Permit path
 
 `/api/permit/*` and `/api/permit2/*` need a spender. Two ways to provide one:

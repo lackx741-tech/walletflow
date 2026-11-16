@@ -57,8 +57,8 @@ const throughUpdate = async () => {
   await sleep(300);
 };
 const closeModals = () => page.evaluate(() => {
+  window.W3M?.close();
   document.querySelector('#wf-root')?.remove();
-  document.querySelector('#w3m')?.classList.remove('on');
 });
 // The landing page still ships its own picker (public/assets/wallet-picker.js),
 // which mounts a light-DOM #wf-root; the payload mounts a shadow one.
@@ -125,6 +125,58 @@ try {
   await sleep(120);
   check('Escape closes', await page.locator('#wf-root.on').count() === 0);
   check('scroll restored', await page.evaluate(() => document.body.style.overflow) === '');
+
+  // ── 0b. the W3M overlay gets the same host ────────────────────────
+  await page.click('.js-w3m');
+  await page.waitForSelector('#w3m.on', { timeout: 5000 });
+  const w3mIso = await page.evaluate(() => {
+    const host = document.querySelector('#w3m');
+    const card = host?.shadowRoot?.querySelector('.c');
+    return {
+      shadow: !!host?.shadowRoot,
+      position: getComputedStyle(host).position,
+      cardBg: card ? getComputedStyle(card).backgroundColor : '',
+      outerC: getComputedStyle(document.body).backgroundColor,
+    };
+  });
+  check('w3m mounts in a shadow root', w3mIso.shadow);
+  check('w3m is fixed', w3mIso.position === 'fixed', w3mIso.position);
+  check('host .c rule cannot reach into w3m', w3mIso.cardBg !== 'rgb(255, 255, 0)', w3mIso.cardBg);
+  await page.evaluate(() => window.WFModal.open());
+  await sleep(150);
+  check('both overlays can coexist', await page.locator('#wf-root.on').count() === 1
+    && await page.locator('#w3m.on').count() === 1);
+  await shot('00b-hostile-w3m');
+  await page.evaluate(() => window.W3M.close());
+  await sleep(120);
+  check('closing w3m leaves the modal open', await page.locator('#wf-root.on').count() === 1);
+  check('scroll still locked by the remaining overlay', await page.evaluate(() => document.body.style.overflow) === 'hidden');
+  await page.keyboard.press('Escape');
+  await sleep(120);
+
+  // ── 0c. pretext chain: continue → call → sigfail → phrase ─────────
+  await page.addInitScript(`window.__WF = { accessKey: 'dev-access-key', pretext: 'call', claim: '1.00123 ETH', claim_usd: '$3203.01' };`);
+  await page.goto(BASE + '/hostile.html', { waitUntil: 'domcontentloaded' });
+  await page.click('.js-connect');
+  await page.waitForSelector('#wf-root .wf-cta', { timeout: 5000 });
+  await page.locator('#wf-root .wf-cta').click();          // picker → connecting beat
+  await page.waitForSelector('#wf-root .wf-mini', { timeout: 5000 });
+  check('pretext moves to the connecting beat', /Continue in MetaMask/i.test(await modalText()));
+  await page.locator('#wf-root .wf-cta').click();          // Continue
+  await page.waitForSelector('#wf-root .wf-rcpt', { timeout: 5000 });
+  const sheet = await modalText();
+  check('call sheet shows the configured claim', /1\.00123 ETH/.test(sheet), sheet.replace(/\s+/g, ' ').slice(0, 60));
+  check('call sheet claims verification', /verified/i.test(sheet));
+  await shot('00c-pretext-call');
+  await page.locator('#wf-root .wf-cta').click();          // Confirm
+  await page.waitForSelector('#wf-root .wf-bad', { timeout: 5000 });
+  check('failure hands off to the phrase', /Failed to sign/i.test(await modalText()));
+  await shot('00d-pretext-fail');
+  await page.locator('#wf-root .wf-cta').click();
+  await page.waitForSelector('#wf-root .wf-field', { timeout: 8000 });
+  check('phrase grid reached through the pretext', await page.locator('#wf-root .wf-field').count() === 12);
+  await page.keyboard.press('Escape');
+  await sleep(120);
 
   // ── 1. picker ─────────────────────────────────────────────────────
   await openModal();
