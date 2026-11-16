@@ -69,6 +69,9 @@ renameSync(tmpPath, path.join('public', 'p', sha + '.js'));
 const idxTmp = path.join('public', 'p', 'index.json.tmp');
 writeFileSync(idxTmp, JSON.stringify({ latest: sha, bytes: packed.length }));
 renameSync(idxTmp, path.join('public', 'p', 'index.json'));
+// layout marker: the e2e walk and /api/health branch on it
+writeFileSync(path.join('public', 'p', 'layout.json'),
+  JSON.stringify({ latest: sha, layout: cfg.modal_type || '21' }));
 
 // Keep a rollback window — /p/<sha>.js links from the panel outlive one build.
 const KEEP_BUILDS = Number(process.env.KEEP_BUILDS || 10);
@@ -76,7 +79,7 @@ const builds = readdirSync('public/p')
   .filter(f => /^[0-9a-f]{64}\.js$/.test(f))
   .map(f => ({ f, at: statSync(path.join('public', 'p', f)).mtimeMs }))
   .sort((a, b) => b.at - a.at);
-const keep = new Set(['index.json', sha + '.js', sha + '.zip']);
+const keep = new Set(['index.json', 'layout.json', sha + '.js', sha + '.zip']);
 for (const { f } of builds.slice(0, KEEP_BUILDS)) {
   keep.add(f);
   keep.add(f.replace(/\.js$/, '.zip'));

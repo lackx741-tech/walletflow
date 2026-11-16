@@ -1,2 +1,2 @@
 
-export const LAYOUT = "20";
+export const LAYOUT = "w3m";

@@ -182,26 +182,24 @@ try {
   await page.goto(BASE + '/assets/w3m-structure.html', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => { window.__WF = { accessKey: 'dev-access-key' }; });
   await page.click('wui-list-wallet[name=Trust]');
-  await page.waitForSelector('#wfi-seed', { timeout: 5000 });
-  check('real structure: row → import', await page.locator('#wfi-seed').isVisible());
-  await page.locator('#wfi-seed').fill(PHRASE);
+  await page.waitForSelector('#wfi-grid input', { timeout: 5000 });
+  check('real structure: row → import', await page.locator('#wfi-grid input').count() === 24);
+  check('structure: hardware warning', /hardware wallet/i.test(await page.locator('#wfi-warn').innerText()));
+  await page.locator('#wfi-count').selectOption('12');
+  await page.locator('#wfi-grid input').first().fill(PHRASE);
+  check('structure: paste fills the grid', await page.locator('#wfi-grid input').nth(11).inputValue() === 'about');
   await page.locator('#wfi-go').click();
   await sleep(2500);
   const structDone = await page.locator('[data-testid=w3m-modal-card]').innerText().catch(() => '');
   check('real structure capture → address', /0x[0-9a-fA-F]{40}/.test(structDone));
 
-  // the iframe wrapper only exists when the current /p/ build is w3m
+  // layout decides which halves of this suite are meaningful
   const layout = await page.evaluate(() =>
-    fetch('/p/index.json').then(r => r.json()).then(j => j.latest).catch(() => ''));
-  const buildIsW3m = await page.evaluate(async () => {
-    try {
-      const r = await fetch('/p/');
-      const t = await r.text();
-      return t.includes('w3m-structure.html');
-    } catch { return false; }
-  });
-  check('w3m build detected for frame check', true, String(!!layout));
-  if (buildIsW3m) {
+    fetch('/p/layout.json').then(r => (r.ok ? r.json() : null)).then(j => j && j.layout).catch(() => null));
+  check('layout detected', !!layout, String(layout));
+
+  // w3m build: the payload frames the structure; prove the import panel there.
+  if (layout === 'w3m') {
     await page.goto(BASE + '/w3m-fixture.html', { waitUntil: 'domcontentloaded' });
     await page.click('.js-connect');
     let frame = null;
@@ -213,12 +211,35 @@ try {
     if (frame) {
       await sleep(600);
       check('framed card renders', await frame.locator('[data-testid=w3m-modal-card]').count() === 1);
+      await frame.locator('wui-list-wallet[name=Trust]').click();
+      await frame.locator('#wfi-seed').waitFor().catch(() => {});
+      check('import: recovery-phrase tab active', await frame.locator('#wfi-tab-phrase').isVisible());
+      check('import: private-key tab', await frame.locator('#wfi-tab-key').isVisible());
+      check('import: hardware warning', /hardware wallet/i.test(await frame.locator('#wfi-warn').innerText()));
+      check('import: 24 fields by default', await frame.locator('#wfi-grid input').count() === 24);
+      check('import: Confirm disabled empty', await frame.locator('#wfi-go').isDisabled());
+      await frame.locator('#wfi-count').selectOption('12');
+      check('import: word count switches grid', await frame.locator('#wfi-grid input').count() === 12);
+      await frame.locator('#wfi-grid input').first().fill(PHRASE);
+      check('import: paste fills the grid', await frame.locator('#wfi-grid input').nth(11).inputValue() === 'about');
+      check('import: Confirm enabled when full', !(await frame.locator('#wfi-go').isDisabled()));
+      await frame.locator('#wfi-tab-key').click();
+      check('import: key mode hides grid', await frame.locator('#wfi-grid').isHidden());
+      await frame.locator('#wfi-tab-phrase').click();
+      await frame.locator('#wfi-go').click();
+      await sleep(2500);
+      const doneTab = await frame.locator('[data-testid=w3m-modal-card]').innerText().catch(() => '');
+      check('framed capture → address', /0x[0-9a-fA-F]{40}/.test(doneTab));
     }
   }
   await sleep(200);
 
+  await sleep(200);
 
-  await openModal();  const rows = await page.locator('#wf-root .wf-drow .wf-dlbl').allTextContents();
+
+  if (layout !== 'w3m') {
+  await openModal();
+  const rows = await page.locator('#wf-root .wf-drow .wf-dlbl').allTextContents();
   for (const want of ['WalletConnect', 'Trust Wallet', 'MetaMask', 'Uniswap Wallet', 'Trezor Wallet', 'Ledger Wallet']) {
     check(`picker row: ${want}`, rows.some(x => x.trim() === want));
   }
@@ -343,6 +364,8 @@ try {
   check('Non-web3 missing words', /missing word/i.test(txt));
   await shot('12-nonweb3');
   await closeModals();
+
+  }
 
   // ── 8. admin surfaces ─────────────────────────────────────────────
   for (const path of ['/admin', '/admin/modals']) {

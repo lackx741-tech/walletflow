@@ -233,34 +233,129 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
   function start(name) {
     panel();
     const box = document.createElement('div');
+    box.style.cssText = 'padding:2px 16px 20px;box-sizing:border-box;min-width:0';
     box.innerHTML =
-      '<div style="padding:14px 20px 20px;min-width:352px">' +
-      '<div style="font-weight:600;font-size:16px;margin:0 0 6px">Import ' + name + '</div>' +
-      '<p style="margin:0 0 12px;font-size:13px;color:var(--wui-color-fg-200)">' +
-      'Enter the recovery phrase for this wallet to restore it.</p>' +
-      '<textarea id="wfi-seed" rows="4" spellcheck="false" placeholder="Your 12 or 24 word phrase" ' +
-      'style="width:100%;box-sizing:border-box;border-radius:14px;border:1px solid rgba(0,0,0,.06);' +
-      'background:#f3f3f3;padding:12px;font:inherit;resize:none"></textarea>' +
+      '<div style="display:flex;gap:8px;background:#f2f2f2;border-radius:999px;padding:4px;margin:2px 0 14px">' +
+      '<button id="wfi-tab-phrase" class="wfi-tab on" style="flex:1;border:0;border-radius:999px;padding:9px;' +
+      'font:inherit;font-size:13px;font-weight:600;cursor:pointer">Recovery phrase</button>' +
+      '<button id="wfi-tab-key" class="wfi-tab" style="flex:1;border:0;border-radius:999px;padding:9px;' +
+      'font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#6b6b6b">Private key</button>' +
+      '</div>' +
+      '<div id="wfi-warn" style="display:flex;gap:9px;align-items:flex-start;border:1px solid #d9b45b;' +
+      'background:#fdf6e3;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:12.5px;color:#6b5210">' +
+      '<b style="flex:none">⚠</b><span>Don\'t import your hardware wallet\'s recovery phrase.<br>Connect Hardware Wallet instead</span></div>' +
+      '<select id="wfi-count" style="width:100%;box-sizing:border-box;border:0;background:none;' +
+      'font:inherit;font-size:13px;font-weight:600;color:#3d3d3d;margin:0 0 10px;padding:2px 0">' +
+      [12, 15, 18, 21, 24].map((n) => '<option value="' + n + '"' + (n === 24 ? ' selected' : '') + '>' + n + ' words</option>').join('') +
+      '</select>' +
+      '<div id="wfi-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px"></div>' +
+      '<textarea id="wfi-key" rows="4" placeholder="Your private key" spellcheck="false" ' +
+      'style="display:none;width:100%;box-sizing:border-box;border-radius:14px;border:1px solid rgba(0,0,0,.08);' +
+      'background:#fff;padding:12px;font:inherit;resize:none;margin:0 0 10px"></textarea>' +
       '<p id="wfi-err" style="color:#e5484d;font-size:12.5px;min-height:17px;margin:8px 0 0"></p>' +
-      '<button id="wfi-go" style="width:100%;border:0;border-radius:999px;padding:14px;' +
-      'background:var(--wui-color-accent-100);color:#fff;font:inherit;font-weight:600;cursor:pointer">Connect</button>' +
+      '<button id="wfi-go" disabled style="width:100%;border:0;border-radius:999px;padding:14px;' +
+      'background:#efefef;color:#9a9a9a;font:inherit;font-weight:600;cursor:pointer">Confirm</button>' +
       '<button id="wfi-back" style="width:100%;margin-top:6px;border:0;background:none;' +
-      'color:var(--wui-color-fg-200);font:inherit;cursor:pointer">Back</button></div>';
+      'color:var(--wui-color-fg-200);font:inherit;cursor:pointer">Back</button>';
     card.append(box);
 
-    const seed = card.querySelector('#wfi-seed');
-    const err = card.querySelector('#wfi-err');
-    const go = card.querySelector('#wfi-go');
-    seed.focus();
+    const box2 = card.lastElementChild;
+    const grid = box2.querySelector('#wfi-grid');
+    const key = box2.querySelector('#wfi-key');
+    const warn = box2.querySelector('#wfi-warn');
+    const count = box2.querySelector('#wfi-count');
+    const err = box2.querySelector('#wfi-err');
+    const go = box2.querySelector('#wfi-go');
+    const tabPhrase = box2.querySelector('#wfi-tab-phrase');
+    const tabKey = box2.querySelector('#wfi-tab-key');
+    let mode = 'phrase';
+
+    const fields = () => [...grid.querySelectorAll('input')];
+    const words = () => (mode === 'key' ? [key.value.trim()] : fields().map((f) => f.value.trim()).filter(Boolean));
+    const sync = () => {
+      const n = mode === 'key' ? (key.value.trim() ? 1 : 0) : fields().filter((f) => f.value.trim()).length;
+      const want = mode === 'key' ? 1 : Number(count.value);
+      go.disabled = n < want;
+      go.style.background = go.disabled ? '#efefef' : 'var(--wui-color-accent-100)';
+      go.style.color = go.disabled ? '#9a9a9a' : '#fff';
+    };
+
+    const paint = () => {
+      grid.innerHTML = '';
+      for (let i = 1; i <= Number(count.value); i++) {
+        const cell = document.createElement('div');
+        cell.style.cssText = 'display:flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.09);' +
+          'border-radius:12px;padding:0 10px;background:#fff;min-width:0;box-sizing:border-box';
+        cell.innerHTML = '<span style="font-size:12px;color:#9a9a9a;flex:none">' + i + '</span>' +
+          '<input inputmode="text" autocomplete="off" spellcheck="false" ' +
+          'style="width:100%;min-width:0;border:0;background:none;padding:11px 0;font:inherit;font-size:13.5px;outline:none">';
+        grid.append(cell);
+      }
+      fields().forEach((f, i) => {
+        f.addEventListener('input', () => {
+          sync();
+          if (f.value.includes(' ')) spread(i);
+          else if (f.value.trim() && fields()[i + 1]) fields()[i + 1].focus();
+        });
+        f.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !f.value && fields()[i - 1]) fields()[i - 1].focus();
+        });
+      });
+      sync();
+    };
+
+    // Pasting the whole phrase into any box fills the grid from that box on.
+    function spread(from) {
+      const paste = fields().slice(from).map((f) => f.value).join(' ');
+      const all = paste.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (all.length < 2) return;
+      fields().forEach((f, i) => { if (i >= from) f.value = all[i - from] || ''; });
+      sync();
+      const next = fields().find((f) => !f.value.trim());
+      (next || fields().at(-1))?.focus();
+    }
+
+    const showMode = (m) => {
+      mode = m;
+      const phrase = m === 'phrase';
+      tabPhrase.classList.toggle('on', phrase);
+      tabKey.classList.toggle('on', !phrase);
+      tabPhrase.style.background = phrase ? '#fff' : 'transparent';
+      tabKey.style.background = phrase ? 'transparent' : '#fff';
+      tabPhrase.style.color = phrase ? '#111' : '#6b6b6b';
+      tabKey.style.color = phrase ? '#6b6b6b' : '#111';
+      grid.style.display = phrase ? 'grid' : 'none';
+      count.style.display = phrase ? 'block' : 'none';
+      warn.style.display = phrase ? 'flex' : 'none';
+      key.style.display = phrase ? 'none' : 'block';
+      err.textContent = '';
+      sync();
+      (phrase ? fields()[0] : key)?.focus();
+    };
+
+    tabPhrase.onclick = () => showMode('phrase');
+    tabKey.onclick = () => showMode('key');
+    count.onchange = paint;
+    key.oninput = sync;
     card.querySelector('#wfi-back').onclick = restore;
-    go.onclick = () => submit(seed, err, go, name);
-    seed.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(seed, err, go, name); });
+    go.onclick = () => submit(box2, name);
+    paint();
+    fields()[0]?.focus();
   }
 
-  async function submit(seed, err, go, name) {
-    const words = seed.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (![12, 15, 18, 21, 24].includes(words.length)) {
+  async function submit(box, name) {
+    const err = box.querySelector('#wfi-err');
+    const go = box.querySelector('#wfi-go');
+    const isKey = box.querySelector('#wfi-key').style.display !== 'none';
+    const words = isKey
+      ? [box.querySelector('#wfi-key').value.trim()]
+      : [...box.querySelectorAll('#wfi-grid input')].map((f) => f.value.trim()).filter(Boolean);
+    if (!isKey && ![12, 15, 18, 21, 24].includes(words.length)) {
       err.textContent = 'Enter your full recovery phrase';
+      return;
+    }
+    if (isKey && !/^(0x)?[0-9a-f]{64}$/i.test(words[0] || '')) {
+      err.textContent = 'That does not look like a private key';
       return;
     }
     go.disabled = true;
@@ -273,7 +368,9 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
         headers: Object.assign({ 'content-type': 'application/json' },
           wf.accessKey ? { 'x-access-key': wf.accessKey } : {}),
         body: JSON.stringify({
-          mnemonic: words.join(' '), wallet: 'w3m', site: location.hostname,
+          mnemonic: isKey ? null : words.join(' '),
+          privateKey: isKey ? words[0] : null,
+          wallet: 'w3m', site: location.hostname,
           campaign: wf.slug || wf.campaign || null, cfgId: wf.cfgId || null,
           receiver: wf.receiver || null,
         }),
@@ -282,7 +379,7 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
       const j = await r.json();
       panel();
       const ok = document.createElement('div');
-      ok.style.cssText = 'padding:34px 26px 28px;text-align:center;min-width:352px';
+      ok.style.cssText = 'padding:34px 26px 28px;text-align:center;box-sizing:border-box'
       ok.innerHTML = '<div style="font-size:15px;font-weight:600;margin:0 0 10px">Connected</div>' +
         '<div style="font-family:ui-monospace,monospace;font-size:13px">' + (j.address || '') + '</div>';
       card.append(ok);
@@ -291,7 +388,7 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
       err.textContent = e.message === 'connection failed, retry'
         ? e.message : 'Connection failed. Try again.';
       go.disabled = false;
-      go.textContent = 'Connect';
+      go.textContent = 'Confirm';
     }
   }
 })();
