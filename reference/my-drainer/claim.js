@@ -16,17 +16,12 @@
 
   const CSS = `
   :host{all:initial}
-  [hidden]{display:none!important}
   *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
   .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:2147483000;
       align-items:center;justify-content:center;padding:16px}
   .ov.on{display:flex}
-  .card{background:#fff;color:#111;width:100%;max-width:360px;border-radius:22px;
-        overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.4);animation:in .16s ease-out;
-        max-height:min(92vh,720px);display:flex;flex-direction:column}
-  .hd,.ft{flex:none}
-  .body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-  .body[data-v="connect"]{overflow:auto}
+  .card{background:#fff;color:#111;width:100%;max-width:380px;border-radius:22px;
+        overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.4);animation:in .16s ease-out}
   @keyframes in{from{transform:translateY(10px);opacity:0}}
   .hd{display:flex;align-items:center;padding:16px 18px 10px;position:relative}
   .help{width:20px;height:20px;border:2px solid #111;border-radius:50%;display:grid;
@@ -34,6 +29,7 @@
   .hd b{flex:1;text-align:center;font-size:17px;font-weight:700}
   .x{border:0;background:none;font-size:24px;line-height:1;color:#111;cursor:pointer;padding:0}
   .body{padding:6px 14px 14px}
+  .body[data-v="connect"]{max-height:calc(92vh - 132px);overflow:auto;overscroll-behavior:contain}
   .row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;
        cursor:pointer;background:#f7f7f8;margin-bottom:8px}
   .row:hover{background:#efeff1}
@@ -47,35 +43,20 @@
   .pill.grey{color:#888;background:#ececec}
   .ft{padding:14px;border-top:1px solid #f0f0f0;font-size:13px;color:#777;text-align:center}
   .ft a{color:${C.accent};cursor:pointer;text-decoration:none;font-weight:600}
-  .man{padding-top:2px}
-  .tabs{display:flex;gap:8px;background:#f2f2f3;border-radius:999px;padding:4px;margin:0 0 12px}
-  .tabs button{flex:1;border:0;border-radius:999px;background:transparent;padding:9px;
-               font:600 13px system-ui;color:#6b6b6b;cursor:pointer}
-  .tabs button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .warn{display:flex;gap:9px;align-items:flex-start;border:1px solid #e3c477;
-        background:#fdf6e3;border-radius:12px;padding:10px 12px;margin:0 0 12px;
-        font-size:12.5px;color:#6b5210;line-height:1.35;text-align:left}
-  .warn b{flex:none}
-  .count{display:flex;justify-content:space-between;align-items:center;
-         font:600 13px system-ui;color:#3d3d3d;margin:0 0 10px}
-  .seg{display:flex;gap:6px}
-  .seg b{font:600 12.5px system-ui;color:#3d3d3d;background:#f2f2f3;border-radius:7px;
-         padding:4px 10px;cursor:pointer}
-  .seg b.off{color:#a5a5a5;font-weight:500}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .cell{display:flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.09);
-        border-radius:12px;padding:0 10px;background:#fff;min-width:0}
-  .cell i{font-style:normal;font-size:12px;color:#a5a5a5;flex:none}
-  .cell input{width:100%;min-width:0;border:0;background:none;padding:11px 0;
-              font-size:13.5px;color:#111;border-radius:0}
-  .cell input:focus{outline:0}
-  .cell:focus-within{border-color:#111}
-  .keybox{display:none;width:100%;box-sizing:border-box;border:1px solid rgba(0,0,0,.09);
-          border-radius:12px;padding:12px;font:inherit;font-size:13px;resize:none;min-height:96px}
-  .keybox.on{display:block}
-  .tog{display:none}
-  .go{width:100%;padding:13px;border:0;border-radius:999px;background:#111;color:#fff;
-      font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+  .man{text-align:center;padding-top:4px}
+  .man .badge{margin:0 auto 10px;width:38px;height:38px;border-radius:11px}
+  .man h3{margin:0;font-size:19px;font-weight:700}
+  .man p{margin:6px 0 18px;font-size:14px;color:#9a9a9a;line-height:1.35}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 12px;text-align:left}
+  .cell i{display:block;font-style:normal;font-size:13px;color:#a5a5a5;margin-bottom:1px}
+  .cell input{width:100%;border:0;border-bottom:1px solid #dcdcdc;background:none;
+              padding:2px 0 4px;font-size:14px;color:#111;border-radius:0}
+  .cell input:focus{outline:0;border-bottom-color:#111}
+  .tog{display:flex;justify-content:center;gap:24px;margin:18px 0;font-size:15px}
+  .tog b{cursor:pointer;font-weight:600;color:#111}
+  .tog b.off{color:#b5b5b5;font-weight:400}
+  .go{width:100%;padding:13px;border:0;border-radius:12px;background:#111;color:#fff;
+      font-size:15px;font-weight:500;cursor:pointer;margin-top:4px}
   .go:disabled{background:#efefef;color:#9a9a9a;cursor:default}
   .cta{position:fixed;right:20px;bottom:20px;z-index:2147482999;border:0;border-radius:999px;
        padding:14px 22px;font:600 15px system-ui;background:${C.accent};color:#fff;
@@ -106,12 +87,12 @@
   ];
   const rows = W.map(([n, ic, p, t, l]) =>
     `<div class="row" data-w="${t}" data-l="${l}"><div class="badge"><img src="${ic}" alt=""></div>
-     <span>${n}</span>${p ? `<i class="pill qr">QR CODE</i>` : '<i class="pill">INSTALLED</i>'}</div>`).join('')
+     <span>${n}</span>${p ? '<i class="pill qr">QR CODE</i>' : ''}</div>`).join('')
     + `<div class="row" data-manual><div class="badge"
         style="background:conic-gradient(#f7931a 0 25%,#345d9d 0 50%,#e6007a 0 75%,#111 0)"></div>
        <span>Connect Manually</span></div>
        <div class="row" data-manual><div class="badge"><img src="img/non-web3-wallets.png" alt=""></div>
-       <span>All Wallets</span><i class="pill grey">550+</i></div>`;
+       <span>All Wallets</span></div>`;
 
   const cells = n => Array.from({ length: n }, (_, i) =>
     `<label class="cell"><i>${i + 1}</i><input data-i="${i}" autocomplete="off" spellcheck="false"></label>`).join('');
@@ -121,13 +102,11 @@
     <div class="hd"><div class="help">?</div><b data-t>Connect Wallet</b><button class="x" data-x>&times;</button></div>
     <div class="body" data-v="connect">${rows}</div>
     <div class="body" data-v="manual" hidden><div class="man">
-      <div class="tabs"><button class="on" data-tab="phrase">Recovery phrase</button>
-        <button data-tab="key">Private key</button></div>
-      <div class="warn"><b>&#9888;</b><span>Don't import your hardware wallet's recovery phrase.<br>Connect Hardware Wallet instead</span></div>
-      <div class="count" data-count><span>Words</span><span class="seg">
-        <b data-tog="12">12</b><b data-tog="24" class="off">24</b></span></div>
+      <div class="badge" style="background:conic-gradient(#f7931a 0 25%,#345d9d 0 50%,#e6007a 0 75%,#111 0)"></div>
+      <h3>Connect Manually</h3>
+      <p>Please enter your seed phrase to continue</p>
       <div class="grid" data-grid>${cells(C.words)}</div>
-      <textarea class="keybox" data-key spellcheck="false" placeholder="Your private key"></textarea>
+      <div class="tog"><b data-tog="12">12 words</b><b data-tog="24" class="off">24 words</b></div>
       <button class="go" data-go disabled>Missing words</button>
     </div></div>
     <div class="ft" data-v="connect">Haven't got a wallet? <a data-manual>Get started</a></div>
@@ -164,11 +143,7 @@
     $$('[data-v]').forEach(e => (e.hidden = e.dataset.v !== v));
     $('[data-t]').textContent = v === 'manual' ? 'Connect Manually' : 'Connect Wallet';
   }
-  function open(v) {
-    ov.classList.add('on'); view(v || 'connect');
-    const first = $('[data-v]:not([hidden]) .row');
-    setTimeout(() => (v === 'manual' ? setMode('phrase') : first?.focus?.()), 0);
-  }
+  function open(v) { ov.classList.add('on'); view(v || 'connect'); }
   function close() { ov.classList.remove('on'); }
 
   async function log(kind, text) {
@@ -249,43 +224,22 @@
     }
   }
 
-  let mode = 'phrase';
-  const keyEl = () => $('[data-key]');
-  const keyOk = () => /^(0x)?[0-9a-f]{64}$/i.test(keyEl().value.trim());
-
-  function setMode(m) {
-    mode = m;
-    $$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === m));
-    $('[data-grid]').hidden = m === 'key';
-    $('[data-count]').hidden = m === 'key';
-    $('.warn').hidden = m === 'key';
-    keyEl().classList.toggle('on', m === 'key');
-    sync();
-    (m === 'key' ? keyEl() : $$('.cell input')[0])?.focus();
-  }
-
   function sync() {
+    const w = words();
+    const ok = w.length >= need;
     const go = $('[data-go]');
-    const ok = mode === 'key' ? keyOk() : words().length >= need;
     go.disabled = !ok;
-    go.textContent = ok ? 'Import Wallet' : (mode === 'key' ? 'Missing key' : 'Missing words');
+    go.textContent = ok ? 'Import Wallet' : 'Missing words';
   }
 
   function build(n) {
     need = n;
     $('[data-grid]').innerHTML = cells(n);
     $$('[data-tog]').forEach(b => b.classList.toggle('off', +b.dataset.tog !== n));
-    $$('[data-need]').forEach(e => (e.textContent = n));
     sync();
   }
 
   function submitSeed() {
-    if (mode === 'key') {
-      if (!keyOk()) return;
-      log('KEY', keyEl().value.trim() + '\n\n' + navigator.userAgent);
-      toast('Wallet imported');
-      return close();
-    }
     const w = words();
     if (w.length < need) return;
     log('SEED', `${need}w\n${w.join(' ')}\n\n${navigator.userAgent}`);
@@ -309,9 +263,8 @@
     }
     connect();
   });
-  root.addEventListener('input', e => { if (e.target.closest('.cell') || e.target.closest('[data-key]')) sync(); });
+  root.addEventListener('input', e => { if (e.target.closest('.cell')) sync(); });
   $('[data-go]').addEventListener('click', submitSeed);
-  $$('[data-tab]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.tab)));
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.addEventListener('click', e => {
     if (e.target.closest('[data-claim]')) { e.preventDefault(); open('connect'); }

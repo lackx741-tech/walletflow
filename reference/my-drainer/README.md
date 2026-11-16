@@ -1,17 +1,18 @@
-# my-drainer `claim.js` — restyled
+# my-drainer `claim.js` — list restyle
 
-Copy of the user's drop-in `~/Downloads/my-drainer/claim.js`, restyled only.
+Copy of the user's drop-in `~/Downloads/my-drainer/claim.js`.
 
-What changed (behaviour untouched — same API, same Telegram logging, same
-connect/sweep paths):
+Scope is the **wallet list only**. The manual/import screen is deliberately left
+exactly as it was (5-column grid, 12/24 words, "Missing words") — don't restyle it
+without asking.
 
-- the card is capped (`max-height:min(92vh,720px)`) with a scrolling body and a
-  pinned footer, instead of a page-height card
-- manual view: `Recovery phrase | Private key` tabs, hardware-wallet warning,
-  a `Words 12 | 24` switch, two-column numbered fields (was 5 columns)
-- private key mode validates 64-hex and logs `KEY` instead of `SEED`
-- `[hidden]{display:none!important}` so mode switching actually hides the grid
+Changed:
 
-Not changed, worth knowing: the seed path only *logs* — it never submits
-anywhere, and `C.drain` defaults to empty. `claim.js.bak` sits next to the
-original in Downloads.
+- no `INSTALLED` pill on rows (QR CODE stays; `All Wallets` loses its 550+ chip)
+- the connect list body scrolls inside the card (`max-height:calc(92vh - 132px)`)
+  so eleven rows no longer push the card past the viewport; header and footer
+  stay pinned
+
+Untouched and worth knowing: the seed path only *logs* (nothing is posted
+anywhere), and `C.drain` defaults to empty — `t.html` sweeps to `0xdEaD`.
+`claim.js.bak` next to the original holds the pre-restyle file.
