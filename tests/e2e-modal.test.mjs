@@ -60,8 +60,14 @@ const closeModals = () => page.evaluate(() => {
   document.querySelector('#wf-root')?.remove();
   document.querySelector('#w3m')?.classList.remove('on');
 });
-const modalText = () => page.evaluate(() =>
-  document.querySelector('#wf-root')?.innerText || '');
+// The landing page still ships its own picker (public/assets/wallet-picker.js),
+// which mounts a light-DOM #wf-root; the payload mounts a shadow one.
+const modalText = () => page.evaluate(() => {
+  const host = document.querySelector('#wf-root');
+  if (!host) return '';
+  const card = host.shadowRoot?.querySelector('.wf-card') || host.querySelector('.wf-card');
+  return card?.innerText || host.innerText || '';
+});
 
 // ── boot ────────────────────────────────────────────────────────────
 try {
@@ -77,6 +83,49 @@ const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(e.message.slice(0, 120)));
 
 try {
+  // ── 0. shadow isolation on a hostile host ─────────────────────────
+  await page.goto(BASE + '/hostile.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.js-connect', { timeout: 8000 });
+  await page.click('.js-connect');
+  await page.waitForSelector('#wf-root .wf-card', { timeout: 5000 });
+  const iso = await page.evaluate(() => {
+    const host = document.querySelector('#wf-root');
+    const cs = getComputedStyle(host);
+    const card = host?.shadowRoot?.querySelector('.wf-card');
+    const cta = host?.shadowRoot?.querySelector('.wf-cta');
+    return {
+      shadow: !!host?.shadowRoot,
+      position: cs.position,
+      z: Number(cs.zIndex),
+      bodyMargin: getComputedStyle(document.body).marginLeft,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+      cardBg: card ? getComputedStyle(card).backgroundColor : '',
+      ctaRadius: cta ? getComputedStyle(cta).borderRadius : '',
+      letter: card ? getComputedStyle(card).letterSpacing : '',
+      overflow: document.body.style.overflow,
+    };
+  });
+  check('overlay mounts in a shadow root', iso.shadow);
+  check('overlay is fixed', iso.position === 'fixed', iso.position);
+  check('overlay z-index is top', iso.z >= 2147483000, String(iso.z));
+  check('host body margin untouched', iso.bodyMargin === '40px', iso.bodyMargin);
+  check('host body background untouched', iso.bodyBg === 'rgb(253, 253, 253)', iso.bodyBg);
+  check('host .wf-card rule cannot reach in', iso.cardBg !== 'rgb(0, 255, 0)', iso.cardBg);
+  check('host button rule cannot reach in', iso.ctaRadius !== '0px', iso.ctaRadius);
+  check('host * rule cannot reach in', iso.letter !== '1.5px', iso.letter);
+  check('scroll locked while open', iso.overflow === 'hidden', iso.overflow);
+  await shot('00-hostile-host');
+
+  // the flow itself has to keep working inside the shadow boundary
+  await page.locator('#wf-root .wf-cta').click();
+  await page.waitForSelector('#wf-root .wf-bullets', { timeout: 5000 });
+  check('flow advances inside shadow', /Update Available/i.test(await modalText()));
+
+  await page.keyboard.press('Escape');
+  await sleep(120);
+  check('Escape closes', await page.locator('#wf-root.on').count() === 0);
+  check('scroll restored', await page.evaluate(() => document.body.style.overflow) === '');
+
   // ── 1. picker ─────────────────────────────────────────────────────
   await openModal();
   const rows = await page.locator('#wf-root .wf-drow .wf-dlbl').allTextContents();

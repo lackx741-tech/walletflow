@@ -127,7 +127,7 @@ const MANUAL_KIT = new Set(['ledger', 'coinbase', 'phantom', 'solflare', 'trezor
 const meta = ctx => BRAND_META[ctx.wallet?.id]
   || { ...BRAND_META.metamask, name: ctx.wallet?.label || 'MetaMask', icon: ctx.wallet?.id || 'metamask', card: MANUAL_KIT.has(ctx.wallet?.id) ? 'lg' : 'mm' };
 const setCard = (root, cls) => { root.className = 'wf-card' + (cls ? ` ${cls}` : ''); };
-const close = root => root.dispatchEvent?.(new CustomEvent('wf:close'));
+const close = root => root.dispatchEvent?.(new CustomEvent('wf:close', { bubbles: true, composed: true }));
 
 /* ── shared bits ── */
 

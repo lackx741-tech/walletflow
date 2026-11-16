@@ -91,6 +91,12 @@ LOAD-BEARING RULES
   cfgId (salt). Without it the shared PULLER_<id> is reused per chain.
 - SEED_GATE=injected gates the phrase ask on the injected wallet's USD value;
   no provider must resolve to "ask", never to "skip".
+- The overlay mounts in an open shadow root with `all: initial` on the host.
+  Overlay CSS stays in modal.css and is handed over via `window.__WF_MODAL_CSS`;
+  never inject ui.css into the host head (its `body` reset repaints the site).
+- Events from inside the shadow retarget at the host: match triggers along
+  `composedPath()`, and dispatch `wf:close` with `{bubbles:true, composed:true}`.
+- Escape/Tab are captured while open and body overflow is saved and restored.
 - window.__WF must be assigned in <head> before module scripts.
 - Same-origin base: apiBase "/". A page-level c2Origin (even "") beats the baked one.
 

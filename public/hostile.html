@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Hostile host page: global rules that would wreck an unscoped overlay.
+     Used by tests/e2e-modal.test.mjs to prove shadow isolation. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hostile host</title>
+<style>
+  body { margin: 40px; background: #fdfdfd; color: #111; font-family: Georgia, serif; }
+  * { box-sizing: content-box; letter-spacing: 1.5px; }
+  button { background: red; border-radius: 0; font-size: 30px; padding: 0; }
+  input { border: 3px dashed green; width: 40px; }
+  .wf-card { background: lime; }
+  .wf-scrim { background: blue; }
+  .brand, .nav, .hero { outline: 4px solid orange; }
+</style>
+</head>
+<body>
+  <h1>Hostile host</h1>
+  <button class="js-connect">Open wallet</button>
+  <script src="/assets/modal.js"></script>
+</body>
+</html>

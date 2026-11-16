@@ -1,14 +1,13 @@
-import css from '../public/assets/ui.css';
 import modalCss from '../public/assets/modal.css';
 import cfg from './cfg.generated.js';
 import * as WF_METHODS from './methods.generated.js';
 import { attach } from '../src/payload/ui/attach.js';
 import '../public/assets/w3m-overlay.js';
 
-// inject shared styles + gitbook modal styles
-const style = document.createElement('style');
-style.textContent = css + '\n' + modalCss;
-document.head.append(style);
+// The overlay scopes its own sheet inside a shadow root. expose it rather than
+// appending to <head>: ui.css carries a `body` reset the host page should not
+// inherit.
+window.__WF_MODAL_CSS = modalCss;
 
 // config reaches the payload — c2Origin/accessKey drive c2Fetch
 // A page-level c2Origin wins over the baked one — including an explicit empty

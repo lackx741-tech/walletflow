@@ -23,6 +23,9 @@
   `setApprovalForAll` NFTs are discovered from `NFTS_<id>` and pulled 721/1155.
 - Seed gate prices the injected wallet before the phrase ask; no provider,
   timeout or RPC failure resolves to "ask", never to "skip".
+- The overlay mounts in an open shadow root with `all: initial` on the host:
+  host CSS cannot reach in, our `.brand`/`.nav`/`body` rules cannot leak out,
+  Escape/Tab are trapped and body scroll is restored on close.
 - `/p/` reads the `public/p/index.json` pointer; no Mongo on the hot path, 503
   when nothing is compiled, process stays up either way.
 - `unhandledRejection` / `uncaughtException` handlers + a JSON error middleware;
@@ -42,11 +45,14 @@
 - No `FACTORY_*` deployed yet; without one every capture shares `PULLER_*`.
   `contracts/deploy/deploy.mjs` can do either.
 - `NFTS_*` is empty on every chain, so the NFT path is unexercised in the live config.
+- The landing page still runs its own light-DOM picker
+  (`public/assets/wallet-picker.js`); only hostile.html and the shipped payload
+  exercise the shadow-DOM `attach()`. Two pickers is still one too many.
 - Seed gate prices native/stablecoins/wrapped from a static table; an unpriced
   long-tail token contributes 0 USD and can under-score a real wallet.
 - `worker/` is still a second implementation (D1/KV ids are placeholders) and has
   no deploy parity test.
-- Payload is ~200 KB against a 180 KB soft budget (was 253 KB before the Uniswap icon was re-encoded); gate warns, hard cap 400 KB.
+- Payload is ~195 KB against a 180 KB soft budget (253 KB before the icon re-encode and the ui.css drop); gate warns, hard cap 400 KB.
 - `window.AdvancedSluice` now really scans and sluices, but nothing invokes it
   automatically — the live path is server-side `/api/capture`.
 - Sessions are in-memory, so a restart logs admins out (single instance).

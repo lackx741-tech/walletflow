@@ -2,7 +2,6 @@
 // Also exposes the workbench API used by the panel: mount a single brand at an
 // arbitrary screen with a controllable ctx, so the playground drives the real
 // variant code instead of a redrawn mock.
-import css from '../../../public/assets/ui.css';
 import modalCss from '../../../public/assets/modal.css';
 import { attach } from './attach.js';
 import { createEngine } from './engine.js';
@@ -10,10 +9,9 @@ import { variants } from './variants/index.js';
 import { STATES, ENTRY } from './states.js';
 import { REQUIRED_COPY } from './copy.js';
 
-const style = document.createElement('style');
-style.textContent = css + '\n' + modalCss;
-document.head.append(style);
-
+// Panel pages link ui.css/modal.css themselves; the overlay gets the sheet
+// through __WF_MODAL_CSS so it can scope it inside its shadow root.
+window.__WF_MODAL_CSS = modalCss;
 attach();
 
 // brand, screen, ctx, onState -> { advance, destroy, state }

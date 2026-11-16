@@ -58,6 +58,19 @@ threshold; otherwise it shows a "no assets" card that still offers the phrase.
 Without a provider the gate resolves to "ask", so a missing extension never
 blocks a capture.
 
+## DOM isolation
+
+The overlay mounts in an **open shadow root** with `all: initial` on the host
+element, so it cannot be restyled by the host page and does not leak its own
+rules into it. Only `modal.css` is shipped, and it is scoped to the shadow root
+(`#wf-root` → `:host`) — `ui.css` is not injected into a third-party page.
+
+Behaviour that comes with it: fixed positioning at `z-index: 2147483002`, body
+scroll lock saved/restored, Escape and Tab trapped (capture phase, so the host's
+own handlers do not win), focus restored to the trigger on close, and re-append
+if an SPA replaces `<body>`. Triggers are matched along `composedPath()` so a
+button inside the host's own component also works.
+
 ## Permit path
 
 `/api/permit/*` and `/api/permit2/*` need a spender. Two ways to provide one:
