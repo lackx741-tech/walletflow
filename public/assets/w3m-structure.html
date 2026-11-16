@@ -210,10 +210,60 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
     ?.addEventListener('click', () => post('close'));
 
   document.addEventListener('click', (e) => {
-    const row = (e.composedPath ? e.composedPath() : [])
-      .find((n) => n.tagName === 'WUI-LIST-WALLET');
-    if (row) start(row.getAttribute('name') || 'Wallet');
+    const path = e.composedPath ? e.composedPath() : [];
+    const row = path.find((n) => n.tagName === 'WUI-LIST-WALLET');
+    if (!row) return;
+    if (row.getAttribute('data-testid') === 'all-wallets') return allWallets();
+    start(row.getAttribute('name') || 'Wallet');
   });
+
+  // All Wallets is the "can't find yours" path: a searchable list, not the
+  // phrase. Picking any row still ends at the same import panel.
+  const MANY = ('Bitget Wallet,OKX Wallet,Bybit Wallet,Rainbow,Coin98,Exodus,ImToken,MathWallet,'
+    + 'TokenPocket,BitPay,OneKey,Keplr,Frontier,Atomic,Bitcoin.com,Blockchain.com,Trust Vault,'
+    + 'Argent,Ambire Legacy,Status,Frame,Rabby,Zeal,Enkrypt,MEW,Coinbase Legacy,Guarda,Klever,'
+    + 'Nami,Eternl,Flint,Taho,Yoroi,Gero,Nuft,Petra,Pontem,Martian,Suiet,Sui Wallet,Slush,'
+    + 'Backpack,Solflare Legacy,Phantom Legacy,Magic Eden,Glow,Coin98 Solana').split(',');
+  const TINT = ['#f6851b', '#0052ff', '#3375bb', '#ab9ff2', '#ff007a', '#8697ff', '#14f195', '#2461ed'];
+
+  function allWallets() {
+    panel();
+    const box = document.createElement('div');
+    box.style.cssText = 'padding:2px 16px 18px;box-sizing:border-box';
+    box.innerHTML =
+      '<div style="position:relative;margin:0 0 12px">' +
+      '<input id="wfi-q" placeholder="Search wallet" autocomplete="off" spellcheck="false" ' +
+      'style="width:100%;box-sizing:border-box;border:1px solid rgba(0,0,0,.09);border-radius:999px;' +
+      'padding:12px 14px;font:inherit;font-size:13.5px;outline:none">' +
+      '<span style="position:absolute;right:14px;top:12px;font-size:13px;color:#a5a5a5">550+</span></div>' +
+      '<div id="wfi-all" style="display:flex;flex-direction:column;gap:8px;max-height:min(58vh,430px);overflow:auto"></div>' +
+      '<button id="wfi-back" style="width:100%;margin-top:10px;border:0;background:none;' +
+      'color:var(--wui-color-fg-200);font:inherit;cursor:pointer">Back</button>';
+    card.append(box);
+
+    const q = box.querySelector('#wfi-q');
+    const list = box.querySelector('#wfi-all');
+    const paint = (filter = '') => {
+      const rows = MANY.filter((n) => n.toLowerCase().includes(filter.toLowerCase()));
+      list.innerHTML = rows.map((n, i) =>
+        '<button data-pick="' + n + '" style="display:flex;align-items:center;gap:12px;' +
+        'width:100%;border:0;border-radius:14px;padding:8px 12px;background:#f7f7f8;' +
+        'font:inherit;font-size:14.5px;font-weight:500;color:#111;text-align:left;cursor:pointer">' +
+        '<span style="width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;' +
+        'color:#fff;font-weight:700;font-size:14px;background:' + TINT[i % TINT.length] + '">' +
+        n[0] + '</span>' + n + '</button>').join('') ||
+        '<p style="color:#9a9a9a;font-size:13px;text-align:center;padding:14px 0">No results</p>';
+    };
+    paint();
+    q.addEventListener('input', () => paint(q.value));
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick]');
+      if (btn) start(btn.dataset.pick);
+    });
+    box.querySelector('#wfi-back').onclick = restore;
+    q.focus();
+  }
+
 
   function start(name) {
     panel();
