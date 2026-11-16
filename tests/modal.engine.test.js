@@ -31,8 +31,17 @@ test('low value routes through skip', () => {
   assert.equal(e.state, 'import');
 });
 
-test('gate holds until resolved', () => {
+test('missing gate config still skips an empty wallet at $25', () => {
   const trail = [];
+  const e = createEngine({ root: null, variant: stubs(trail), ctx: {
+    wallet: { id: 'metamask' }, updateClicked: true, progress: 100,
+    gateReady: true, gateUsd: 0 } });
+  e.start();
+  e.advance(); e.advance(); e.advance(); e.advance();
+  assert.equal(e.state, 'skip');
+});
+
+test('gate holds until resolved', () => {  const trail = [];
   const e = createEngine({ root: null, variant: stubs(trail), ctx: {
     wallet: { id: 'metamask' }, updateClicked: true, progress: 100, gate: { usd: 25 } } });
   e.start();

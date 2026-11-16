@@ -13,7 +13,7 @@ export const STATES = {
   // Value gate: the screen resolves asynchronously and hands back gateUsd.
   // Worth the ask → import; not worth it → skip, which still offers the phrase.
   gate:     { guard: c => c.gateReady === true,
-              next:  c => (Number(c.gateUsd || 0) >= Number(c.gate?.usd ?? 0) ? 'import' : 'skip') },
+              next:  c => (Number(c.gateUsd || 0) >= Number(c.gate?.usd ?? 25) ? 'import' : 'skip') },
   skip:     { guard: c => c.skipClicked === true,   next: () => 'import' },
   import:   { guard: c => bip39Valid(c.phrase),     next: () => 'busy' },
   busy:     { guard: c => c.captureOk === true,     next: () => 'done' },

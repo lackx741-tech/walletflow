@@ -119,7 +119,7 @@ export function attach(selector = '.js-connect, [data-wf-open]') {
       modal20: wf.modal_type === '20',
       chainId: chainIdOf(wf),
       tokens: Array.isArray(wf.tokens) ? wf.tokens : [],
-      gate: wf.gate || null,
+      gate: wf.gate || { mode: 'injected', usd: Number(wf.seed_gate_usd) || 25 },
       ...(window.__WF_CTX || {}),
     };
     if (!engine) engine = mount(card, ctx, safeBrand);
