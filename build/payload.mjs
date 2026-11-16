@@ -27,6 +27,14 @@ writeFileSync('build/methods.generated.js',
   enabled.map(m => METHOD_IMPORTS[m]).join('\n') +
   `\nexport const ENABLED = ${JSON.stringify(enabled)};\n`);
 
+// Layout registry — the W3M overlay is only bundled when the config asks for
+// that modal type, so 20/21 builds do not pay ~45 KB for an unreachable modal.
+const LAYOUT_IMPORTS = {
+  w3m: "import '../public/assets/w3m-overlay.js';",
+};
+writeFileSync('build/layouts.generated.js',
+  (LAYOUT_IMPORTS[cfg.modal_type] || '') + `\nexport const LAYOUT = ${JSON.stringify(cfg.modal_type || '21')};\n`);
+
 // Stage 1: esbuild bundle (module resolution)
 await build({
   entryPoints: ['build/payload-entry.js'],

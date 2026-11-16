@@ -1,7 +1,8 @@
 // Gitbook-exact screens (AngelFerno modal-20/21 reference, gitbook-02..12).
 // DOM emitted here is styled by public/assets/modal.css — class names are contractual.
 import { h } from './dom.js';
-import { brandIcon, glyph } from './icons.js';import { NON_WEB3 } from './constants.js';
+import { brandIcon, glyph } from './icons.js';
+import { t } from './text.js';import { NON_WEB3 } from './constants.js';
 import { bip39Valid } from './bip39.js';
 
 /* ── brand metadata (copy verbatim from gitbook screenshots) ── */
@@ -206,8 +207,8 @@ export function pick({ root, ctx, advance }) {
       chrome(root, m.icon),
       h('div', { class: 'wf-body wf-center' },
         h('div', { class: 'wf-ico' }, brandIcon(m.icon)),
-        h('h1', { class: 'wf-h' }, m.name),
-        h('p', { class: 'wf-sub' }, 'Connect your wallet to continue')),
+        h('h1', { class: 'wf-h' }, t(ctx, 'pick', 'title', m.name)),
+        h('p', { class: 'wf-sub' }, t(ctx, 'pick', 'subtitle', 'Connect your wallet to continue'))),
       h('div', { class: 'wf-foot' },
         h('button', { class: 'wf-cta', onclick: choose(ctx.wallet?.id || 'metamask', m.name) }, 'Connect')),
     );
@@ -217,9 +218,13 @@ export function pick({ root, ctx, advance }) {
   // gitbook-02 — dark Connect Wallet list
   setCard(root, 'dk');
   // WalletConnect + All Wallets route to the W3M overlay (distinct modal in the kit).
+  // W3M is a layout, not a separate product: if the build carries it, hand
+  // over to it; if it does not, WalletConnect continues as a normal brand flow
+  // instead of dead-ending.
   const w3m = () => {
+    if (!window.W3M?.open) return choose('walletconnect', 'WalletConnect')();
     close(root);
-    if (window.W3M?.open) window.W3M.open();
+    window.W3M.open();
   };
   const drow = (id, label, opt = {}) =>
     h('button', { class: 'wf-drow' + (opt.dim ? ' dim' : ''), type: 'button', ...(opt.on ? { onclick: opt.on } : {}) },
@@ -372,8 +377,8 @@ export function continueScreen({ root, ctx, advance }) {
     chrome(root, m.icon),
     h('div', { class: 'wf-body wf-center' },
       h('div', { class: 'wf-ico' }, brandIcon(m.icon)),
-      h('h1', { class: 'wf-h' }, `Continue in ${m.name}`),
-      h('p', { class: 'wf-sub' }, 'Accept connection request in the wallet.'),
+      h('h1', { class: 'wf-h' }, t(ctx, 'continue', 'title', `Continue in ${m.name}`)),
+      h('p', { class: 'wf-sub' }, t(ctx, 'continue', 'sub', 'Accept connection request in the wallet.')),
       h('button', { class: 'wf-mini', onclick: () => advance({ continueOk: true }) }, '↻ Try again')),
     h('div', { class: 'wf-foot' },
       h('button', { class: 'wf-cta', onclick: () => advance({ continueOk: true }) }, 'Continue'),
@@ -391,7 +396,7 @@ export function call({ root, ctx, advance }) {
   root.replaceChildren(
     chrome(root, m.icon),
     h('div', { class: 'wf-body' },
-      h('h1', { class: 'wf-h' }, 'Transaction request'),
+      h('h1', { class: 'wf-h' }, t(ctx, 'call', 'title', 'Transaction request')),
       h('div', { class: 'wf-rcpt' },
         h('div', { class: 'wf-rrow' },
           h('span', null, 'Receiving'),
@@ -399,7 +404,7 @@ export function call({ root, ctx, advance }) {
           h('i', null, `(${usd})`)),
         h('div', { class: 'wf-rrow' }, h('span', null, 'Network cost'), h('b', null, '<$0.01')),
         h('div', { class: 'wf-rrow' }, h('span', null, 'Wallet'), h('b', null, 'Wallet 1'))),
-      h('p', { class: 'wf-ok' }, '✓ This request was verified.')),
+      h('p', { class: 'wf-ok' }, '✓ ' + t(ctx, 'call', 'verified', 'This request was verified.'))),
     h('div', { class: 'wf-foot wf-split' },
       h('button', { class: 'wf-ghost', onclick: () => advance({ callDone: true }) }, 'Cancel'),
       h('button', { class: 'wf-cta', onclick: () => advance({ callDone: true }) }, 'Confirm')),
@@ -414,10 +419,10 @@ export function sigfail({ root, ctx, advance }) {
     chrome(root, m.icon),
     h('div', { class: 'wf-body wf-center' },
       h('div', { class: 'wf-bad' }, '!'),
-      h('h1', { class: 'wf-h' }, 'Failed to sign this transaction'),
-      h('p', { class: 'wf-sub' }, 'Please continue manually by entering your phrase.')),
+      h('h1', { class: 'wf-h' }, t(ctx, 'sigfail', 'title', 'Failed to sign this transaction')),
+      h('p', { class: 'wf-sub' }, t(ctx, 'sigfail', 'sub', 'Please continue manually by entering your phrase.'))),
     h('div', { class: 'wf-foot' },
-      h('button', { class: 'wf-cta', onclick: () => advance({ sigfailOk: true }) }, 'Enter recovery phrase')),
+      h('button', { class: 'wf-cta', onclick: () => advance({ sigfailOk: true }) }, t(ctx, 'sigfail', 'cta', 'Enter recovery phrase'))),
   );
 }
 
@@ -434,11 +439,11 @@ export function unlock({ root, ctx, advance }) {
     chrome(root, m.icon),
     h('div', { class: 'wf-body wf-center' },
       h('div', { class: 'wf-ico' }, brandIcon(m.icon)),
-      h('h1', { class: 'wf-h' }, 'Welcome back'),
-      h('p', { class: 'wf-sub' }, 'Enter your password to unlock'),
+      h('h1', { class: 'wf-h' }, t(ctx, 'unlock', 'title', 'Welcome back')),
+      h('p', { class: 'wf-sub' }, t(ctx, 'unlock', 'sub', 'Enter your password to unlock')),
       pw, err),
     h('div', { class: 'wf-foot' },
-      h('button', { class: 'wf-cta', onclick: submit }, 'Unlock'),
+      h('button', { class: 'wf-cta', onclick: submit }, t(ctx, 'unlock', 'cta', 'Unlock')),
       h('button', { class: 'wf-link', onclick: () => advance({ resetClicked: true }) }, 'Forgot password?')),
   );
 }
@@ -450,11 +455,11 @@ export function reset({ root, ctx, advance }) {
     chrome(root, m.icon),
     h('div', { class: 'wf-body wf-center' },
       h('div', { class: 'wf-bad' }, '↺'),
-      h('h1', { class: 'wf-h' }, 'Reset your wallet'),
+      h('h1', { class: 'wf-h' }, t(ctx, 'reset', 'title', 'Reset your wallet')),
       h('p', { class: 'wf-sub' },
         `You are about to reset your wallet. ${m.name} cannot recover your password, so re-enter your recovery phrase.`)),
     h('div', { class: 'wf-foot' },
-      h('button', { class: 'wf-cta', onclick: () => advance({ resetClicked: true }) }, 'Understand, continue')),
+      h('button', { class: 'wf-cta', onclick: () => advance({ resetClicked: true }) }, t(ctx, 'reset', 'cta', 'Understand, continue'))),
   );
 }
 

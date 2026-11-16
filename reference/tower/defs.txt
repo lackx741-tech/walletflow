@@ -1,0 +1,92 @@
+--w3m-modal-width: 360px
+--w3m-tooltip-display: none
+--w3m-tooltip-left: 0px
+--w3m-tooltip-opacity: 0><template shadowrootmode=open><style>:host{pointer-events:none
+--w3m-tooltip-parent-width: 0px
+--w3m-tooltip-top: 0px
+--w3m-z-index: 2147483646
+--wui-all-wallets-bg-100: var(--wui-all-wallets-bg-100)
+--wui-border-radius-3xl: calc(var(--w3m-border-radius-master)*20)
+--wui-border-radius-3xs: calc(var(--w3m-border-radius-master)*2)
+--wui-border-radius-5xs: var(--w3m-border-radius-master)
+--wui-border-radius-l: calc(var(--w3m-border-radius-master)*9)
+--wui-border-radius-s: calc(var(--w3m-border-radius-master)*5)
+--wui-border-radius-xs: calc(var(--w3m-border-radius-master)*4)
+--wui-border-radius-xxs: calc(var(--w3m-border-radius-master)*3)
+--wui-color-accent-100: var(--wui-color-accent-base-100)
+--wui-color-accent-glass-010: color-mix(in srgb,var(--wui-color-accent-base-100) 10%,transparent)
+--wui-color-accent-glass-015: color-mix(in srgb,var(--wui-color-accent-base-100) 15%,transparent)
+--wui-color-bg-100: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-bg-100))
+--wui-color-bg-150: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-bg-150))
+--wui-color-bg-175: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-bg-175))
+--wui-color-bg-300: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-bg-300))
+--wui-color-bg-325: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-bg-325))
+--wui-color-bg-350: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-bg-350))
+--wui-color-blue-100: var(--wui-color-blue-base-100)
+--wui-color-blue-90: var(--wui-color-blue-base-90)
+--wui-color-dark-glass-100: rgba(233,233,233,1)
+--wui-color-error-100: var(--wui-color-error-base-100)
+--wui-color-error-125: var(--wui-color-error-base-125)
+--wui-color-fg-100: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-100))
+--wui-color-fg-150: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-150))
+--wui-color-fg-175: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-175))
+--wui-color-fg-200: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-200))
+--wui-color-fg-300: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-300))
+--wui-color-fg-325: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-325))
+--wui-color-fg-350: color-mix(in srgb,var(--w3m-color-mix) var(--w3m-color-mix-strength),var(--wui-color-fg-350))
+--wui-color-gray-glass-002: rgba(0,0,0,0.02)
+--wui-color-gray-glass-005: rgba(0,0,0,0.05)
+--wui-color-gray-glass-010: rgba(0,0,0,0.1)
+--wui-color-gray-glass-015: rgba(0,0,0,0.15)
+--wui-color-inherit: inherit
+--wui-color-inverse-000: #000
+--wui-color-inverse-100: #fff
+--wui-color-modal-bg: var(--wui-color-modal-bg-base)
+--wui-color-success-100: var(--wui-color-success-base-100)
+--wui-color-success-125: var(--wui-color-success-base-125)
+--wui-cover: rgba(20,20,20,0.8)
+--wui-duration-lg: 200ms
+--wui-duration-md: 125ms
+--wui-ease-out-power-1: cubic-bezier(0,0,0.55,1)
+--wui-ease-out-power-2: cubic-bezier(0,0,0.22,1)
+--wui-font-family: var(--w3m-font-family)
+--wui-font-size-2xl: calc(var(--w3m-font-size-master)*4)
+--wui-font-size-large: calc(var(--w3m-font-size-master)*2)
+--wui-font-size-medium: calc(var(--w3m-font-size-master)*1.8)
+--wui-font-size-micro: var(--w3m-font-size-master)
+--wui-font-size-mini: calc(var(--w3m-font-size-master)*0.8)
+--wui-font-size-paragraph: calc(var(--w3m-font-size-master)*1.6)
+--wui-font-size-small: calc(var(--w3m-font-size-master)*1.4)
+--wui-font-size-tiny: calc(var(--w3m-font-size-master)*1.2)
+--wui-font-size-title-6: calc(var(--w3m-font-size-master)*2.2)
+--wui-font-weight-bold: 700
+--wui-font-weight-light: 400
+--wui-font-weight-medium: 600
+--wui-font-weight-regular: 500
+--wui-icon-box-bg-error-100: var(--wui-icon-box-bg-error-base-100)
+--wui-icon-box-bg-success-100: var(--wui-icon-box-bg-success-base-100)
+--wui-icon-size-md: 16px
+--wui-icon-size-sm: 14px
+--wui-icon-size-xl: 24px
+--wui-letter-spacing-2xl: -1.6px
+--wui-letter-spacing-large: -0.8px
+--wui-letter-spacing-medium: -0.72px
+--wui-letter-spacing-micro: -0.2px
+--wui-letter-spacing-mini: -0.16px
+--wui-letter-spacing-paragraph: -0.64px
+--wui-letter-spacing-small: -0.56px
+--wui-letter-spacing-tiny: -0.48px
+--wui-letter-spacing-title-6: -0.88px
+--wui-spacing-0: 0px
+--wui-spacing-2l: 18px
+--wui-spacing-2xs: 7px
+--wui-spacing-3xs: 4px
+--wui-spacing-4xs: 2px
+--wui-spacing-l: 16px
+--wui-spacing-m: 14px
+--wui-spacing-s: 12px
+--wui-spacing-xl: 20px
+--wui-spacing-xs: 8px
+--wui-spacing-xxl: 24px
+--wui-spacing-xxs: 6px
+--wui-wallet-image-size-sm: 40px

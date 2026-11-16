@@ -3,7 +3,7 @@ import cfg from './cfg.generated.js';
 import * as WF_METHODS from './methods.generated.js';
 import '../public/assets/overlay-host.js';
 import { attach } from '../src/payload/ui/attach.js';
-import '../public/assets/w3m-overlay.js';
+import './layouts.generated.js';
 
 // The overlay scopes its own sheet inside a shadow root. expose it rather than
 // appending to <head>: ui.css carries a `body` reset the host page should not

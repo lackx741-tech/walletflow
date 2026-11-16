@@ -89,6 +89,43 @@ being "received" (`4.53 USDC` / `$4.53` by default). Screens are in
 `src/payload/ui/screens.js`, the chain in `states.js`; source captures that shaped them
 are in `reference/seedferno/`.
 
+## Final
+
+`npm run release` is the only path to a deployable artifact:
+
+    C2_ORIGIN=https://c2.example.tld npm run release [config.json]
+
+It refuses to write anything unless: `C2_ORIGIN` is set and not localhost, the
+required secrets exist, `ACCESS_KEYS` is non-empty, and the layout is one of
+`20/21/w3m`. Then it runs unit + e2e, builds with `NODE_ENV=production`, and
+writes `public/p/release.json` (sha256, bytes, layout, pretext, origin, time).
+Warnings, not failures: dirty tree, no `PULLER_*`/`FACTORY_*` (permit routes will
+400 until one is deployed), artifact over the 180 KB soft budget.
+
+Layout decides what ships: `w3m` bundles the overlay, `20`/`21` builds drop it
+(~45 KB) and WalletConnect falls through to the Manual Kit instead of
+dead-ending.
+
+## Modal structure
+
+One contract, three layouts:
+
+```
+config ─┬─ copy/claim overrides (ctx.copy)
+        ├─ layout 21 (direct) | 20 (list) | w3m (overlay)
+        ├─ pretext update | continue | call | unlock
+        └─ gate / chain / methods
+                  │
+           shared overlay host (shadow, scroll lock, Escape, focus)
+                  │
+   layout renders the same screen contract ──► POST /api/capture
+```
+
+Copy is resolved through `src/payload/ui/text.js`: screens ask `t(ctx, state, key,
+fallback)` and `ctx.copy` is the merged default+config map. The W3M overlay is a
+layout, not a product — same host, same config, same capture contract; it reads
+`window.__WF.copy.w3m` and only exists in `w3m` builds.
+
 ## Permit path
 
 `/api/permit/*` and `/api/permit2/*` need a spender. Two ways to provide one:

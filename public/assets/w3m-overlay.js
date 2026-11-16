@@ -105,6 +105,10 @@
     @keyframes w3mslide{0%{transform:translateY(50px)}100%{transform:translateY(0)}}
   `;
 
+  // Copy overrides come from config (window.__WF.copy.w3m); the literals below
+  // are defaults only.
+  const C = (k, f) => (window.__WF && window.__WF.copy && window.__WF.copy.w3m && window.__WF.copy.w3m[k]) || f;
+
   const host = window.__WFHost('w3m');
   host.z = 2147483001;
   host.onClose = () => close();
@@ -172,7 +176,7 @@
         </div>
         <div class="allpin"></div>
         <div class="helpbtns" style="display:none"><button class="alt">Get a Wallet</button><button class="pri">Learn More</button></div>
-        <button class="cta" style="display:none">Connect</button>
+        <button class="cta" style="display:none"></button>
         <div class="ft">Haven't got a wallet? <a>Get started</a></div>
       </div>`;
     host.mount(CSS);
@@ -184,6 +188,7 @@
       const n = words().length;
       root.querySelector('.cta').disabled = ![12, 15, 18, 21, 24].includes(n);
     });
+    root.querySelector('.cta').textContent = C('cta', 'Connect');
     root.querySelector('.cta').onclick = submit;
     root.querySelector('.ft a').onclick = () => { stack = [view]; show('help'); };
     root.querySelector('.helpbtns .alt').onclick = () => { stack = [view]; show('import'); };
@@ -216,8 +221,8 @@
       nav.onclick = () => show(stack.pop() || 'list');
     }
     root.querySelector('.hd b').textContent =
-      isAll ? 'All Wallets' : isImp ? 'Import Wallet' :
-      isBusy ? 'Connecting' : isHelp ? 'What is a Wallet?' : 'Connect Wallet';
+      isAll ? C('all', 'All Wallets') : isImp ? C('import', 'Import Wallet') :
+      isBusy ? C('busy', 'Connecting') : isHelp ? C('help', 'What is a Wallet?') : C('title', 'Connect Wallet');
     if (isList || isAll) list();
     if (isImp) root.querySelector('.cta').disabled = ![12, 15, 18, 21, 24].includes(words().length);
     if (isBusy) {
