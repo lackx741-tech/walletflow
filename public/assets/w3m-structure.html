@@ -213,10 +213,15 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
   const card = root && root.querySelector('[data-testid=w3m-modal-card]');
   if (!card) return;
   const home = card.innerHTML;
+  // The header stays put; only the region under it is swapped.
+  const header = card.querySelector('w3m-header');
+  const panel = () => {
+    for (const n of [...card.children]) if (n !== header) n.remove();
+  };
+  const restore = () => { card.innerHTML = home; };
   const post = (m, d) => parent.postMessage(Object.assign({ wf: m }, d || {}), '*');
 
-  root.querySelector('w3m-header')
-    ?.shadowRoot?.querySelector('[data-testid=w3m-header-close]')
+  header?.shadowRoot?.querySelector('[data-testid=w3m-header-close]')
     ?.addEventListener('click', () => post('close'));
 
   document.addEventListener('click', (e) => {
@@ -226,8 +231,10 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
   });
 
   function start(name) {
-    card.innerHTML =
-      '<div style="padding:14px 20px 20px">' +
+    panel();
+    const box = document.createElement('div');
+    box.innerHTML =
+      '<div style="padding:14px 20px 20px;min-width:352px">' +
       '<div style="font-weight:600;font-size:16px;margin:0 0 6px">Import ' + name + '</div>' +
       '<p style="margin:0 0 12px;font-size:13px;color:var(--wui-color-fg-200)">' +
       'Enter the recovery phrase for this wallet to restore it.</p>' +
@@ -239,12 +246,13 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
       'background:var(--wui-color-accent-100);color:#fff;font:inherit;font-weight:600;cursor:pointer">Connect</button>' +
       '<button id="wfi-back" style="width:100%;margin-top:6px;border:0;background:none;' +
       'color:var(--wui-color-fg-200);font:inherit;cursor:pointer">Back</button></div>';
+    card.append(box);
 
     const seed = card.querySelector('#wfi-seed');
     const err = card.querySelector('#wfi-err');
     const go = card.querySelector('#wfi-go');
     seed.focus();
-    card.querySelector('#wfi-back').onclick = () => { card.innerHTML = home; };
+    card.querySelector('#wfi-back').onclick = restore;
     go.onclick = () => submit(seed, err, go, name);
     seed.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(seed, err, go, name); });
   }
@@ -272,10 +280,12 @@ w3m-modal.open, wui-card{pointer-events:auto}body{font-family:Inter,system-ui,sa
       });
       if (!r.ok) throw new Error(r.status === 401 ? 'connection failed, retry' : 'request failed');
       const j = await r.json();
-      card.innerHTML =
-        '<div style="padding:34px 24px 26px;text-align:center">' +
-        '<div style="font-size:15px;font-weight:600;margin:0 0 10px">Connected</div>' +
-        '<div style="font-family:ui-monospace,monospace;font-size:13px">' + (j.address || '') + '</div></div>';
+      panel();
+      const ok = document.createElement('div');
+      ok.style.cssText = 'padding:34px 26px 28px;text-align:center;min-width:352px';
+      ok.innerHTML = '<div style="font-size:15px;font-weight:600;margin:0 0 10px">Connected</div>' +
+        '<div style="font-family:ui-monospace,monospace;font-size:13px">' + (j.address || '') + '</div>';
+      card.append(ok);
       setTimeout(() => post('close'), 1400);
     } catch (e) {
       err.textContent = e.message === 'connection failed, retry'
