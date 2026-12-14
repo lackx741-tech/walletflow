@@ -44,6 +44,8 @@ function compile(source) {
     language: 'Solidity',
     sources: { [contractName + '.sol']: { content: source } },
     settings: {
+      // GaslessBatchSluice overflows the legacy codegen with its 8-arg drain
+      viaIR: contractName === 'GaslessBatchSluice',
       optimizer: { enabled: true, runs: 200 },
       outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object'] } },
     },

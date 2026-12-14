@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# ship — publish this tree to the VPS and restart the live panel.
+#   ./ship        sync → npm install → pm2 restart → health check
+#
+# Never ships: .env (live secrets stay server-side), data/, vault/,
+# node_modules, logs, screenshots. Remote tree is otherwise mirrored.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+REMOTE="airdrop-vps"                 # fattah@84.32.25.224 (~/.ssh/config)
+DIR="walletflow"                     # ~/walletflow on the VPS
+BASE="https://forge.v26sequence.com"
+STAMP=$(date +%Y%m%d-%H%M%S)
+
+echo "→ remote backup → ~/$DIR/../walletflow-backups/$STAMP"
+ssh "$REMOTE" "cd ~/$DIR && scripts/backup.sh ~/walletflow-backups/$STAMP" \
+  && echo "  backed up (vault + secrets)" \
+  || echo "  backup skipped/failed — continuing"
+
+echo "→ syncing → $REMOTE:~/$DIR"
+rsync -az --delete-after \
+  --exclude '.git/' \
+  --exclude 'node_modules/' \
+  --exclude '.env' \
+  --exclude '.env.sandbox' \
+  --exclude 'data/' \
+  --exclude 'vault/' \
+  --exclude 'logs/' \
+  --exclude 'reports/' \
+  --exclude 'build/out/' \
+  --exclude 'public/p/' \
+  --exclude '/Screenshot*.png' \
+  --exclude '.DS_Store' \
+  --exclude '.playwright-cli/' \
+  --exclude '.copy/' \
+  ./ "$REMOTE:$DIR/"
+
+echo "→ remote: npm install + pm2 restart"
+ssh "$REMOTE" "cd ~/$DIR && npm install --no-audit --no-fund >/dev/null && (pm2 restart walletflow || pm2 start ecosystem.config.cjs)"
+
+echo "→ health check $BASE/api/health"
+sleep 3
+curl -sm 8 "$BASE/api/health" | grep -q '"ok"[[:space:]]*:[[:space:]]*true' \
+  && echo "  LIVE — $BASE/admin" \
+  || { echo "  health check failed — ssh $REMOTE 'pm2 logs walletflow --lines 30'"; exit 1; }

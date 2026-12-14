@@ -31,3 +31,12 @@ From the channel posts: "Each line of this modal is configurable. You can edit t
 icons, buttons and amounts in config", and "u can customize error and all what u see
 here" — so the claim amount and the failure copy are config, not code. Ours: `claim`,
 `claimUsd`, and the copy contract.
+
+## Capture pull 2026-11-23 — `tg-mi3432089-2026-11-23/`
+
+Public web-preview scrape of `t.me/mi3432089` (SeedFerno/AngelFerno mirror, all posts
+forwarded from "again 2.0 (Public)"). 18 media: 3 mp4 demos (14.7s v3 modal, 30.3s
+Uniswap-Extension replica chain, 143.8s per-wallet replica tour), 8 channel photos
+(TronFerno/Solferno promo cards), 7 dupes/thumbnails. Contact sheets in `sheets/`,
+1-per-8s frames of the long demo in `frames/`. Build spec derived from this pull:
+`reports/buildspec_seedferno-pretext_2026-11-23_155348.{md,json}`.

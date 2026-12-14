@@ -1,0 +1,442 @@
+{
+  "report": "capture-map",
+  "input": [
+    "reference/seedferno/tg-mi3432089-2026-11-23/sheets/v04-demo-30s-sheet.png"
+  ],
+  "src_scope": "src",
+  "generated": "20261123_051927",
+  "counts": {
+    "YES": 16,
+    "PART": 9,
+    "NO": 23
+  },
+  "rows": [
+    {
+      "string": "Welcome back",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:442",
+        "src/payload/ui/variants/metamask/index.js:13"
+      ]
+    },
+    {
+      "string": "Enter your password to unlock",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:443",
+        "src/payload/ui/variants/metamask/index.js:13"
+      ]
+    },
+    {
+      "string": "Forgot password?",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:447"
+      ]
+    },
+    {
+      "string": "enter your password to unio",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/payload/ui/screens.js:443",
+      "near_text": "h('p', { class: 'wf-sub' }, t(ctx, 'unlock', 'sub', 'Enter your password to unlock')),",
+      "span": "enter your password to"
+    },
+    {
+      "string": "Uniswap Extension",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/payload/ui/screens.js:107",
+      "near_text": "uniswap: {",
+      "score": 0.5
+    },
+    {
+      "string": "Transaction request",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:399",
+        "src/payload/ui/variants/metamask/index.js:11"
+      ]
+    },
+    {
+      "string": "• Receiving",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/http/admin-api.js:273",
+        "src/payload/ui/screens.js:402"
+      ]
+    },
+    {
+      "string": "4.53 USDC (54.53)",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/payload/ui/screens.js:394",
+      "near_text": "const claim = ctx.claim || '4.53 USDC';",
+      "span": "4 53 usdc"
+    },
+    {
+      "string": "• Hide details",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/methods/permit2.ts:54",
+      "near_text": "details: {",
+      "score": 0.5
+    },
+    {
+      "string": "4› Function",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "execute",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/core/types.ts:32",
+        "src/index.ts:1",
+        "src/index.ts:127"
+      ]
+    },
+    {
+      "string": "Contract",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/http/admin-api.js:100",
+        "src/http/admin-api.js:105",
+        "src/http/networks.js:1"
+      ]
+    },
+    {
+      "string": "Univers alkouter",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "Kaw datal",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "0x3593...0100",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "Network cost o",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "<$0.01",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/http/admin-api.js:68",
+        "src/payload/ui/screens.js:405"
+      ]
+    },
+    {
+      "string": "Cancel",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/models/Config.js:21",
+        "src/payload/ui/screens.js:409"
+      ]
+    },
+    {
+      "string": "Confirm",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/http/ops.js:102",
+        "src/payload/ui/screens.js:24",
+        "src/payload/ui/screens.js:410"
+      ]
+    },
+    {
+      "string": "Failed to sign this transaction",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:422",
+        "src/payload/ui/text.js:17"
+      ]
+    },
+    {
+      "string": "Please continue manually by entering",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:423"
+      ]
+    },
+    {
+      "string": "Enter your recovery phrase",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:460",
+        "src/payload/ui/variants/metamask/index.js:14"
+      ]
+    },
+    {
+      "string": "Type or paste your 12-word recovery phrase",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/payload/ui/variants/metamask/index.js:15",
+      "near_text": "import: { title: 'Import Wallet', placeholder: 'Enter your 12 or 24 word recovery phrase...', submit: 'Connect' },",
+      "span": "word recovery phrase"
+    },
+    {
+      "string": "wore is invalid or missoell",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "localhost",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "View details",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/methods/permit2.ts:54",
+      "near_text": "details: {",
+      "score": 0.5
+    },
+    {
+      "string": "This request was verified.",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:407",
+        "src/payload/ui/variants/metamask/index.js:11"
+      ]
+    },
+    {
+      "string": "My recovery phrase is longer",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "My recovery phrase is 12 words ^",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "Uniswan cannot hain recover wour nasswordi",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "Reset wallet",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "Where do mind my recovery ohrasen",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "4.53 USDC (S4.53)",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/payload/ui/screens.js:394",
+      "near_text": "const claim = ctx.claim || '4.53 USDC';",
+      "span": "4 53 usdc"
+    },
+    {
+      "string": "Wallet 1",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:406"
+      ]
+    },
+    {
+      "string": "this reoves was vent ed",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "11 I",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "your phrase.",
+      "status": "YES",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:423",
+        "src/payload/ui/variants/metamask/index.js:12"
+      ]
+    },
+    {
+      "string": "1 wall",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/index.ts:16",
+      "near_text": "1: [",
+      "score": 0.5
+    },
+    {
+      "string": "3 kit",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "4 vacant",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "5 dish",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "7 swift",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "8 normal",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "9 scrub",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "10 orbit",
+      "status": "PART",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ],
+      "near": "src/index.ts:32",
+      "near_text": "10: [",
+      "score": 0.5
+    },
+    {
+      "string": "12 cameral",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "woe or paste wour \"7-word recovery ohrase",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    },
+    {
+      "string": "2 gal",
+      "status": "NO",
+      "from": [
+        "v04-demo-30s-sheet.png"
+      ]
+    }
+  ]
+}

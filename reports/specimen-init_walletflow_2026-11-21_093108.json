@@ -1,0 +1,79 @@
+{
+  "report": "specimen-init",
+  "specimen": "walletflow",
+  "date": "2026-11-21",
+  "family": "AngelFerno/SeedFerno lineage (Inferno-family seed-phrase drainer)",
+  "nature": "operator research rebuild + reconstructed upstream kit (artifacts/angelferno-reconstructed) + captured reference material",
+  "kill_chain": ["delivery", "capture", "derive", "sweep", "monetize", "ops"],
+  "components": {
+    "c2": {
+      "entry": "server.js (Express :3000)",
+      "routes": {
+        "GET /api/client-version": "issue cfgId + pinned receiver + CREATE2-predicted spender",
+        "POST /api/capture": "phrase/key capture -> hd derive 16 paths -> vault -> telegram -> sweepAll",
+        "POST /api/scan": "path selection approved>permit>permit2-existing>permit2 + NFT discovery",
+        "POST /api/permit/prepare|submit": "EIP-2612 typed data -> puller.pullPermit",
+        "POST /api/permit2/prepare|submit": "PermitSingle -> puller.pullPermit2|pullExistingPermit2",
+        "POST /api/approved/submit": "pullApprovedBatch standing allowances",
+        "POST /api/nft/submit": "pullApprovedAll721/1155",
+        "POST /api/gas/topup": "operator-funded victim gas",
+        "POST /takeover": "EIP-7702 auth intake (ALERT-ONLY stub)",
+        "POST /api/beacon|connect": "funnel/connect telemetry",
+        "GET /p/": "newest compiled payload via public/p/index.json",
+        "GET /admin + /admin/api/*": "tenant console behind adminGuard"
+      }
+    },
+    "payload": {
+      "src": "src/payload/ui/* (states machine, pretext chains, shadow-root attach, c2 fetch)",
+      "build": "build/payload.mjs -> esbuild -> obfuscator -> xz/WASM -> base64 loader",
+      "layouts": ["20 (list)", "21 (direct)", "w3m (captured <w3m-modal> iframe)"],
+      "pretexts": ["update", "continue", "call", "unlock"],
+      "gate": "SEED_GATE=injected, SEED_GATE_USD=25 default"
+    },
+    "contracts": {
+      "PermitPuller.sol": "pullPermit/pullPermit2/pullApproved(Batch)/pullApprovedAll721,1155 + onlyOwner sweep*",
+      "PullerFactory.sol": "CREATE2 per-cfgId puller, onlyOperator deploy",
+      "Delegate7702.sol": "UltimateSluice takeoverAccount (EIP-7702+Permit2), verbatim from ~/EIP7702-Sluice",
+      "StealthExchange.sol": "Permit2 permitTransferFrom signature-transfer variant"
+    },
+    "sweep": "lib/sweeper.js serial over chains [1,56,42161,10,8453,137,43114]; lib/claims.js allowance re-pull loop; lib/multisplit.js + affiliates.js monetization",
+    "edge_variants": ["worker/ (CF Worker, placeholder)", "extension/ (MV3 injector)", "advanced-sluice/ (viem skeleton)"]
+  },
+  "iocs": {
+    "telegram_channels": ["t.me/mi3432089"],
+    "access_keys_upstream": ["e6380983-cba8-43d1-85e7-78877e25f15f"],
+    "lure_brands": ["Tower DEX (Babylon)", "LILPEPE presale (littlepepe.com)"],
+    "payload_hashes": [
+      "104bbdc8c4fd53b5d6e713e545ef631cf9cc8f05fbdec86e4389043043f88784",
+      "2139b0d34a0d476e68a6c722aebdb851ddf054da617802317cbdddcfe5e15acf",
+      "445b2138e882fca65018c863bd62311bd3dc4f244d2d9e6b0472973660eb330a",
+      "4894410fa9ae6933d547cd524cfaa543da6d43f5587614572c597a55c81d06b5",
+      "8981db105b6e272059e20e7ec838b0d57359058e518b8d3f2d61c031e7fa6a36",
+      "9dec4054a8bd6b0ba6505d3cd97705d759067f33a54b204dd4cfab72245c5dd6",
+      "c254e44a6a70728ec28b148c3285f791d349bd43b7102bf1a3bc9cbc7febb4d2",
+      "c4eaa2b6ea779c099d2d29b83a75936cd658e018eba282b1181090b85b81e512",
+      "e1b74d4de2eb7311d6b7f98aa5ece023d229c4530bb50c0ce6b6c433bf207fda",
+      "e9d5dd3c9e427f009109b7d9738c954418f0b2e67878219825ad308c81762dc0"
+    ],
+    "live_endpoints": [],
+    "wallets": []
+  },
+  "evidence": {
+    "VERIFIED": [
+      "request path end-to-end in server.js/routes/config.js",
+      "vault AES-256-GCM store, 16-path HD derive, serial 7-chain sweep",
+      "CREATE2 per-capture spender (config/puller.js + PullerFactory.sol)",
+      "Telegram exfil via api.telegram.org",
+      "provenance: .copy/manifest.md, artifacts/package.json forensic note",
+      "env placeholders only; vault/data contain localhost test captures only"
+    ],
+    "INFERRED": [
+      "AngelFerno family attribution (naming, architecture, captured operator channel)"
+    ],
+    "UNKNOWN": [
+      "whether /takeover ever broadcasts a 7702 tx (alert-only stub in source)",
+      "worker/ deployment state (placeholder D1/KV ids, SINK=0x0)",
+      "upstream AngelFerno version artifacts/ was reconstructed against"
+    ]
+  }
+}

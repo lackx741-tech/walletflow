@@ -1,0 +1,7 @@
+/* AUTHORED — rebuilt-layer variant. Palette ported from
+   captures/claim kit + w3m-structure.html (light W3M list): bg #ffffff,
+   rows #f5f5f5, fg #1e1f1f, muted #9a9a9a, WalletConnect accent #3396FF. */
+:host([data-brand='claimlight']) {
+  --bg: #ffffff; --surface: #f5f5f5; --fg: #1e1f1f; --muted: #9a9a9a;
+  --accent: #3396FF; --radius: 28px;
+}

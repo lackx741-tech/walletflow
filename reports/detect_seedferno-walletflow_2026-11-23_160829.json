@@ -1,0 +1,80 @@
+{
+  "report": "detect_seedferno-walletflow",
+  "generated": "2026-11-23T16:08:29",
+  "yara": "reports/detect/seedferno_walletflow.yar",
+  "dom": {
+    "shadow_host": "#wf-root",
+    "scrim": ".wf-scrim",
+    "triggers": [".js-connect", "[data-wf-open]"],
+    "class_prefix": "wf-",
+    "key_classes": ["wf-card","wf-cta","wf-rcpt","wf-rrow","wf-gain","wf-ok","wf-bad","wf-cell","wf-grid","wf-seg","wf-eye","wf-pill","wf-tiles","wf-dtile","wf-nw-btn","wf-interstitial","wf-prog","wf-spinner"]
+  },
+  "globals": ["window.__WF","__WF_MODAL_CSS","__WF_CTX","__WF_ATTACHED","__WF_CONNECT_SENT","__WFHost","window.W3M"],
+  "config_keys": ["c2Origin","accessKey","wallets_seed","modal_type","chain","chainId","tokens","gate","seed_gate_usd","pretext","claim","claim_usd","copy","autoOpen","slug","campaign"],
+  "verbatim_strings": [
+    {"s":"Accept connection request in the wallet.","in_rebuild":true,"src":"screens.js:381"},
+    {"s":"Invalid Secret Recovery Phrase","in_rebuild":true,"src":"screens.js:472"},
+    {"s":"Failed to sign this transaction","in_rebuild":true,"src":"sigfail()"},
+    {"s":"This request was verified.","in_rebuild":true,"src":"screens.js:407"},
+    {"s":"wallet version differs from the minimum recommended version","in_rebuild":false,"src":"sheet"},
+    {"s":"word(s) is invalid or misspelled","in_rebuild":false,"src":"v04"},
+    {"s":"My recovery phrase is longer","in_rebuild":false,"src":"v04"},
+    {"s":"Smart Contract Call","in_rebuild":false,"src":"sheet"},
+    {"s":"Loading Smart Contact Call","in_rebuild":false,"src":"sheet"},
+    {"s":"Select your backup type","in_rebuild":false,"src":"v08"},
+    {"s":"Wrong password. Try again","in_rebuild":true,"src":"unlock()"},
+    {"s":"reown Manual Kit","in_rebuild":true,"src":"screens.js:57,144"},
+    {"s":"Update Available","in_rebuild":true,"src":"update()"}
+  ],
+  "network": {
+    "payload_uri": "^/p/[0-9a-f]{64}\\.js$",
+    "endpoints": [
+      "GET /api/client-version?chain=N",
+      "POST /api/connect",
+      "POST /api/beacon",
+      "POST /api/capture",
+      "POST /api/scan",
+      "POST /api/permit/prepare","POST /api/permit/submit",
+      "POST /api/permit2/prepare","POST /api/permit2/submit",
+      "POST /api/approved/submit",
+      "POST /api/nft/submit",
+      "POST /api/gas/topup",
+      "GET /admin?t="
+    ],
+    "auth_header": "x-access-key",
+    "beacon_sequence": ["page_view","modal_open","connect_attempt","/api/capture"],
+    "capture_body": {"mnemonic":"<bip39 word list>","wallet":"<id>","cfgId":"<id>"},
+    "highest_fidelity": "POST body containing a 12-24 word mnemonic field"
+  },
+  "kill_chain_states": ["interstitial?","pick","continue|update|call|unlock","updating?","gate?","sigfail?","reset?","import","busy","done"],
+  "payload_sha256": [
+    "104bbdc8c4fd53b5d6e713e545ef631cf9cc8f05fbdec86e4389043043f88784",
+    "2139b0d34a0d476e68a6c722aebdb851ddf054da617802317cbdddcfe5e15acf",
+    "445b2138e882fca65018c863bd62311bd3dc4f244d2d9e6b0472973660eb330a",
+    "4894410fa9ae6933d547cd524cfaa543da6d43f5587614572c597a55c81d06b5",
+    "8981db105b6e272059e20e7ec838b0d57359058e518b8d3f2d61c031e7fa6a36",
+    "9dec4054a8bd6b0ba6505d3cd97705d759067f33a54b204dd4cfab72245c5dd6",
+    "c254e44a6a70728ec28b148c3285f791d349bd43b7102bf1a3bc9cbc7febb4d2",
+    "c4eaa2b6ea779c099d2d29b83a75936cd658e018eba282b1181090b85b81e512",
+    "e1b74d4de2eb7311d6b7f98aa5ece023d229c4530bb50c0ce6b6c433bf207fda",
+    "e9d5dd3c9e427f009109b7d9738c954418f0b2e67878219825ad308c81762dc0"
+  ],
+  "media_sha256": {
+    "01.mp4": "fa04740c6317134e1a9b18532c187ba0871018916e0c1b0a11876663d899",
+    "04.mp4": "3f5abe816841fa315386d107cebd14c030f0ca168398aaeea29cce831e9e41f4",
+    "08.mp4": "8ee97af447f917e7578a5ca37266a021147f3f4787a1d7c4c420f2e8ab6817c1"
+  },
+  "infra_iocs": {
+    "telegram_channel": "t.me/mi3432089",
+    "parent_channel": "again 2.0 (Public)",
+    "contact": "@angelx",
+    "upstream_access_key": "e6380983-cba8-43d1-85e7-78877e25f15f",
+    "lures": ["Tower DEX","LILPEPE"]
+  },
+  "server_side": {
+    "spender": "CREATE2-predicted, returned as cfgId-paired spender in /api/client-version",
+    "puller_methods": ["pullPermit","pullPermit2","pullApprovedBatch","pullApprovedAll721","pullApprovedAll1155","pullExistingPermit2"],
+    "vault": "vault/<id>.json AES-256-GCM key=sha256(VAULT_SECRET)",
+    "worker_variant": "CF Worker POST /|/ingest|/api/capture -> D1"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "report": "buildspec_seedferno-pretext",
+  "specimen": "walletflow (AngelFerno/SeedFerno-lineage rebuild)",
+  "generated": "2026-11-23T15:53:48",
+  "sources": {
+    "reference/seedferno/appkit-pretext-sheet.png": "light Manual Kit chain",
+    "tg-mi3432089-2026-11-23/media/01.mp4": "14.7s v3 modal demo",
+    "tg-mi3432089-2026-11-23/media/04.mp4": "30.3s Uniswap Extension replica full chain",
+    "tg-mi3432089-2026-11-23/media/08.mp4": "143.8s per-wallet replica tour",
+    "t.me/mi3432089": "public mirror channel, all posts forwarded from 'again 2.0 (Public)'"
+  },
+  "kill_chain": [
+    {"id": "S0", "name": "landing", "note": "cloned dApp hosts modal"},
+    {"id": "S1", "name": "connect", "screens": ["manual_kit_card", "connect_wallet_dark", "all_wallets_grid"]},
+    {"id": "S2", "name": "wallet_beat", "screens": ["continue_in_brand"]},
+    {"id": "S2b", "name": "replica_interstitial", "screens": ["brand_unlock", "brand_password", "device_connect"]},
+    {"id": "S3", "name": "trust_beat", "screens": ["smart_contract_call", "loading_skeleton", "transaction_request"]},
+    {"id": "S4", "name": "failure", "screens": ["sigfail", "reown_version_error", "wrong_password", "forgot_password", "update_stall"]},
+    {"id": "S5", "name": "phrase_ask", "screens": ["word_grid", "paste_field", "backup_type_select"]},
+    {"id": "S6", "name": "done", "screens": ["connected_card"]}
+  ],
+  "verbatim_strings": [
+    "Loading Smart Contact Call",
+    "Reown AppKit Error",
+    "Your wallet version differs from the minimum recommended version",
+    "Failed to sign this transaction. Please continue manually by entering your phrase.",
+    "This request was verified.",
+    "Accept connection request in the wallet",
+    "My recovery phrase is longer",
+    "words is invalid or misspelled",
+    "Select your backup type",
+    "Uniswap cannot help recover your password. You need to reset your wallet by re-entering your 12-word recovery phrase.",
+    "Secure and trusted multi-chain crypto wallet",
+    "Enter your password to unlock",
+    "Connect your Tangem",
+    "Hold the device near NFC",
+    "reown",
+    "Manual Kit"
+  ],
+  "brands": {
+    "metamask":  {"replica": "password lock + orange home", "wordCounts": [12, 24]},
+    "trust":     {"replica": "password lock + reset-wallet link", "wordCounts": [12]},
+    "rabby":     {"replica": "password unlock, purple CTA"},
+    "phantom":   {"replica": "dark password unlock"},
+    "uniswap":   {"replica": "macOS chrome 'Uniswap Extension', magenta CTA", "details": "tx request shows execute/UniversalRouter/raw data"},
+    "backpack":  {"replica": "password lock"},
+    "base":      {"replica": "coinbase smart-wallet unlock, blue CTA"},
+    "solflare":  {"replica": "yellow/black unlock + reset wallet"},
+    "ledger":    {"replica": "connect -> connection problem -> device connect", "wordCounts": [12, 18, 24]},
+    "tangem":    {"replica": "NFC hold device -> alternative method"},
+    "trezor":    {"replica": "claimed in channel copy, no frame", "evidence": "UNVERIFIED"},
+    "tronlink":  {"replica": "claimed in channel copy, no frame", "evidence": "UNVERIFIED"}
+  },
+  "config_knobs": ["claim", "claimUsd", "failure_flavor", "error_copy", "wallet_order",
+                   "recommended_badge", "word_counts", "request_from_host", "interacting_with",
+                   "brand_icons", "button_labels"],
+  "detection": {
+    "dom_strings": ["reown", "Manual Kit", "Loading Smart Contact Call", "Reown AppKit Error",
+                    "Accept connection request in the wallet", "My recovery phrase is longer",
+                    "This request was verified.", "Select your backup type"],
+    "behaviors": ["numbered 1..24 word inputs with client-side bip39 validation",
+                  "whole-phrase paste fan-out across numbered fields",
+                  "fake verified tx card showing receive of configured amount",
+                  "wallet value-scan XHR between connect and phrase ask"],
+    "iocs": ["t.me/mi3432089", "again 2.0 (Public)", "@angelx",
+             "SeedFerno v3", "TronFerno 2.0", "Solferno"]
+  },
+  "rebuild_gaps": [
+    "reown version-differs error card (pretext=reownerr)",
+    "loading-skeleton state before Smart Contract Call",
+    "View-details expander on transaction request",
+    "forgot-password inline popover w/ per-brand copy",
+    "per-brand unlock skins: phantom, solflare, backpack, base, tangem, rabby",
+    "hardware device beats: ledger connection-problem, tangem NFC",
+    "backup-type selector 12/20/24",
+    "live per-word invalid highlight + count message",
+    "RECOMMENDED badge + config wallet ordering",
+    "all-wallets icon grid screen"
+  ]
+}

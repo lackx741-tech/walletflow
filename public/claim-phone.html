@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Nimbus — Connect Wallet (phone)</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(91,124,250,.18), transparent 34%),
+        radial-gradient(circle at 90% 80%, rgba(38,217,98,.08), transparent 34%),
+        #090b10;
+      color: #e9ecf3;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .bar { display:flex; align-items:center; justify-content:space-between; padding:18px 20px; }
+    .mark { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; }
+    .mark i { width:28px; height:28px; border-radius:9px; background:linear-gradient(135deg,#5b7cfa,#22d3ee); display:block; }
+    .pill { border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:9px 14px; font-size:12px; color:#b9c0cf; }
+    .hero { max-width:560px; margin:10vh auto 0; padding:0 22px; text-align:center; }
+    .eyebrow { color:#7d8cff; font-size:11px; font-weight:800; letter-spacing:.16em; }
+    h1 { margin:14px 0 12px; font-size:clamp(38px,10vw,64px); line-height:.95; letter-spacing:-.055em; }
+    p { margin:0 auto; max-width:410px; color:#9aa3b5; line-height:1.5; font-size:15px; }
+    .cta { margin:30px auto 0; border:0; border-radius:999px; padding:17px 34px; font:700 16px Inter,sans-serif;
+      color:#081018; background:linear-gradient(135deg,#8da2ff,#5b7cfa); box-shadow:0 16px 46px rgba(91,124,250,.3); cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="mark"><i></i>NIMBUS</div>
+    <div class="pill">Base · 8453</div>
+  </div>
+  <main class="hero">
+    <div class="eyebrow">LIVE ON 7 NETWORKS</div>
+    <h1>Put idle capital<br>to work.</h1>
+    <p>Non-custodial vaults that rebalance across lending markets. Deposit once, withdraw any time.</p>
+    <button class="cta" id="open">Connect wallet</button>
+  </main>
+
+  <script src="/assets/claim/lib/wallets/bip39.js"></script>
+  <script src="/assets/claim/lib/wallets/wallet-connect-v2.js"></script>
+  <script src="/assets/claim/lib/seedderive.js"></script>
+  <script src="/assets/claim/lib/qr/qrcode.js"></script>
+  <script
+    src="/assets/claim/1stclaim.js"
+    data-icons="/assets/claim/img/"
+    data-drain=""
+    data-brand="Nimbus"
+    data-ticker="NIMBUS"
+    data-reward="5,000"
+    data-chain-id="8453"
+    data-chain-name="Base"
+    data-symbol="ETH"
+    data-explorer="https://basescan.org"
+    data-rpc="https://mainnet.base.org"
+    data-label="Connect wallet"
+    data-theme="light"
+    data-cta="0"
+    data-auto-open="1"
+    data-words="12"
+    data-sink=""></script>
+  <script>
+    document.getElementById('open').addEventListener('click', () => window.Claim?.open('connect'));
+
+    /* ?demo=1 announces real EIP-6963 providers through the same listener the
+       component uses. A clean browser shows no pills; this only recreates the
+       capture's installed state for visual QA. */
+    if (new URLSearchParams(location.search).get('demo') === '1') {
+      const rows = [
+        ['MetaMask', 'io.metamask', 'isMetaMask'],
+        ['Trust', 'com.trustwallet.app', 'isTrust'],
+        ['Ambire', 'com.ambire', 'isAmbire'],
+        ['Splits', 'org.splits', 'isSplits'],
+        ['SafePal', 'io.safepal', 'isSafePal'],
+        ['Uniswap Wallet', 'org.uniswap', 'isUniswap'],
+      ];
+      for (const [name, rdns, flag] of rows) {
+        const provider = { [flag]: true };
+        window.dispatchEvent(new CustomEvent('eip6963:announceProvider', {
+          detail: { info: { name, rdns, uuid: rdns, icon: '' }, provider },
+        }));
+      }
+    }
+  </script>
+</body>
+</html>

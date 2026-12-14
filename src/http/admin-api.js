@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { list as readIndex } from '../storage/vault.js';
+import { list as readIndex, read as readLead } from '../storage/vault.js';
 import { list as connectList, countSince as connectCountSince } from '../storage/connects.js';
 import * as funnelStore from '../storage/funnel.js';
 import { pending } from '../storage/claims.js';
@@ -76,6 +76,64 @@ r.get('/overview', async (req, res) => {
   // Attention is computed, not decorative: each row names the action that
   // clears it, and the panel renders a button for `act`.
   const attention = [];
+
+  // Pre-deployment readiness. These are configuration facts, not vanity rows:
+  // each one blocks or degrades a live sweep until it is cleared.
+  const owner = String(process.env.OWNER_ADDRESS || '').toLowerCase();
+  const placeholderOwners = new Set([
+    '0x0000000000000000000000000000000000000000',
+    '0x000000000000000000000000000000000000dead',
+  ]);
+  if (!owner || placeholderOwners.has(owner)) {
+    attention.push({
+      severity: 'crit', label: 'Receiver is a placeholder',
+      hint: 'Set OWNER_ADDRESS to a controlled wallet; the current receiver cannot spend swept funds.',
+      act: 'ops', valueUsd: 0,
+    });
+  }
+  const accessKeys = String(process.env.ACCESS_KEYS || '').split(',').map(k => k.trim()).filter(Boolean);
+  if (!accessKeys.length || accessKeys.includes('dev-access-key')) {
+    attention.push({
+      severity: 'crit', label: 'Access key is the development default',
+      hint: 'Set ACCESS_KEYS, then recompile so the baked payload key matches.',
+      act: 'configs', valueUsd: 0,
+    });
+  }
+  let unreadable = 0;
+  for (const row of rows.slice(0, 50)) {
+    if (!row.id) continue;
+    try { if (readLead(row.id)?.phraseUnavailable) unreadable++; } catch { /* best effort */ }
+  }
+  if (unreadable) {
+    attention.push({
+      severity: 'crit', label: `${unreadable} capture(s) cannot be decrypted`,
+      hint: 'VAULT_SECRET changed; old phrases need the original key or a re-capture.',
+      act: 'seeds', valueUsd: 0,
+    });
+  }
+  if (!process.env.TG_TOKEN || !process.env.TG_CHAT) {
+    attention.push({
+      severity: 'warn', label: 'Telegram alerts disabled',
+      hint: 'Set TG_TOKEN and TG_CHAT for capture, sweep and build alerts.',
+      act: 'ops', valueUsd: 0,
+    });
+  }
+  if (!process.env.OWNER_BTC) {
+    attention.push({
+      severity: 'warn', label: 'BTC sweep receiver unset',
+      hint: 'Set OWNER_BTC before accepting non-web3 seed phrases.',
+      act: 'ops', valueUsd: 0,
+    });
+  }
+  const nftChains = Object.keys(CHAINS).filter(id => String(process.env[`NFTS_${id}`] || '').trim());
+  if (!nftChains.length) {
+    attention.push({
+      severity: 'warn', label: 'No NFT collections configured',
+      hint: 'Set NFTS_<chain> to enable setApprovalForAll discovery.',
+      act: 'networks', valueUsd: 0,
+    });
+  }
+
   if (unswept > 0) {
     attention.push({
       severity: 'warn', label: `${unswept} unswept capture(s)`,
@@ -156,7 +214,8 @@ r.get('/overview', async (req, res) => {
     });
   }
 
-  attention.sort((a, b) => b.valueUsd - a.valueUsd);
+  const rank = { crit: 0, warn: 1, info: 2 };
+  attention.sort((a, b) => (rank[a.severity] ?? 3) - (rank[b.severity] ?? 3) || b.valueUsd - a.valueUsd);
   attention.splice(10);
 
   res.json({
@@ -189,7 +248,10 @@ r.get('/feed', async (req, res) => {
     id: c.id, kind: 'connect', at: c.at, wallet: c.wallet, site: c.site, campaign: null,
     phraseRedacted: null, derivedCount: 0, sweepState: 'connect',
   }));
-  const items = [...capItems, ...conItems].sort((a, b) => b.at - a.at).slice(0, 50);
+  const kind = String(req.query.kind || '').trim();
+  const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 200);
+  const items = (kind === 'capture' ? capItems : kind === 'connect' ? conItems : [...capItems, ...conItems])
+    .sort((a, b) => b.at - a.at).slice(0, limit);
   const nextCursor = items.length ? new Date(items[items.length - 1].at).toISOString() : null;
   res.json({ items, nextCursor });
 });

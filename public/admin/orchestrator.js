@@ -123,7 +123,10 @@ function closeModal() { $('overlay')?.remove(); }
 
 /* ── data loaders ──────────────────────────────────────────── */
 async function loadOverview() { state.overview = await api('/admin/api/overview'); }
-async function loadFeed() { state.feed = (await api('/admin/api/feed')).items || []; }
+async function loadFeed(kind = '') {
+  const q = kind ? `?kind=${encodeURIComponent(kind)}` : '';
+  state.feed = (await api('/admin/api/feed' + q)).items || [];
+}
 async function loadConfigs() { state.configs = await api('/admin/api/configs'); }
 async function loadAffiliates() { state.affiliates = await api('/admin/api/affiliates'); }
 async function loadBuilds() { try { state.builds = await api('/admin/api/builds'); } catch { state.builds = []; } }
@@ -170,7 +173,7 @@ function loadFor(id) {
   if (id === 'dapps') safe(loadDapps).then(() => safe(loadFields)).then(render);
   if (id === 'configs') safe(loadConfigs).then(() => safe(loadFields)).then(render);
   if (id === 'modals') safe(loadOps).then(() => safe(loadConfigs)).then(() => safe(loadStrategies)).then(render);
-  if (id === 'seeds') safe(loadFeed).then(render);
+  if (id === 'seeds') safe(() => loadFeed('capture')).then(render);
   if (id === 'networks') safe(loadNetworks).then(render);
   if (id === 'contracts') safe(loadContracts).then(render);
   if (id === 'strategies') safe(loadStrategies).then(render);

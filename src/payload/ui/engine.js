@@ -22,5 +22,5 @@ export function createEngine({ root, variant, ctx, onChange, entry = ENTRY }) {
   }
 
   return { start: paint, advance, destroy: () => teardown?.(),
-           get state() { return state; } };
+           get state() { return state; }, ctx };
 }

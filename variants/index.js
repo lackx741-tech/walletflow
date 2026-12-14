@@ -1,8 +1,14 @@
 import ledger from './ledger/brand.js';
 import metamask from './metamask/brand.js';
 import walletconnect from './walletconnect/brand.js';
+// AUTHORED — rebuilt-layer shell variants ported from the gallery specimens
+// (modal-engine/public/gallery): palettes pixel-exact per theme.css headers.
+import w3mshell from './w3mshell/brand.js';
+import reownpixel from './reownpixel/brand.js';
+import littlepepe from './littlepepe/brand.js';
+import claimlight from './claimlight/brand.js';
 
-export const VARIANTS = { ledger, metamask, walletconnect };
+export const VARIANTS = { ledger, metamask, walletconnect, w3mshell, reownpixel, littlepepe, claimlight };
 
 const BASE = ['heading','sub','submit','close','checksumFail','mismatch'];
 const PP = ['passphraseLabel','passphraseHelp','passphraseToggle'];

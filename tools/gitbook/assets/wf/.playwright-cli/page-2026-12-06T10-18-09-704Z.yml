@@ -1,0 +1,21 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - button "Help" [ref=e4] [cursor=pointer]: "?"
+    - generic [ref=e5]: Connect Wallet
+    - button "Close" [ref=e6] [cursor=pointer]: ×
+  - generic [ref=e7]:
+    - generic [ref=e8] [cursor=pointer]:
+      - generic [ref=e10]: WalletConnect
+      - generic [ref=e11]: QR CODE
+    - generic [ref=e12] [cursor=pointer]: Ambire
+    - generic [ref=e15] [cursor=pointer]: Splits
+    - generic [ref=e18] [cursor=pointer]: MetaMask
+    - generic [ref=e21] [cursor=pointer]: Trust
+    - generic [ref=e24] [cursor=pointer]: SafePal
+    - generic [ref=e27] [cursor=pointer]: Uniswap Wallet
+    - generic [ref=e30] [cursor=pointer]: Trezor Wallet
+    - generic [ref=e33] [cursor=pointer]: Ledger Wallet
+    - generic [ref=e36] [cursor=pointer]:
+      - generic [ref=e38]: All Wallets
+      - generic [ref=e39]: 550+
+  - generic [ref=e40]: Haven't got a wallet? Get started

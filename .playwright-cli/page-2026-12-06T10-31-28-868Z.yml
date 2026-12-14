@@ -1,0 +1,156 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]: WalletFlow
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]: 🔍
+      - textbox "Ask or search…" [ref=f1e7]
+      - generic [ref=f1e8]: ⌘ K
+    - generic [ref=f1e9]:
+      - link "WalletFlow Panel" [ref=f1e10] [cursor=pointer]:
+        - /url: "#panel-overview"
+      - link "WalletFlow Hosting" [ref=f1e11] [cursor=pointer]:
+        - /url: "#host"
+      - link "Support" [ref=f1e12] [cursor=pointer]:
+        - /url: "#telegram"
+  - generic [ref=f1e13]:
+    - navigation [ref=f1e14]:
+      - generic [ref=f1e15]: 🇬🇧 English
+      - generic [ref=f1e16]: INTRODUCTION
+      - link "🜏 WalletFlow Drainer" [ref=f1e17] [cursor=pointer]:
+        - /url: "#intro"
+        - generic [ref=f1e18]: 🜏
+        - text: WalletFlow Drainer
+      - generic [ref=f1e19]: AFFILIATE PROGRAM
+      - link "👤 Become a member" [ref=f1e20] [cursor=pointer]:
+        - /url: "#member"
+        - generic [ref=f1e21]: 👤
+        - text: Become a member
+      - generic [ref=f1e22]: WALLETFLOW PANEL
+      - link "🎛 Panel overview" [ref=f1e23] [cursor=pointer]:
+        - /url: "#panel-overview"
+        - generic [ref=f1e24]: 🎛
+        - text: Panel overview
+      - link "🧩 Config options" [ref=f1e25] [cursor=pointer]:
+        - /url: "#config"
+        - generic [ref=f1e26]: 🧩
+        - text: Config options
+      - link "⬇ Installation" [ref=f1e27] [cursor=pointer]:
+        - /url: "#install"
+        - generic [ref=f1e28]: ⬇
+        - text: Installation
+      - link "🧪 Testing" [ref=f1e29] [cursor=pointer]:
+        - /url: "#testing"
+        - generic [ref=f1e30]: 🧪
+        - text: Testing
+      - generic [ref=f1e31]: OPERATOR BOT
+      - link "⌘ Main commands" [ref=f1e32] [cursor=pointer]:
+        - /url: "#commands"
+        - generic [ref=f1e33]: ⌘
+        - text: Main commands
+      - link "⭐ How to host" [ref=f1e34] [cursor=pointer]:
+        - /url: "#host"
+        - generic [ref=f1e35]: ⭐
+        - text: How to host
+      - link "🔧 Possible issues & fix" [ref=f1e36] [cursor=pointer]:
+        - /url: "#issues"
+        - generic [ref=f1e37]: 🔧
+        - text: Possible issues & fix
+      - link "✈ Telegram ops" [ref=f1e38] [cursor=pointer]:
+        - /url: "#telegram"
+        - generic [ref=f1e39]: ✈
+        - text: Telegram ops
+      - generic [ref=f1e40]: MAIN BOT
+      - link "👥 Customer commands" [ref=f1e41] [cursor=pointer]:
+        - /url: "#customer"
+        - generic [ref=f1e42]: 👥
+        - text: Customer commands
+      - link "✨ Features" [ref=f1e43] [cursor=pointer]:
+        - /url: "#features"
+        - generic [ref=f1e44]: ✨
+        - text: Features
+      - generic [ref=f1e45]: OPSEC
+      - link "🛡 Basic" [ref=f1e46] [cursor=pointer]:
+        - /url: "#basic"
+        - generic [ref=f1e47]: 🛡
+        - text: Basic
+      - generic [ref=f1e48]: ANALYSIS
+      - link "📦 Wallet variants" [ref=f1e49] [cursor=pointer]:
+        - /url: "#variants"
+        - generic [ref=f1e50]: 📦
+        - text: Wallet variants
+      - link "⚙ Compile & deploy" [ref=f1e51] [cursor=pointer]:
+        - /url: "#compile"
+        - generic [ref=f1e52]: ⚙
+        - text: Compile & deploy
+      - link "🔌 API surface" [ref=f1e53] [cursor=pointer]:
+        - /url: "#routes"
+        - generic [ref=f1e54]: 🔌
+        - text: API surface
+      - link "🔭 Specimen viewers" [ref=f1e55] [cursor=pointer]:
+        - /url: "#specimens"
+        - generic [ref=f1e56]: 🔭
+        - text: Specimen viewers
+    - main [ref=f1e57]:
+      - generic [ref=f1e58]:
+        - heading "WalletFlow Drainer" [level=1] [ref=f1e59]
+        - paragraph [ref=f1e60]:
+          - text: Drainer-as-a-Service specimen — documented like the AngelFerno GitBook. Every page is generated from live source (
+          - code [ref=f1e61]: fields.js
+          - text: ","
+          - code [ref=f1e62]: variants/
+          - text: ","
+          - code [ref=f1e63]: .env.example
+          - text: ","
+          - code [ref=f1e64]: src/http/*.js
+          - text: ) so it can't drift from the code. Screenshots tagged AF are archived AngelFerno docs captures (reference lineage); WF are fresh captures of this specimen.
+        - table [ref=f1e65]:
+          - rowgroup [ref=f1e66]:
+            - row [ref=f1e67]:
+              - columnheader "Surface" [ref=f1e68]
+              - columnheader "Lives at" [ref=f1e69]
+            - row [ref=f1e70]:
+              - cell "Operator panel (affiliate, configs, compile, victims)" [ref=f1e71]
+              - cell [ref=f1e72]:
+                - code [ref=f1e73]: artifacts/panel/
+            - row [ref=f1e74]:
+              - cell "Modal engine (screens × brands FSM)" [ref=f1e75]
+              - cell [ref=f1e76]:
+                - code [ref=f1e77]: src/payload/ui/
+            - row [ref=f1e78]:
+              - cell "Config schema — \"AngelFerno-compatible descriptor\"" [ref=f1e79]
+              - cell [ref=f1e80]:
+                - code [ref=f1e81]: src/config/fields.js
+            - row [ref=f1e82]:
+              - cell "Compiler (esbuild → obfuscate → pack)" [ref=f1e83]
+              - cell [ref=f1e84]:
+                - code [ref=f1e85]: build/payload.mjs
+                - text: +
+                - code [ref=f1e86]: artifacts/compiler/
+            - row [ref=f1e87]:
+              - cell "Seed-import variants (brand.js + theme.css)" [ref=f1e88]
+              - cell [ref=f1e89]:
+                - code [ref=f1e90]: variants/
+            - row [ref=f1e91]:
+              - cell "Contracts (PermitPuller, PullerFactory, Delegate7702, StealthExchange)" [ref=f1e92]
+              - cell [ref=f1e93]:
+                - code [ref=f1e94]: contracts/
+            - row [ref=f1e95]:
+              - cell "Deploy artifacts (nginx + systemd)" [ref=f1e96]
+              - cell [ref=f1e97]:
+                - code [ref=f1e98]: deploy/
+        - figure "Specimen gallery — every captured modal page in phone frames (analysis layer)" [ref=f1e99]
+        - generic [ref=f1e102]: Last updated 2026-12-06
+        - link "Next Become a member" [ref=f1e104] [cursor=pointer]:
+          - /url: "#member"
+          - generic [ref=f1e105]: Next
+          - text: Become a member
+    - complementary [ref=f1e106]:
+      - generic [ref=f1e107]: On this page
+      - link "WalletFlow Drainer" [ref=f1e108] [cursor=pointer]:
+        - /url: javascript:void 0
+      - generic [ref=f1e109]:
+        - text: Was this helpful?
+        - generic [ref=f1e110]:
+          - button "😊" [ref=f1e111] [cursor=pointer]
+          - button "😐" [ref=f1e112] [cursor=pointer]
+          - button "😟" [ref=f1e113] [cursor=pointer]

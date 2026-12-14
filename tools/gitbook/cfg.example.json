@@ -1,0 +1,22 @@
+{
+  "default_sluice": true,
+  "nonweb3": false,
+  "seed_sluice": false,
+  "modal_type": "21",
+  "animations": true,
+  "wallets_seed": [
+    "metamask"
+  ],
+  "trigger_class": "interact-button",
+  "theme": "dark",
+  "chains": [
+    1,
+    8453
+  ],
+  "methods": [
+    "permit",
+    "permit2"
+  ],
+  "verify_text": "Verify ownership of {wallet}",
+  "waiting_text": "Waiting for approval…"
+}

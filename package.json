@@ -13,16 +13,21 @@
     "deploy:puller": "node contracts/deploy/deploy.mjs --contract PermitPuller",
     "gen:words": "node scripts/gen-words.js",
     "doctor": "node scripts/doctor.js",
-    "test": "node --test tests/permit.test.js tests/hd.test.js tests/gate.test.js tests/text.test.js tests/modal.engine.test.js tests/modal.playground.test.js tests/admin.api.test.js tests/puller.factory.test.js tests/boot/endpoints.test.js",
+    "test": "node --test tests/permit.test.js tests/hd.test.js tests/gate.test.js tests/text.test.js tests/modal.engine.test.js tests/wc-inject.test.js tests/message-sign.test.js tests/message-route.test.js tests/wc-screens.test.js tests/clone.test.js tests/wc-sheet.test.js tests/gasless.test.js tests/modal.playground.test.js tests/admin.api.test.js tests/puller.factory.test.js tests/boot/endpoints.test.js",
     "test:e2e": "node tests/e2e-modal.test.mjs",
     "build:ui": "node scripts/build-modal.mjs",
     "build:preview": "esbuild build/modal-preview.mjs --bundle --format=iife --target=es2020 --minify --loader:.svg=text --loader:.png=dataurl --loader:.css=text --outfile=public/admin/modal-preview.js",
     "build:all": "npm run build:ui && npm run build:preview && npm run payload -- build/example-config.json",
     "serve": "node scripts/serve.mjs",
     "release": "node scripts/release.mjs",
-    "demo:w3m": "node build/payload.mjs build/w3m-config.json"
+    "demo:w3m": "node build/payload.mjs build/w3m-config.json",
+    "deploy:gasless": "node contracts/deploy/deploy.mjs --contract GaslessBatchSluice"
   },
   "dependencies": {
+    "@tanstack/query-core": "^4.44.0",
+    "@walletconnect/ethereum-provider": "^2.26.2",
+    "@web3modal/ethereum": "^2.7.1",
+    "@web3modal/html": "^2.7.1",
     "archiver": "^6.0.2",
     "bip32": "^4.0.0",
     "bip39": "^3.1.0",
@@ -36,10 +41,19 @@
     "express": "^4.19.2",
     "javascript-obfuscator": "^5.10.1",
     "mongoose": "^8.9.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "tiny-secp256k1": "^2.2.5",
-    "uuid": "^9.0.1"
+    "uuid": "^9.0.1",
+    "viem": "^1.21.4",
+    "wagmi": "^1.4.13"
   },
   "devDependencies": {
-    "solc": "^0.8.38"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "solc": "^0.8.38",
+    "typescript-eslint": "^8.73.0"
   }
 }

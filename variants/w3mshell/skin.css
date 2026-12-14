@@ -1,0 +1,51 @@
+/* AUTHORED — w3mshell shell over the engine .wf-* DOM.
+   Palette ported pixel-exact from the W3M lineage (Modal shell) specimen CSS:
+   bg #121313, surface #1e1f1f, accent hsla(230,100%,67%,1), radius 36px. */
+:host([data-brand=]) .wf-card {
+  background: #121313; color: #e4e7e7; border-radius: 36px;
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:host([data-brand=]) .wf-scrim { background: rgba(10, 10, 10, .85); }
+:host([data-brand=]) .wf-sub,
+:host([data-brand=]) .wf-mono,
+:host([data-brand=]) .wf-rec,
+:host([data-brand=]) .wf-link,
+:host([data-brand=]) .wf-x { color: #949e9e; }
+:host([data-brand=]) .wf-row { background: #1e1f1f; }
+:host([data-brand=]) .wf-row:hover { background: #262a2a; }
+:host([data-brand=]) .wf-in {
+  background: #191a1a; border-color: #2a2c2c; color: #e4e7e7; border-radius: 16px;
+}
+:host([data-brand=]) .wf-in:focus { border-color: hsla(230,100%,67%,1); }
+:host([data-brand=]) .wf-in::placeholder { color: #6f7a7a; }
+:host([data-brand=]) .wf-cta { background: hsla(230,100%,67%,1); color: #fff; }
+:host([data-brand=]) .wf-cta:disabled { background: #3a3f47; }
+:host([data-brand=]) .wf-seg button { background: #1e1f1f; color: #949e9e; }
+:host([data-brand=]) .wf-seg button[aria-selected="true"] {
+  background: #121313; border-color: hsla(230,100%,67%,1); color: #e4e7e7;
+}
+:host([data-brand=]) .wf-pill { background: hsla(230,100%,67%,1); color: #fff; }
+:host([data-brand=]) .wf-tile { border-radius: 12px; }
+
+/* dark wallet-list (modal 20) + all-wallets grid — same palette */
+:host([data-brand=]) .wf-card.dk { background: #121313; color: #e4e7e7; }
+:host([data-brand=]) .wf-card.dk { --wf-accent: hsla(230,100%,67%,1); }
+:host([data-brand=]) .wf-card.dk .wf-h { color: #e4e7e7; }
+:host([data-brand=]) .wf-card.dk .wf-sub { color: #949e9e; }
+:host([data-brand=]) .wf-d-ico { color: #949e9e; }
+:host([data-brand=]) .wf-d-ico:hover { background: #1e1f1f; color: #e4e7e7; }
+:host([data-brand=]) .wf-drow { background: #1e1f1f; color: #e4e7e7; border-radius: 16px; }
+:host([data-brand=]) .wf-drow:hover { background: #262a2a; }
+:host([data-brand=]) .wf-drow.dim { background: #181a1a; color: #949e9e; }
+:host([data-brand=]) .wf-drow.dim:hover { background: #1e1f1f; }
+:host([data-brand=]) .wf-dtile { background: #2a2c2c; }
+:host([data-brand=]) .wf-dbadge { color: hsla(230,100%,67%,1); background: color-mix(in srgb, hsla(230,100%,67%,1) 16%, transparent); }
+:host([data-brand=]) .wf-dtrail { color: #5f6b6b; }
+:host([data-brand=]) .wf-dfoot { color: #949e9e; }
+:host([data-brand=]) .wf-dfoot a { color: hsla(230,100%,67%,1); }
+:host([data-brand=]) .wf-aw-search { background: #1e1f1f; border-color: #2a2c2c; color: #e4e7e7; }
+:host([data-brand=]) .wf-aw-search::placeholder { color: #949e9e; }
+:host([data-brand=]) .wf-aw-cell { background: #1e1f1f; color: #e4e7e7; border-radius: 16px; }
+:host([data-brand=]) .wf-aw-cell:hover { background: #262a2a; }
+:host([data-brand=]) .wf-aw-tile { background: #2a2c2c; }
+:host([data-brand=]) .wf-aw-empty { color: #949e9e; }

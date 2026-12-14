@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>V26 — Liquidity Vaults</title>
 <meta name="description" content="Automated vault strategies across seven networks.">
-<script>window.__WF = { api: "/api", campaign: "hero", slug: "dev", accessKey: "dev-access-key", c2Origin: "", modal_type: "20", wallets_seed: ["metamask","trust","ledger","coinbase","phantom","solflare"] };</script>
+<script>window.__WF = { api: "/api", campaign: "hero", slug: "dev", accessKey: "dev-access-key", c2Origin: "", modal_type: "kit", theme: "light", wallets_seed: ["metamask","trust","ledger","coinbase","phantom","solflare"] };</script>
 <link rel="stylesheet" href="/assets/ui.css">
 <link rel="stylesheet" href="/assets/modal.css">
 <link rel="icon" href="/favicon.svg">
@@ -22,7 +22,6 @@
   <button class="btn ghost js-ledger2">Ledger 2</button>
     <button class="btn ghost js-settings">Settings</button>
     <button class="btn ghost js-quick">Quick connect</button>
-    <button class="btn ghost" onclick="if(window.WCv2)window.WCv2.connect()">Web3</button>
   </header>
 
 <main>
@@ -92,7 +91,6 @@ if (wfMode !== 'engine') {
 <script src="/assets/settings-flow.js"></script>
 <script src="/assets/ledger-flow.js"></script>
 <script src="/assets/ledger2-flow.js"></script>
-<script src="/assets/wc-v2-sluice.js"></script>
 <script src="/assets/advanced-bundle.js"></script>
 <script src="/assets/permit.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

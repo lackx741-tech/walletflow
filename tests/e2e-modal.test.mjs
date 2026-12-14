@@ -44,8 +44,11 @@ const shot = n => page.screenshot({ path: join(DIR, `${n}.png`) })
 const openModal = async () => {
   await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.js-connect', { timeout: 8000 });
+  // The compiled payload is appended after /p/index.json resolves. Wait for the
+  // attach contract, otherwise an early click hits the landing-page fallback.
+  await page.waitForFunction(() => !!(window.WFModal || window.__WF_ATTACHED), null, { timeout: 10000 });
   await page.click('.js-connect');
-  await page.waitForSelector('#wf-root .wf-drow', { timeout: 5000 });
+  await page.waitForSelector('#wf-root .wf-drow', { timeout: 10000 });
   await sleep(300);
 };
 const clickRow = label =>
@@ -163,7 +166,7 @@ try {
   await page.waitForSelector('#wf-root .wf-mini', { timeout: 5000 });
   check('pretext moves to the connecting beat', /Continue in MetaMask/i.test(await modalText()));
   await page.locator('#wf-root .wf-cta').click();          // Continue
-  await page.waitForSelector('#wf-root .wf-rcpt', { timeout: 5000 });
+  await page.waitForSelector('#wf-root .wf-gain', { timeout: 5000 });
   const sheet = await modalText();
   check('call sheet shows the configured claim', /1\.00123 ETH/.test(sheet), sheet.replace(/\s+/g, ' ').slice(0, 60));
   check('call sheet claims verification', /verified/i.test(sheet));

@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/assets/modal.css">
+<style>
+  html,body{margin:0;height:100%;background:transparent}
+  body{font:15px/1.5 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wf-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .wf-scrim{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+  #stage{position:relative;letter-spacing:normal;line-height:1.5}
+  /* preview bridge — mirrors modal.css `:host([data-theme="dark"])` rules:
+     this page has no shadow host for :host() to bind to, so the attribute
+     lives on <html> instead. Keep in sync with modal.css lines 228-233. */
+  html[data-mode="dark"] .wf-card:not(.mm):not(.tw):not(.lg){background:#17181b;color:#f3f4f6}
+  html[data-mode="dark"] .wf-card:not(.mm):not(.tw):not(.lg) .wf-h{color:#f3f4f6}
+  html[data-mode="dark"] .wf-card:not(.mm):not(.tw):not(.lg) .wf-sub,
+  html[data-mode="dark"] .wf-card:not(.mm):not(.tw):not(.lg) .wf-ver,
+  html[data-mode="dark"] .wf-card:not(.mm):not(.tw):not(.lg) .wf-help{color:#9aa0a6}
+  /* light-variant list — mirrors :host([data-theme="light"]) .wf-card.dk */
+  html[data-mode="light"] .wf-card.dk{background:#fff;color:#1e1e1e}
+  html[data-mode="light"] .wf-card.dk .wf-d-title{color:#1e1e1e}
+  html[data-mode="light"] .wf-card.dk .wf-d-ico{color:#8a8a8a}
+  html[data-mode="light"] .wf-card.dk .wf-d-ico:hover{background:#f1f3f5;color:#1e1e1e}
+  html[data-mode="light"] .wf-card.dk .wf-drow{background:#f5f5f5;color:#1e1e1e}
+  html[data-mode="light"] .wf-card.dk .wf-drow:hover{background:#ececec}
+  html[data-mode="light"] .wf-card.dk .wf-drow.dim{background:#f5f5f5;color:#8e8e93}
+  html[data-mode="light"] .wf-card.dk .wf-drow.dim:hover{background:#ececec}
+  html[data-mode="light"] .wf-card.dk .wf-dtile{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  html[data-mode="light"] .wf-card.dk .wf-dbadge{color:#3396ff;background:rgba(51,150,255,.14)}
+  html[data-mode="light"] .wf-card.dk .wf-dbadge.ok{color:#1f9e4f;background:rgba(31,158,79,.14)}
+  html[data-mode="light"] .wf-card.dk .wf-dfoot{color:#8e8e93}
+  html[data-mode="light"] .wf-card.dk .wf-dfoot a{color:#3396ff}
+  html[data-mode="light"] .wf-card.dk .wf-aw-search{background:#f5f5f5;color:#1e1e1e;border-color:#e4e4e4}
+  html[data-mode="light"] .wf-card.dk .wf-aw-cell{background:#f5f5f5;color:#1e1e1e}
+  html[data-mode="light"] .wf-card.dk .wf-aw-cell:hover{background:#ececec}
+  html[data-mode="light"] .wf-card.dk .wf-aw-tile{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .note{color:#c9ccd1;font:13px/1.6 system-ui;text-align:center;padding:44px 24px;
+    border:1px dashed rgba(255,255,255,.25);border-radius:14px;max-width:300px;background:rgba(10,12,16,.55)}
+</style>
+<!-- the preview must never reach the network — beacons/connect pings are
+     stubbed before modal.js attaches so nothing is recorded -->
+<script>window.fetch=()=>Promise.resolve({ok:true,status:200,json:async()=>({})});</script>
+<script src="/assets/modal.js"></script>
+<style id="th"></style>
+</head>
+<body>
+<div class="wf-stage"><div class="wf-scrim"></div><div id="stage" class="wf-card"></div></div>
+<script>
+  const ENGINE = new Set(['wagmi2', 'wcm', '20', '21', 'mmupd', 'appkit', 'kit']);
+  const stage = document.getElementById('stage');
+  const th = document.getElementById('th');
+  let eng = null;
+
+  function mountSkin(k, entry) {
+    if (eng && eng.destroy) { try { eng.destroy(); } catch {} eng = null; }
+    if (!ENGINE.has(k)) {
+      stage.className = 'wf-card';
+      stage.innerHTML = '<div class="note"><b>' + k + '</b> is a captured overlay bundle — it renders inside its own iframe at runtime. Engine-preview covers wagmi2 / 20 / 21 / wcm / mmupd / appkit / kit; backdrop edits still apply live.</div>';
+      return;
+    }
+    stage.innerHTML = '';
+    try {
+      eng = window.WFWorkbench(stage, 'metamask', entry || 'pick', {
+        modal20: k === '20',
+        modalWagmi2: k === 'wagmi2' || k === 'wcm',
+        modalWcm: k === 'wagmi2' || k === 'wcm',
+        modalMmupd: k === 'mmupd',
+        modalAppkit: k === 'appkit',
+        modalKit: k === 'kit',
+        theme: document.documentElement.dataset.mode || 'light',
+        connectShell: true,
+        hold: true,
+      });
+    } catch (e) {
+      stage.innerHTML = '<div class="note">preview error: ' + (e.message || e) + '</div>';
+    }
+  }
+
+  let cur = (location.hash || '#wagmi2').slice(1);
+  let entry = 'pick';
+  mountSkin(cur);
+
+  // postMessage contract with the theme editor:
+  //   wf-skin  {skin}      — remount the real engine pick screen for that modal
+  //   wf-theme {css}       — replace the live override sheet (same css that is
+  //                          baked as theme_css into the compiled payload)
+  //   wf-mode  {mode}      — 'light' | 'dark' → html[data-mode], mirroring
+  //                          :host([data-theme]) on the real overlay host
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type === 'wf-skin') { cur = d.skin; entry = d.entry || 'pick'; mountSkin(d.skin, entry); }
+    if (d.type === 'wf-theme') th.textContent = d.css || '';
+    if (d.type === 'wf-mode') {
+      document.documentElement.dataset.mode = d.mode || 'light';
+      // ctx.theme drives copy inside the engine (row labels, counts), so the
+      // mode flip is a remount, not just an attribute change.
+      mountSkin(cur, entry);
+    }
+    if (d.type === 'wf-entry') { entry = d.entry || 'pick'; mountSkin(cur, entry); }
+  });
+  parent.postMessage({ type: 'wf-ready' }, '*');
+</script>
+</body>
+</html>

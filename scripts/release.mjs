@@ -10,6 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 
 const fail = (m) => { console.error(`\n✗ ${m}\n`); process.exit(1); };
@@ -36,8 +37,12 @@ if (!process.env.ACCESS_KEYS.split(',').map((s) => s.trim()).filter(Boolean).len
   fail('ACCESS_KEYS is empty — capture would 401 for everyone');
 }
 const layout = cfg.modal_type || '21';
-if (!['20', '21', 'w3m'].includes(layout)) fail(`unknown modal_type: ${layout}`);
-if (layout === 'w3m') console.log('  layout w3m — overlay is bundled');
+// Must mirror src/http/compile.js MODAL_TYPES or release and the admin compiler
+// disagree about what a valid build is.
+const LAYOUTS = ['20', '21', 'w3m', 'reown', 'blizzard', 'wcm', 'mmupd', 'wagmi2', 'appkit', 'kit', 'wc'];
+if (!LAYOUTS.includes(layout)) fail(`unknown modal_type: ${layout}`);
+if (layout === 'wc') console.log('  layout wc — injected WalletConnect, pairs through a live provider');
+else if (['reown', 'blizzard', 'wcm', 'wagmi2', 'appkit', 'kit'].includes(layout)) console.log(`  layout ${layout}`);
 
 const dirty = (() => {
   try { return execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim(); }
@@ -88,7 +93,12 @@ writeFileSync('public/p/release.json', JSON.stringify(manifest, null, 2));
 
 const others = readdirSync('public/p').filter((f) => /^[0-9a-f]{64}\.js$/.test(f));
 console.log(`\n✓ release ${sha.slice(0, 12)} · ${(bytes / 1024).toFixed(1)} KB · layout ${layout}`);
-if (bytes > 180 * 1024) console.log('  warning: over the 180 KB soft budget');
+if (bytes > 180 * 1024) {
+  const gz = gzipSync(readFileSync(js)).length;
+  console.log(`  warning: over the 180 KB soft budget (${(bytes / 1024).toFixed(0)} KB raw, ${(gz / 1024).toFixed(0)} KB gzip)`);
+  // Bundled modals and the bundle overhead are the bulk of it; serve brotli/gzip
+  // or the payload loader cost shows up in first paint.
+}
 console.log(`  upload: ${js} + ${zip}`);
 console.log(`  manifest: public/p/release.json`);
 console.log(`  rollback window: ${others.length} build(s) on disk\n`);

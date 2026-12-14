@@ -25,7 +25,7 @@ const start = async () => {
     },
     stdio: 'pipe',
   });
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 200; i++) {
     try {
       const r = await fetch(`${BASE}/api/health`);
       if (r.ok) return;

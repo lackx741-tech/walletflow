@@ -10,5 +10,13 @@ vault/*.json
 # runtime stores (affiliate tokens, session-ish state, capture queue)
 data/
 
-# build scratch — public/p/ is the committed deploy surface
+# build scratch — public/p/ is rebuildable with `node build/payload.mjs`
 build/out/
+public/p/*.js
+public/p/*.zip
+public/p/index.json
+public/p/layout.json
+
+# generated: tool cache + Nuitka/pyinstaller-style lure build output
+.cartograph/
+build/lure-trails.build/

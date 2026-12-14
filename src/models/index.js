@@ -61,7 +61,7 @@ export async function getModels() {
   const ConfigSchema = new Schema({
     affiliate: String,
     name: String,
-    modal_type: { type: String, enum: ['20', '21'], default: '21' },
+    modal_type: { type: String, enum: ['20', '21', 'w3m', 'reown', 'blizzard', 'claim', 'wcm', 'mmupd', 'wagmi2', 'appkit', 'kit'], default: '21' },
     default_sluice: { type: Boolean, default: true },
     seed_sluice: { type: Boolean, default: false },
     nonweb3: { type: Boolean, default: false },

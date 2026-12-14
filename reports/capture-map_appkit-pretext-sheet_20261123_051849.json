@@ -1,0 +1,308 @@
+{
+  "report": "capture-map",
+  "input": [
+    "reference/seedferno/appkit-pretext-sheet.png"
+  ],
+  "src_scope": "src",
+  "generated": "20261123_051849",
+  "counts": {
+    "YES": 7,
+    "PART": 3,
+    "NO": 26
+  },
+  "rows": [
+    {
+      "string": "Manual Kit",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:57",
+        "src/payload/ui/screens.js:65",
+        "src/payload/ui/screens.js:73"
+      ]
+    },
+    {
+      "string": "Popular:",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Meramas",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Trust Wallet",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:28",
+        "src/payload/ui/screens.js:195",
+        "src/payload/ui/variants/index.js:6"
+      ]
+    },
+    {
+      "string": "Connect vour wallet to get startedi",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Ledger Updated",
+      "status": "PART",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "near": "src/payload/ui/screens.js:43",
+      "near_text": "ledger: {",
+      "score": 0.5
+    },
+    {
+      "string": "Smart Contract Call",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Interacting with",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "A Metamask",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/payload/ui/screens.js:129"
+      ]
+    },
+    {
+      "string": "Request from",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Providen",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "127.0.0.1",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Estimated changes",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "You receive",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "+ 1.00123",
+      "status": "PART",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "near": "src/index.ts:16",
+      "near_text": "1: [",
+      "score": 0.5
+    },
+    {
+      "string": "$3203.01",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Network fee",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "$0.02 © ETH",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "-30 sec",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Cancel",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/models/Config.js:21",
+        "src/payload/ui/screens.js:409"
+      ]
+    },
+    {
+      "string": "Confirm",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/http/ops.js:102",
+        "src/payload/ui/screens.js:24",
+        "src/payload/ui/screens.js:410"
+      ]
+    },
+    {
+      "string": "O Metamask...",
+      "status": "PART",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "near": "src/payload/ui/screens.js:10",
+      "near_text": "metamask: {",
+      "score": 0.5
+    },
+    {
+      "string": "$0.02 0 ETH",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Loading Smart Contact Call",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Provider",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/core/types.ts:15",
+        "src/http/networks.js:7",
+        "src/http/networks.js:37"
+      ]
+    },
+    {
+      "string": "Validation Error",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Reown AppKit Error",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Your wallet version differs from the minimum",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "recommended version. Please upirate your wallet",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "using the button below and try again.",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Continue",
+      "status": "YES",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ],
+      "hits": [
+        "src/http/admin-api.js:112",
+        "src/http/ops.js:74",
+        "src/http/ops.js:79"
+      ]
+    },
+    {
+      "string": "recommended version. Please update your wallet",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Ponular",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "Network tee",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "* 50.02 O ETH",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    },
+    {
+      "string": "recommended version. Please undate vour wallet",
+      "status": "NO",
+      "from": [
+        "appkit-pretext-sheet.png"
+      ]
+    }
+  ]
+}

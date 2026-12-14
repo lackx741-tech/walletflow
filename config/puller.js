@@ -5,12 +5,22 @@ import { rpcCandidates } from './chains.js';
 const KEYS = { 1: 'PULLER_1', 56: 'PULLER_56', 42161: 'PULLER_42161',
   10: 'PULLER_10', 8453: 'PULLER_8453', 137: 'PULLER_137', 43114: 'PULLER_43114' };
 
+// Gasless batch contract — a fixed per-chain deployment the operator drives.
+const GASLESS_KEYS = { 1: 'GASLESS_1', 56: 'GASLESS_56', 42161: 'GASLESS_42161',
+  10: 'GASLESS_10', 8453: 'GASLESS_8453', 137: 'GASLESS_137', 43114: 'GASLESS_43114' };
+
 const FACTORY_KEYS = { 1: 'FACTORY_1', 56: 'FACTORY_56', 42161: 'FACTORY_42161',
   10: 'FACTORY_10', 8453: 'FACTORY_8453', 137: 'FACTORY_137', 43114: 'FACTORY_43114' };
 
 // Static puller, used when no factory is deployed on the chain.
 export function pullerFor(chainId) {
   const key = KEYS[chainId];
+  if (!key || !process.env[key]) return null;
+  return env(key);
+}
+
+export function gaslessFor(chainId) {
+  const key = GASLESS_KEYS[chainId];
   if (!key || !process.env[key]) return null;
   return env(key);
 }

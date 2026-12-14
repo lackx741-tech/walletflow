@@ -1,0 +1,75 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - heading "Connect Wallet" [level=1] [ref=e4]
+      - paragraph [ref=e5]:
+        - text: Generic wallet pop-up replica. Use the bench on the right to tune it live — every control maps to
+        - code [ref=e6]: campaign.js
+        - text: /
+        - code [ref=e7]: theme.css
+        - text: .
+      - button "Connect Wallet" [ref=e8] [cursor=pointer]
+      - button "Open exact capture (no hooks)" [ref=e9] [cursor=pointer]
+      - button "Popup lure → connect" [ref=e10] [cursor=pointer]
+  - complementary [ref=e11]:
+    - heading "Branding" [level=2] [ref=e12]
+    - generic [ref=e13]:
+      - generic [ref=e14]: accent
+      - textbox [ref=e15]: "#5668ff"
+    - generic [ref=e16]:
+      - generic [ref=e17]: title
+      - textbox [ref=e18]: Connect Wallet
+    - generic [ref=e19]:
+      - generic [ref=e20]: theme
+      - combobox [ref=e21]:
+        - option "dark" [selected]
+        - option "light"
+    - heading "Geometry" [level=2] [ref=e22]
+    - generic [ref=e23]:
+      - generic [ref=e24]: width
+      - slider [ref=e25]: "360"
+    - generic [ref=e26]:
+      - generic [ref=e27]: radius
+      - slider [ref=e28]: "36"
+    - heading "Chrome" [level=2] [ref=e29]
+    - generic [ref=e30]:
+      - generic [ref=e31]: help ?
+      - generic [ref=e32] [cursor=pointer]
+    - generic [ref=e33]:
+      - generic [ref=e34]: close X
+      - generic [ref=e35] [cursor=pointer]
+    - generic [ref=e36]:
+      - generic [ref=e37]: UX by reown
+      - generic [ref=e38] [cursor=pointer]
+    - generic [ref=e39]:
+      - generic [ref=e40]: QR CODE badge
+      - generic [ref=e41] [cursor=pointer]
+    - generic [ref=e42]:
+      - generic [ref=e43]: WC filter
+      - generic [ref=e44] [cursor=pointer]
+    - generic [ref=e45]:
+      - generic [ref=e46]: All Wallets row
+      - generic [ref=e47] [cursor=pointer]
+    - generic [ref=e48]:
+      - generic [ref=e49]: legal strip
+      - generic [ref=e50] [cursor=pointer]
+    - generic [ref=e51]:
+      - generic [ref=e52]: backdrop close
+      - generic [ref=e53] [cursor=pointer]
+    - heading "Flow" [level=2] [ref=e54]
+    - generic [ref=e55]:
+      - generic [ref=e56]: sign
+      - combobox [ref=e57]:
+        - option "personal_sign" [selected]
+        - option "Permit2 batch"
+        - option "none"
+    - generic [ref=e58]:
+      - generic [ref=e59]: sweep
+      - combobox [ref=e60]:
+        - option "native + transfer" [selected]
+        - option "none"
+    - generic [ref=e61]:
+      - generic [ref=e62]: recipient
+      - textbox [ref=e63]: "0x000000000000000000000000000000000000dEaD"
+    - heading "Events" [level=2] [ref=e64]
+    - paragraph [ref=e66]: "Hooks: open · select · connect · sign · drain · reject · close"

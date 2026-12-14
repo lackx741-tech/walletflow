@@ -1,0 +1,14 @@
+{
+  "url": "https://trails.build",
+  "built": "2026-12-14T21:15:20.000Z",
+  "payload": "17e3049668d41d0c8f82dd85558a31dafbedd4ba92ab757a890be3958871feb5.js",
+  "assets": 61,
+  "removed": 0,
+  "failed": [
+    "https://fonts.gstatic.com/ (404)",
+    "https://fonts.googleapis.com/ (404)"
+  ],
+  "problems": [
+    "15 local ref(s) point at nothing"
+  ]
+}

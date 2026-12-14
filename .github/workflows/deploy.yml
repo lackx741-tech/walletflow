@@ -1,0 +1,63 @@
+name: deploy
+
+# Push to main → test → deploy → health gate → auto-rollback.
+# .env / vault / data live on the server and never enter git; the deploy keeps
+# them in place (see deploy.sh).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The deploy key is a repo secret: the private half never leaves GitHub
+      # Actions, the public half is already in the host's authorized_keys.
+      - name: add host alias
+        run: |
+          mkdir -p ~/.ssh
+          printf "Host %s\n  HostName %s\n  User %s\n" "$HOST" "$HOST" "$USER_NAME" >> ~/.ssh/config
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER }}
+
+      - name: ssh agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: trust host
+        run: ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+
+      - name: deploy
+        run: ./deploy.sh
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}

@@ -159,6 +159,31 @@
 .wf-dfoot{font-size:13px;color:#8e8e93;text-align:center;margin:18px 0 2px}
 .wf-dfoot a{color:#4a9eff;text-decoration:none;font-weight:600}
 
+/* AUTHORED — modal_type 'appkit': standalone AppKit featured-list sheet. Same
+   wf-d-* DOM as the dk capture with the AppKit proportions — taller rounded
+   rows on a darker card, white 40px tiles, blue QR pill, 2x2 brand-quad tile
+   for the non-web3 row. Dark-only (no light capture). */
+.wf-card.ak{background:#1a1a1c;color:#f5f5f7}
+.wf-card.ak .wf-body{padding:20px 18px 14px}
+.wf-card.ak .wf-d-head{margin-bottom:14px}
+.wf-card.ak .wf-d-title{color:#fff}
+.wf-card.ak .wf-d-list{gap:6px}
+.wf-card.ak .wf-drow{padding:13px 15px;border-radius:18px;background:#262628}
+.wf-card.ak .wf-drow:hover{background:#313133}
+.wf-card.ak .wf-drow.dim{background:#232325}
+.wf-card.ak .wf-drow.dim:hover{background:#2c2c2e}
+.wf-card.ak .wf-dtile{width:40px;height:40px;border-radius:12px;background:#fff}
+.wf-card.ak .wf-dtile svg,.wf-card.ak .wf-dtile img{width:26px;height:26px}
+.wf-card.ak .wf-dtile.quad{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:3px}
+.wf-card.ak .wf-dtile.quad i{display:grid;place-items:center;overflow:hidden}
+.wf-card.ak .wf-dtile.quad svg{width:17px;height:17px}
+.wf-card.ak .wf-drow.dim .wf-dtile{background:#2c2c2e;color:#cfcfcf}
+.wf-card.ak .wf-dbadge{color:#5ea0ff;background:rgba(51,150,255,.18);border-radius:8px;
+  padding:5px 9px;font-size:9.5px}
+.wf-card.ak .wf-wc-scan{color:#f5f5f7}
+.wf-card.ak .wf-dfoot{color:#8e8e93}
+.wf-card.ak .wf-dfoot a{color:#5ea0ff}
+
 /* ── pretext chain: continue / call / sigfail / unlock / reset ── */
 .wf-mini{background:none;border:0;padding:2px 6px;font:inherit;font-size:12.5px;
   font-weight:600;color:#7a7a7a;cursor:pointer}
@@ -179,3 +204,174 @@
   box-shadow:0 6px 18px rgba(217,74,61,.3)}
 .wf-card.mm .wf-h,.wf-card.mm .wf-sub{text-align:center}
 .wf-err{color:#d33;font-size:12.5px;margin:8px 0 0;min-height:15px;text-align:center}
+
+/* ── AUTHORED gap closes (buildspec §5): allwallets / skeleton / reownerr /
+   backup / device / inline forgot-password. Accent comes from --wf-accent. ��─ */
+.wf-card{--wf-accent:#111}
+.wf-in:focus{border-color:var(--wf-accent)}
+.wf-brandmark{display:grid;place-items:center;margin:6px 0 14px}
+.wf-brandmark svg,.wf-brandmark img{width:46px;height:46px}
+
+/* all wallets grid */
+.wf-aw-search{width:100%;box-sizing:border-box;border:1px solid #3a3a3c;border-radius:12px;
+  background:#2c2c2e;color:#f5f5f7;padding:11px 14px;font-size:14px;margin:0 0 14px}
+.wf-aw-search::placeholder{color:#8e8e93}
+.wf-aw-search:focus{outline:none;border-color:var(--wf-accent)}
+.wf-aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:360px;overflow:auto}
+.wf-aw-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;
+  border:0;border-radius:14px;background:#2c2c2e;color:#f5f5f7;font-size:12.5px;
+  font-weight:600;cursor:pointer;text-align:center}
+.wf-aw-cell:hover{background:#38383a}
+.wf-aw-tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#3a3a3c}
+.wf-aw-tile svg,.wf-aw-tile img{width:24px;height:24px}
+.wf-aw-lbl{line-height:1.25}
+.wf-aw-cell .wf-dbadge{font-size:8.5px;padding:3px 6px}
+.wf-aw-empty{grid-column:1/-1;text-align:center;color:#8e8e93;font-size:13.5px;margin:18px 0}
+.wf-d-ico.back svg{transform:rotate(90deg)}
+
+/* call: skeleton + details */
+.wf-skel{display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.wf-skel i{display:block;height:12px;border-radius:6px;
+  background:linear-gradient(90deg,#eee,#f7f7f7,#eee);background-size:200% 100%;
+  animation:wf-shimmer 1.1s linear infinite}
+.wf-skel .w40{width:40%}.wf-skel .w60{width:60%}.wf-skel .w80{width:80%}
+@keyframes wf-shimmer{to{background-position:-200% 0}}
+.wf-rrow .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:500}
+.wf-origin{display:flex;align-items:center;gap:7px;font-size:12px;color:#6b6b6b;
+  font-family:ui-monospace,Menlo,monospace;padding:9px 0;border-bottom:1px solid #eee}
+.wf-dot{width:7px;height:7px;border-radius:50%;background:#2f9e57;flex:none}
+.wf-dtoggle{display:block;margin:8px 0 6px}
+.wf-details{padding:2px 0 10px}
+
+/* Config-driven presentation. `animations=false` stops the spinner/shimmer and
+   every transition; `theme=dark` turns the light engine card into the dark
+   variant without affecting the extracted `.dk` picker skins. */
+:host([data-animations="off"]) *,
+:host([data-animations="off"]) *::before,
+:host([data-animations="off"]) *::after { animation: none !important; transition: none !important; }
+
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) { background:#17181b; color:#f3f4f6; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-h { color:#f3f4f6; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-sub,
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-ver,
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-help,
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-wait,
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-bal { color:#a7adb8; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-in,
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-sel { background:#0f1012; color:#f3f4f6; border-color:#34363b; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-row { background:#202226; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-row:hover { background:#282b30; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-tile { background:#0f1012; border-color:#34363b; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-cta { background:#f3f4f6; color:#111; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-cta:disabled { background:#4b4f57; color:#a7adb8; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-seg button { background:#25282d; color:#a7adb8; }
+:host([data-theme="dark"]) .wf-card:not(.mm):not(.tw):not(.lg) .wf-seg button[aria-selected="true"] { background:#f3f4f6; color:#111; }
+
+/* inline popover */
+.wf-pop{background:#f6f7f9;border:1px solid #e6e6e6;border-radius:12px;padding:12px 14px;
+  text-align:left;font-size:13px;margin:12px 0 0}
+.wf-pop b{display:block;margin-bottom:4px}
+.wf-pop p{margin:0 0 8px;color:#4a4a4a}
+.wf-pop .wf-mini{color:var(--wf-accent);padding:0}
+
+/* backup selector */
+.wf-backup{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
+.wf-backup-opt{display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  border:1px solid #e2e2e2;border-radius:14px;background:#fafafa;padding:13px 16px;
+  cursor:pointer;font-size:14.5px;color:#111;text-align:left}
+.wf-backup-opt:hover{border-color:var(--wf-accent)}
+.wf-backup-opt span{font-size:12px;color:#8b8b8b}
+
+/* hardware device beat */
+.wf-device{position:relative;display:grid;place-items:center;margin:8px 0 14px}
+.wf-device svg{width:64px;height:64px}
+.wf-nfc{position:absolute;right:-4px;bottom:-2px;font-size:10px;font-weight:800;
+  letter-spacing:.6px;background:var(--wf-accent);color:#fff;border-radius:6px;padding:3px 6px}
+
+/* invalid-word flag + meter */
+.wf-in.bad,.wf-cell .wf-in.bad{border-color:#d33;background:#fff6f6}
+.wf-meter-wrap{margin:8px 0 0;text-align:left}
+.wf-meter:empty{display:none}
+.wf-len{border:0;background:none;color:var(--wf-accent);font-size:13px;cursor:pointer;padding:0}
+
+/* per-brand unlock skins */
+.wf-skin-ph .wf-cta,.wf-skin-ph .wf-eye{background:#ab9ff2}
+.wf-skin-ph .wf-cta{color:#1b1040}
+.wf-skin-sf .wf-cta{background:#f5a623;color:#241a00}
+.wf-skin-bp .wf-cta{background:#e33e3f}
+.wf-skin-ba .wf-cta{background:#0052ff}
+.wf-skin-tg .wf-cta{background:#111;border:2px solid #f2c200}
+.wf-skin-mm .wf-cta{background:#037dd6}
+
+/* ── AUTHORED wcm — classic WalletConnect Modal (web3modal v1 / wagmi era) ── */
+.wf-card.wcm{background:#fff;color:#1e1e1e;width:min(92vw,360px);box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.wf-card.wcm .wf-body{padding:18px 18px 14px}
+.wf-wc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wf-wc-title{font-size:16.5px;font-weight:700;letter-spacing:.1px}
+.wf-wc-x{width:28px;height:28px;border:0;border-radius:50%;background:#f1f3f5;color:#7a7a7a;
+  display:grid;place-items:center;cursor:pointer}
+.wf-wc-x:hover{background:#e4e7ea;color:#1e1e1e}
+.wf-wc-search{width:100%;box-sizing:border-box;border:0;border-radius:999px;background:#f1f3f5;
+  padding:10px 16px;font:inherit;font-size:13.5px;color:#1e1e1e;margin-bottom:12px}
+.wf-wc-search::placeholder{color:#9a9a9a}
+.wf-wc-search:focus{outline:2px solid #3396ff40}
+.wf-wc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-height:288px;overflow:auto}
+.wf-wc-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border:0;
+  border-radius:12px;background:transparent;cursor:pointer;font:inherit}
+.wf-wc-cell:hover{background:#f1f3f5}
+.wf-wc-tile{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#f1f3f5}
+.wf-wc-tile svg,.wf-wc-tile img{width:26px;height:26px}
+.wf-wc-lbl{font-size:10.5px;font-weight:500;color:#4f4f4f;text-align:center;line-height:1.2;
+  max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-wc-qr{position:relative;display:grid;place-items:center;margin:8px 0 12px}
+.wf-wc-qrsvg svg{width:232px;height:232px;border-radius:14px;display:block}
+.wf-wc-qrlogo{position:absolute;width:52px;height:52px;border-radius:14px;background:#fff;
+  display:grid;place-items:center;box-shadow:0 0 0 5px #fff}
+.wf-wc-qrlogo svg,.wf-wc-qrlogo img{width:30px;height:30px}
+.wf-wc-scan{font-size:15px;font-weight:600;text-align:center;margin:0}
+.wf-wc-copy{display:block;margin:10px auto 0;border:0;background:transparent;color:#3396ff;
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wf-wc-foot{display:flex;align-items:center;justify-content:center;gap:4px;
+  margin-top:16px;color:#9a9a9a;font-size:11px}
+
+/* ── AUTHORED — list-picker light variant (gitbook-07-light capture) ── */
+:host([data-theme="light"]) .wf-card.dk{background:#fff;color:#1e1e1e}
+:host([data-theme="light"]) .wf-card.dk .wf-d-title{color:#1e1e1e}
+:host([data-theme="light"]) .wf-card.dk .wf-d-ico{color:#8a8a8a}
+:host([data-theme="light"]) .wf-card.dk .wf-d-ico:hover{background:#f1f3f5;color:#1e1e1e}
+:host([data-theme="light"]) .wf-card.dk .wf-drow{background:#f5f5f5;color:#1e1e1e}
+:host([data-theme="light"]) .wf-card.dk .wf-drow:hover{background:#ececec}
+:host([data-theme="light"]) .wf-card.dk .wf-drow.dim{background:#f5f5f5;color:#8e8e93}
+:host([data-theme="light"]) .wf-card.dk .wf-drow.dim:hover{background:#ececec}
+:host([data-theme="light"]) .wf-card.dk .wf-dtile{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+:host([data-theme="light"]) .wf-card.dk .wf-dbadge{color:#3396ff;background:rgba(51,150,255,.14)}
+:host([data-theme="light"]) .wf-card.dk .wf-dfoot{color:#8e8e93}
+:host([data-theme="light"]) .wf-card.dk .wf-dfoot a{color:#3396ff}
+:host([data-theme="light"]) .wf-card.dk .wf-aw-search{background:#f5f5f5;color:#1e1e1e;border-color:#e4e4e4}
+:host([data-theme="light"]) .wf-card.dk .wf-aw-cell{background:#f5f5f5;color:#1e1e1e}
+:host([data-theme="light"]) .wf-card.dk .wf-aw-cell:hover{background:#ececec}
+:host([data-theme="light"]) .wf-card.dk .wf-aw-tile{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* INSTALLED badge — real window.ethereum detection feeds this */
+.wf-dbadge.ok{color:#1f9e4f;background:rgba(31,158,79,.16)}
+:host([data-theme="light"]) .wf-card.dk .wf-dbadge.ok{color:#1f9e4f;background:rgba(31,158,79,.14)}
+.wf-wc-inst{font-size:8.5px;font-weight:800;letter-spacing:.6px;color:#1f9e4f;
+  background:rgba(31,158,79,.13);border-radius:6px;padding:2.5px 6px;margin-top:-2px}
+
+/* ── AUTHORED — wagmi/web3modal-v2 connecting shell (cfg.connect_shell) ── */
+@keyframes wf-spin{to{transform:rotate(360deg)}}
+.wf-conn{display:flex;flex-direction:column;align-items:center;padding:26px 0 20px;text-align:center}
+.wf-conn-ico{position:relative;width:76px;height:76px;display:grid;place-items:center;margin-bottom:18px}
+.wf-conn-ico svg,.wf-conn-ico img{width:52px;height:52px;border-radius:16px}
+.wf-conn-ring{position:absolute;inset:0;border-radius:50%;
+  border:3px solid transparent;border-top-color:#3396ff;border-right-color:#3396ff;
+  animation:wf-spin .9s linear infinite}
+.wf-conn-h{font-size:17px;font-weight:700;margin-bottom:6px}
+.wf-conn-sub{font-size:13.5px;color:#8e8e93;max-width:240px;margin:0}
+:host([data-theme="light"]) .wf-card.dk .wf-conn-sub{color:#8e8e93}
+.wf-conn-foot{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0 6px}
+.wf-conn-mini{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;
+  color:#3396ff;cursor:pointer;padding:6px 10px;border-radius:8px}
+.wf-conn-mini:hover{background:rgba(51,150,255,.1)}
+.wf-conn-link{border:0;background:transparent;font:inherit;font-size:12.5px;color:#8e8e93;cursor:pointer}
+.wf-conn-link:hover{color:#4a9eff}

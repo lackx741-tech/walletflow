@@ -1,0 +1,1 @@
+{"version":1,"failures":[{"contract":"contracts/test/Gasless.t.sol:GaslessPermit2Test","test":"test_gasless_permit2_real_usdc"}]}

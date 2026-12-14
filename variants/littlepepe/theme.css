@@ -1,0 +1,7 @@
+/* AUTHORED — rebuilt-layer variant. Palette ported from
+   modal-kit/templates/littlepepe.html (swal phrase popup): bg #141414,
+   card #252525, fg #fff, muted #9a9a9a, accent rgba(102,125,255,1)=#667dff. */
+:host([data-brand='littlepepe']) {
+  --bg: #141414; --surface: #252525; --fg: #ffffff; --muted: #9a9a9a;
+  --accent: #667dff; --radius: 20px;
+}

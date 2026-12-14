@@ -4,11 +4,11 @@ import { variants } from '../src/payload/ui/variants/index.js';
 // Preview safety: never let a screen hit the network.
 if (typeof window !== 'undefined') window.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ address: '0xpreview' }) });
 
-const SCREENS = ['interstitial', 'pick', 'update', 'updating', 'gate', 'skip', 'continue', 'call', 'sigfail', 'unlock', 'reset', 'import', 'busy', 'done'];
-const BRANDS = ['metamask', 'trust', 'ledger', 'trezor', 'coinbase', 'phantom', 'solflare', 'rabby', 'zerion', 'uniswap', 'walletconnect'];
+const SCREENS = ['interstitial', 'pick', 'allwallets', 'update', 'updating', 'gate', 'skip', 'continue', 'device', 'call', 'reownerr', 'backup', 'sigfail', 'unlock', 'reset', 'import', 'busy', 'done'];
+const BRANDS = ['metamask', 'trust', 'ledger', 'trezor', 'coinbase', 'phantom', 'solflare', 'backpack', 'base', 'tangem', 'rabby', 'zerion', 'uniswap', 'walletconnect'];
 const LABELS = {
   metamask: 'MetaMask', trust: 'Trust Wallet', ledger: 'Ledger', trezor: 'Trezor',
-  coinbase: 'Coinbase', phantom: 'Phantom', solflare: 'Solflare', rabby: 'Rabby Wallet',
+  coinbase: 'Coinbase', phantom: 'Phantom', solflare: 'Solflare', backpack: 'Backpack', base: 'Base', tangem: 'Tangem', rabby: 'Rabby Wallet',
   zerion: 'Zerion', uniswap: 'Uniswap', walletconnect: 'WalletConnect',
 };
 

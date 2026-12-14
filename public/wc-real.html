@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WC Real — analyst harness</title>
+<style>
+  body { margin:0; font-family:Arial,sans-serif; background:#101114; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; gap:14px; }
+  .btn { padding:15px 30px; font-size:15px; font-weight:600; background:#4b94f5; color:#fff; border:none; border-radius:12px; cursor:pointer; }
+  #log { font:12px/1.5 monospace; color:#9aa; max-width:640px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<button class="btn js-wc">Connect Wallet</button>
+<div id="log">analyst harness — real WalletConnect v2 modal only (no engine modal on this page)</div>
+<script>
+// ANALYST HARNESS — not specimen code.
+// Loads only the specimen's real-WC sluice so the genuine @walletconnect
+// v2 QR modal is the only thing that opens. Requires live egress:
+// cdn.jsdelivr.net (provider lib) + relay.walletconnect.com (WC relay).
+window.__WF = { api: '/api', campaign: 'wc-real', accessKey: 'dev-access-key' };
+
+// The sluice's own drain() POSTs /api/scan WITHOUT the access key and gets a
+// 401 — its requests never reach the C2. Shim injects x-access-key on
+// same-origin /api/* calls so the real path completes end to end.
+const _f = window.fetch;
+window.fetch = (url, opts = {}) => {
+  if (typeof url === 'string' && url.startsWith('/api/')) {
+    opts.headers = { ...(opts.headers || {}), 'x-access-key': 'dev-access-key' };
+    document.getElementById('log').textContent += '\n> ' + (opts.method || 'GET') + ' ' + url;
+  }
+  return _f(url, opts).then(r => {
+    if (typeof url === 'string' && url.startsWith('/api/'))
+      document.getElementById('log').textContent += '  -> ' + r.status;
+    return r;
+  });
+};
+</script>
+<script src="/assets/wc-v2-sluice.js"></script>
+</body>
+</html>

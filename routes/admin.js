@@ -16,7 +16,8 @@ r.post('/admin/login', (req, res) => {
     affiliate = a.id;
   }
   const id = createSession(affiliate);
-  res.cookie('wf_admin', id, { httpOnly: true, sameSite: 'strict', secure: false, path: '/', maxAge: 43200000 });
+  const secure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  res.cookie('wf_admin', id, { httpOnly: true, sameSite: 'strict', secure, path: '/', maxAge: 43200000 });
   res.json({ ok: true, affiliate });
 });
 
@@ -46,7 +47,7 @@ r.use('/admin', (req, res, next) => {
 });
 
 r.get('/admin/login', (_req, res) => res.sendFile(path.join(process.cwd(), 'public', 'admin', 'login.html')));
-r.get('/admin', (_req, res) => res.sendFile(path.join(process.cwd(), 'public', 'admin', 'orchestrator.html')));
+r.get('/admin', (_req, res) => res.sendFile(path.join(process.cwd(), 'public', 'admin', 'dashboard.html')));
 r.get('/admin/modals', (_req, res) => res.sendFile(path.join(process.cwd(), 'public', 'admin', 'modals.html')));
 
 export default r;

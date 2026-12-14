@@ -1,0 +1,83 @@
+{
+  "report": "map_screens-js",
+  "target": "src/payload/ui/screens.js (+ full ui/ module)",
+  "generated": "2026-11-23T16:01:51",
+  "entry": {
+    "payload": "build/payload-entry.js -> attach(SEL)",
+    "dev": "src/payload/ui/dev-entry.js -> attach() + window.WFWorkbench",
+    "trigger_selector": ".js-connect, [data-wf-open]"
+  },
+  "pipeline": [
+    "attach.js open() -> /api/beacon modal_open + /api/connect",
+    "index.js mount(card,ctx,brand) -> assertCopy -> ctx.copy=copyFor(variant,__WF.copy)",
+    "engine.js paint/advance loop over states.js STATES",
+    "variant[state]({root,ctx,advance}) renders screens.js fns"
+  ],
+  "states": {
+    "interstitial": {"render": "interstitial", "guard": "gatePassed", "next": "pick"},
+    "pick":     {"render": "pick", "guard": "wallet", "next": "NON_WEB3?import : pretext&&!update?continue:update"},
+    "continue": {"render": "continueScreen", "guard": "continueOk", "next": "pretext call?call : unlock?unlock : import"},
+    "call":     {"render": "call", "guard": "callDone", "next": "sigfail"},
+    "sigfail":  {"render": "sigfail", "guard": "sigfailOk", "next": "import"},
+    "unlock":   {"render": "unlock", "guard": "resetClicked", "next": "reset"},
+    "reset":    {"render": "reset", "guard": "resetClicked", "next": "import"},
+    "update":   {"render": "update", "guard": "updateClicked", "next": "updating"},
+    "updating": {"render": "updating", "guard": "progress>=100", "next": "gate"},
+    "gate":     {"render": "gate", "guard": "gateReady", "next": "gateUsd>=gate.usd(25)?import:skip"},
+    "skip":     {"render": "skip", "guard": "skipClicked", "next": "import"},
+    "import":   {"render": "importState", "guard": "bip39Valid(phrase)", "next": "busy"},
+    "busy":     {"render": "variants/*/connecting", "guard": "captureOk", "next": "done"},
+    "done":     {"render": "done", "guard": null, "next": null}
+  },
+  "flows": {
+    "update": ["pick","update","updating","gate","import|skip","busy","done"],
+    "call":   ["pick","continue","call","sigfail","import","busy","done"],
+    "unlock": ["pick","continue","unlock","reset","import","busy","done"],
+    "other":  ["pick","continue","import","busy","done"]
+  },
+  "screens_js_exports": {
+    "data": ["BRAND_META(11 brands)"],
+    "helpers": ["meta","setCard","close(wf:close event)","chrome","reownBadge","eyeToggle","wordField(paste fan-out)","wordSelect"],
+    "screens": ["pick(2 modes: brand card | modal20 dark list + W3M handoff)","update","updating","gate","skip","continueScreen","call","sigfail","unlock","reset","importState->mmImport|twImport|lgImport|nwImport","interstitial","done"]
+  },
+  "ctx": {
+    "read": ["wallet{id,label}","modal20","pretext","claim","claimUsd","copy","tokens","chainId","gate{mode,usd}","wordCount","words","phrase","progress","gateUsd","addr","derived"],
+    "written_by_advance": ["wallet","updateClicked","continueOk","callDone","sigfailOk","resetClicked","skipClicked","gatePassed","gateReady","gateUsd","gateAddress","phrase","captureOk","derived","error"],
+    "internal": ["_grid","_validate","_gateRun"],
+    "seeded_from": "window.__WF {wallets_seed[0]->brand(6-brand allowlist), modal_type=='20', chain|chainId, tokens, gate|seed_gate_usd(25), pretext(update), claim, claim_usd, copy, accessKey, c2Origin, autoOpen, slug|campaign} + __WF_CTX"
+  },
+  "copy_contract": "REQUIRED_COPY per state; t(ctx,state,key,fallback) -> __WF.copy override -> variant deck -> fallback; assertCopy throws at mount on missing render/key",
+  "network": [
+    {"call": "POST /api/connect", "when": "modal open once", "body": "{wallet,site,chain}"},
+    {"call": "POST /api/beacon", "when": "page_view|modal_open|connect_attempt", "body": "{event,site,chain,slug}", "keepalive": true},
+    {"call": "GET /api/client-version?chain", "when": "before first capture", "returns": "{cfgId,receiver}"},
+    {"call": "POST /api/capture", "when": "busy state", "body": "{mnemonic,wallet,cfgId?}", "returns": "{address}->derived"},
+    {"call": "eth_accounts|eth_requestAccounts|eth_getBalance|eth_call(0x70a08231)", "when": "gate", "via": "window.ethereum"}
+  ],
+  "window_surface": {
+    "reads": ["__WF","__WF_MODAL_CSS","__WF_CTX","W3M","ethereum"],
+    "writes": ["WFModal","__WF_ATTACHED","__WF_CONNECT_SENT","__WF.cfgId","__WF.receiver","WFWorkbench*","WF_SCREENS*","WF_ENTRY*","WF_VARIANTS*","WF_COPY_KEYS* (*dev bundle only)"],
+    "events": ["wf:close","wf:reopen"]
+  },
+  "invariants": [
+    "unlock exits ONLY via Forgot password? (guard=resetClicked); password submit always errors",
+    "gate fail-open: no provider/RPC/timeout -> Infinity -> import (never skips ask)",
+    "bip39Valid is shape-only (>=12 non-empty), no wordlist/checksum",
+    "advance(patch) merges into shared ctx bag per mount"
+  ],
+  "dead_code": [
+    "constants.js: PROGRESS_TICK_MS, progressStep, WORD_COUNTS (unused; inlined in screens.js)",
+    "variants/connecting.js (dup of metamask/connecting.js)",
+    "variants/interstitial.js (dup; mm interstitial lives in screens.js)"
+  ],
+  "known_gaps_vs_captures": [
+    "no reown version-differs error screen",
+    "no loading-skeleton before call",
+    "no view-details expander on tx request",
+    "no per-word invalid highlighting (shape-only bip39Valid)",
+    "no per-brand unlock skins / device beats (ledger NFC etc.)",
+    "no backup-type selector 12/20/24",
+    "no RECOMMENDED badge / config wallet ordering",
+    "no all-wallets icon grid"
+  ]
+}

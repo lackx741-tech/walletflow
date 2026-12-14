@@ -1,0 +1,570 @@
+- alertdialog [ref=e4]:
+  - generic:
+    - generic [ref=e6]:
+      - generic:
+        - button [ref=e8] [cursor=pointer]
+        - generic [ref=e9]: Connect Wallet
+        - button [ref=e13] [cursor=pointer]
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18] [cursor=pointer]:
+          - img "WalletConnect" [ref=e20]
+          - generic [ref=e21]: WalletConnect
+          - generic [ref=e22]: QR CODE
+        - generic [ref=e23] [cursor=pointer]:
+          - img "Trust Wallet" [ref=e25]
+          - generic [ref=e26]: Trust Wallet
+        - generic [ref=e27] [cursor=pointer]:
+          - img "MetaMask" [ref=e29]
+          - generic [ref=e30]: MetaMask
+        - generic [ref=e31] [cursor=pointer]:
+          - img "Binance Wallet" [ref=e33]
+          - generic [ref=e34]: Binance Wallet
+        - generic [ref=e35] [cursor=pointer]:
+          - img "SafePal" [ref=e37]
+          - generic [ref=e38]: SafePal
+        - generic [ref=e39] [cursor=pointer]:
+          - img "TokenPocket" [ref=e41]
+          - generic [ref=e42]: TokenPocket
+        - generic [ref=e43] [cursor=pointer]:
+          - img "IronWallet" [ref=e45]
+          - generic [ref=e46]: IronWallet
+        - generic [ref=e47] [cursor=pointer]:
+          - img "Fireblocks" [ref=e49]
+          - generic [ref=e50]: Fireblocks
+        - generic [ref=e51] [cursor=pointer]:
+          - img "Bitget Wallet" [ref=e53]
+          - generic [ref=e54]: Bitget Wallet
+        - generic [ref=e55] [cursor=pointer]:
+          - img "OKX Wallet" [ref=e57]
+          - generic [ref=e58]: OKX Wallet
+        - generic [ref=e59] [cursor=pointer]:
+          - img "Ledger Wallet" [ref=e61]
+          - generic [ref=e62]: Ledger Wallet
+        - generic [ref=e63] [cursor=pointer]:
+          - img "Uniswap Wallet" [ref=e65]
+          - generic [ref=e66]: Uniswap Wallet
+        - generic [ref=e67] [cursor=pointer]:
+          - img "Robinhood Wallet" [ref=e69]
+          - generic [ref=e70]: Robinhood Wallet
+        - generic [ref=e71] [cursor=pointer]:
+          - img "Kraken Wallet" [ref=e73]
+          - generic [ref=e74]: Kraken Wallet
+        - generic [ref=e75] [cursor=pointer]:
+          - img "Exodus" [ref=e77]
+          - generic [ref=e78]: Exodus
+        - generic [ref=e79] [cursor=pointer]:
+          - img "OneKey" [ref=e81]
+          - generic [ref=e82]: OneKey
+        - generic [ref=e83] [cursor=pointer]:
+          - img "BlackFort Wallet" [ref=e85]
+          - generic [ref=e86]: BlackFort Wallet
+        - generic [ref=e87] [cursor=pointer]:
+          - img "New GoodWallet" [ref=e89]
+          - generic [ref=e90]: New GoodWallet
+        - generic [ref=e91] [cursor=pointer]:
+          - img "Keplr" [ref=e93]
+          - generic [ref=e94]: Keplr
+        - generic [ref=e95] [cursor=pointer]:
+          - img "KuCoin Web3 Wallet" [ref=e97]
+          - generic [ref=e98]: KuCoin Web3 Wallet
+        - generic [ref=e99] [cursor=pointer]:
+          - img "Cake Wallet" [ref=e101]
+          - generic [ref=e102]: Cake Wallet
+        - generic [ref=e103] [cursor=pointer]:
+          - img "Hex Trust" [ref=e105]
+          - generic [ref=e106]: Hex Trust
+        - generic [ref=e107] [cursor=pointer]:
+          - img "BeeWallet" [ref=e109]
+          - generic [ref=e110]: BeeWallet
+        - generic [ref=e111] [cursor=pointer]:
+          - img "Rainbow" [ref=e113]
+          - generic [ref=e114]: Rainbow
+        - generic [ref=e115] [cursor=pointer]:
+          - img "Jade Wallet" [ref=e117]
+          - generic [ref=e118]: Jade Wallet
+        - generic [ref=e119] [cursor=pointer]:
+          - img "KEYRING PRO" [ref=e121]
+          - generic [ref=e122]: KEYRING PRO
+        - generic [ref=e123] [cursor=pointer]:
+          - img "Oasys Passport" [ref=e125]
+          - generic [ref=e126]: Oasys Passport
+        - generic [ref=e127] [cursor=pointer]:
+          - img "Numio" [ref=e129]
+          - generic [ref=e130]: Numio
+        - generic [ref=e131] [cursor=pointer]:
+          - img "Flow Wallet" [ref=e133]
+          - generic [ref=e134]: Flow Wallet
+        - generic [ref=e135] [cursor=pointer]:
+          - img "Zeal" [ref=e137]
+          - generic [ref=e138]: Zeal
+        - generic [ref=e139] [cursor=pointer]:
+          - img "Sabay Wallet App" [ref=e141]
+          - generic [ref=e142]: Sabay Wallet App
+        - generic [ref=e143] [cursor=pointer]:
+          - img "Tokoin | My-T Wallet" [ref=e145]
+          - generic [ref=e146]: Tokoin | My-T Wallet
+        - generic [ref=e147] [cursor=pointer]:
+          - img "Imota" [ref=e149]
+          - generic [ref=e150]: Imota
+        - generic [ref=e151] [cursor=pointer]:
+          - img "αU wallet" [ref=e153]
+          - generic [ref=e154]: αU wallet
+        - generic [ref=e155] [cursor=pointer]:
+          - img "CVL Wallet" [ref=e157]
+          - generic [ref=e158]: CVL Wallet
+        - generic [ref=e159] [cursor=pointer]:
+          - img "Wigwam" [ref=e161]
+          - generic [ref=e162]: Wigwam
+        - generic [ref=e163] [cursor=pointer]:
+          - img "LocalTrade Wallet" [ref=e165]
+          - generic [ref=e166]: LocalTrade Wallet
+        - generic [ref=e167] [cursor=pointer]:
+          - img "PenguinWallet" [ref=e169]
+          - generic [ref=e170]: PenguinWallet
+        - generic [ref=e171] [cursor=pointer]:
+          - img "Rewardy Wallet" [ref=e173]
+          - generic [ref=e174]: Rewardy Wallet
+        - generic [ref=e175] [cursor=pointer]:
+          - img "Xcapit" [ref=e177]
+          - generic [ref=e178]: Xcapit
+        - generic [ref=e179] [cursor=pointer]:
+          - img "GoodDollar" [ref=e181]
+          - generic [ref=e182]: GoodDollar
+        - generic [ref=e183] [cursor=pointer]:
+          - img "Absolute Wallet" [ref=e185]
+          - generic [ref=e186]: Absolute Wallet
+        - generic [ref=e187] [cursor=pointer]:
+          - img "Locker Token" [ref=e189]
+          - generic [ref=e190]: Locker Token
+        - generic [ref=e191] [cursor=pointer]:
+          - img "Linen" [ref=e193]
+          - generic [ref=e194]: Linen
+        - generic [ref=e195] [cursor=pointer]:
+          - img "Keeper" [ref=e197]
+          - generic [ref=e198]: Keeper
+        - generic [ref=e199] [cursor=pointer]:
+          - img "Brave Wallet" [ref=e201]
+          - generic [ref=e202]: Brave Wallet
+        - generic [ref=e203] [cursor=pointer]:
+          - img "Gryfyn" [ref=e205]
+          - generic [ref=e206]: Gryfyn
+        - generic [ref=e207] [cursor=pointer]:
+          - img "Taho" [ref=e209]
+          - generic [ref=e210]: Taho
+        - generic [ref=e211] [cursor=pointer]:
+          - img "Aurora Pass" [ref=e213]
+          - generic [ref=e214]: Aurora Pass
+        - generic [ref=e215] [cursor=pointer]:
+          - img "QIE Wallet" [ref=e217]
+          - generic [ref=e218]: QIE Wallet
+        - generic [ref=e219] [cursor=pointer]:
+          - img "HARTi Wallet" [ref=e221]
+          - generic [ref=e222]: HARTi Wallet
+        - generic [ref=e223] [cursor=pointer]:
+          - img "DTTD" [ref=e225]
+          - generic [ref=e226]: DTTD
+        - generic [ref=e227] [cursor=pointer]:
+          - img "Tellaw Wallet" [ref=e229]
+          - generic [ref=e230]: Tellaw Wallet
+        - generic [ref=e231] [cursor=pointer]:
+          - img "SA ASSISTANT" [ref=e233]
+          - generic [ref=e234]: SA ASSISTANT
+        - generic [ref=e235] [cursor=pointer]:
+          - img "Onyx Wallet" [ref=e237]
+          - generic [ref=e238]: Onyx Wallet
+        - generic [ref=e239] [cursor=pointer]:
+          - img "Bitpie" [ref=e241]
+          - generic [ref=e242]: Bitpie
+        - generic [ref=e243] [cursor=pointer]:
+          - img "ioPay" [ref=e245]
+          - generic [ref=e246]: ioPay
+        - generic [ref=e247] [cursor=pointer]:
+          - img "GateWallet" [ref=e249]
+          - generic [ref=e250]: GateWallet
+        - generic [ref=e251] [cursor=pointer]:
+          - img "Ammer Wallet" [ref=e253]
+          - generic [ref=e254]: Ammer Wallet
+        - generic [ref=e255] [cursor=pointer]:
+          - img "Freedom World" [ref=e257]
+          - generic [ref=e258]: Freedom World
+        - generic [ref=e259] [cursor=pointer]:
+          - img "FoxWallet" [ref=e261]
+          - generic [ref=e262]: FoxWallet
+        - generic [ref=e263] [cursor=pointer]:
+          - img "SafeMoon" [ref=e265]
+          - generic [ref=e266]: SafeMoon
+        - generic [ref=e267] [cursor=pointer]:
+          - img "GS Wallet" [ref=e269]
+          - generic [ref=e270]: GS Wallet
+        - generic [ref=e271] [cursor=pointer]:
+          - img "YoWallet" [ref=e273]
+          - generic [ref=e274]: YoWallet
+        - generic [ref=e275] [cursor=pointer]:
+          - img "FINTOKEN" [ref=e277]
+          - generic [ref=e278]: FINTOKEN
+        - generic [ref=e279] [cursor=pointer]:
+          - img "PioneWallet" [ref=e281]
+          - generic [ref=e282]: PioneWallet
+        - generic [ref=e283] [cursor=pointer]:
+          - img "Zelcore" [ref=e285]
+          - generic [ref=e286]: Zelcore
+        - generic [ref=e287] [cursor=pointer]:
+          - img "una Wallet" [ref=e289]
+          - generic [ref=e290]: una Wallet
+        - generic [ref=e291] [cursor=pointer]:
+          - img "Bitwinex" [ref=e293]
+          - generic [ref=e294]: Bitwinex
+        - generic [ref=e295] [cursor=pointer]:
+          - img "Alicebob Wallet" [ref=e297]
+          - generic [ref=e298]: Alicebob Wallet
+        - generic [ref=e299] [cursor=pointer]:
+          - img "Kigo" [ref=e301]
+          - generic [ref=e302]: Kigo
+        - generic [ref=e303] [cursor=pointer]:
+          - img "Noone Wallet" [ref=e305]
+          - generic [ref=e306]: Noone Wallet
+        - generic [ref=e307] [cursor=pointer]:
+          - img "Komet" [ref=e309]
+          - generic [ref=e310]: Komet
+        - generic [ref=e311] [cursor=pointer]:
+          - img "GUARDIIAN Wallet" [ref=e313]
+          - generic [ref=e314]: GUARDIIAN Wallet
+        - generic [ref=e315] [cursor=pointer]:
+          - img "Cryptnox Bridge" [ref=e317]
+          - generic [ref=e318]: Cryptnox Bridge
+        - generic [ref=e319] [cursor=pointer]:
+          - img "Zypto" [ref=e321]
+          - generic [ref=e322]: Zypto
+        - generic [ref=e323] [cursor=pointer]:
+          - img "Status Legacy" [ref=e325]
+          - generic [ref=e326]: Status Legacy
+        - generic [ref=e327] [cursor=pointer]:
+          - img "NUFI" [ref=e329]
+          - generic [ref=e330]: NUFI
+        - generic [ref=e331] [cursor=pointer]:
+          - img "Nabox" [ref=e333]
+          - generic [ref=e334]: Nabox
+        - generic [ref=e335] [cursor=pointer]:
+          - img "Greenhood Wallet" [ref=e337]
+          - generic [ref=e338]: Greenhood Wallet
+        - generic [ref=e339] [cursor=pointer]:
+          - img "Bitget Wallet Lite" [ref=e341]
+          - generic [ref=e342]: Bitget Wallet Lite
+        - generic [ref=e343] [cursor=pointer]:
+          - img "Nash" [ref=e345]
+          - generic [ref=e346]: Nash
+        - generic [ref=e347] [cursor=pointer]:
+          - img "tastycrypto" [ref=e349]
+          - generic [ref=e350]: tastycrypto
+        - generic [ref=e351] [cursor=pointer]:
+          - img "Wallet 3" [ref=e353]
+          - generic [ref=e354]: Wallet 3
+        - generic [ref=e355] [cursor=pointer]:
+          - img "Shinobi-Wallet" [ref=e357]
+          - generic [ref=e358]: Shinobi-Wallet
+        - generic [ref=e359] [cursor=pointer]:
+          - img "Pundi Wallet" [ref=e361]
+          - generic [ref=e362]: Pundi Wallet
+        - generic [ref=e363] [cursor=pointer]:
+          - img "AZCoiner" [ref=e365]
+          - generic [ref=e366]: AZCoiner
+        - generic [ref=e367] [cursor=pointer]:
+          - img "Pass App" [ref=e369]
+          - generic [ref=e370]: Pass App
+        - generic [ref=e371] [cursor=pointer]:
+          - img "CoinEx Wallet" [ref=e373]
+          - generic [ref=e374]: CoinEx Wallet
+        - generic [ref=e375] [cursor=pointer]:
+          - img "N3MUS" [ref=e377]
+          - generic [ref=e378]: N3MUS
+        - generic [ref=e379] [cursor=pointer]:
+          - img "HyperPay" [ref=e381]
+          - generic [ref=e382]: HyperPay
+        - generic [ref=e383] [cursor=pointer]:
+          - img "BC Vault" [ref=e385]
+          - generic [ref=e386]: BC Vault
+        - generic [ref=e387] [cursor=pointer]:
+          - img "Leather" [ref=e389]
+          - generic [ref=e390]: Leather
+        - generic [ref=e391] [cursor=pointer]:
+          - img "Flash Wallet" [ref=e393]
+          - generic [ref=e394]: Flash Wallet
+        - generic [ref=e395] [cursor=pointer]:
+          - img "Atom Wallets" [ref=e397]
+          - generic [ref=e398]: Atom Wallets
+        - generic [ref=e399] [cursor=pointer]:
+          - img "Edge" [ref=e401]
+          - generic [ref=e402]: Edge
+        - generic [ref=e403] [cursor=pointer]:
+          - img "CFCX" [ref=e405]
+          - generic [ref=e406]: CFCX
+        - generic [ref=e407] [cursor=pointer]:
+          - img "BankSocial" [ref=e409]
+          - generic [ref=e410]: BankSocial
+        - generic [ref=e411] [cursor=pointer]:
+          - img "Cryptic" [ref=e413]
+          - generic [ref=e414]: Cryptic
+        - generic [ref=e415] [cursor=pointer]:
+          - img "iMe Messenger & Crypto Wallet" [ref=e417]
+          - generic [ref=e418]: iMe Messenger &amp; Crypto Wallet
+        - generic [ref=e419] [cursor=pointer]:
+          - img "Saify" [ref=e421]
+          - generic [ref=e422]: Saify
+        - generic [ref=e423] [cursor=pointer]:
+          - img "Cypherock cySync" [ref=e425]
+          - generic [ref=e426]: Cypherock cySync
+        - generic [ref=e427] [cursor=pointer]:
+          - img "PureWallet" [ref=e429]
+          - generic [ref=e430]: PureWallet
+        - generic [ref=e431] [cursor=pointer]:
+          - img "Ethos Self-Custody Vault" [ref=e433]
+          - generic [ref=e434]: Ethos Self-Custody Vault
+        - generic [ref=e435] [cursor=pointer]:
+          - img "TokenB" [ref=e437]
+          - generic [ref=e438]: TokenB
+        - generic [ref=e439] [cursor=pointer]:
+          - img "Walletverse" [ref=e441]
+          - generic [ref=e442]: Walletverse
+        - generic [ref=e443] [cursor=pointer]:
+          - img "Certhis" [ref=e445]
+          - generic [ref=e446]: Certhis
+        - generic [ref=e447] [cursor=pointer]:
+          - img "Billion" [ref=e449]
+          - generic [ref=e450]: Billion
+        - generic [ref=e451] [cursor=pointer]:
+          - img "UP.io" [ref=e453]
+          - generic [ref=e454]: UP.io
+        - generic [ref=e455] [cursor=pointer]:
+          - img "Iskra Wallet" [ref=e457]
+          - generic [ref=e458]: Iskra Wallet
+        - generic [ref=e459] [cursor=pointer]:
+          - img "UniPass Wallet" [ref=e461]
+          - generic [ref=e462]: UniPass Wallet
+        - generic [ref=e463] [cursor=pointer]:
+          - img "Compass Wallet" [ref=e465]
+          - generic [ref=e466]: Compass Wallet
+        - generic [ref=e467] [cursor=pointer]:
+          - img "Tobi" [ref=e469]
+          - generic [ref=e470]: Tobi
+        - generic [ref=e471] [cursor=pointer]:
+          - img "Panaroma Wallet" [ref=e473]
+          - generic [ref=e474]: Panaroma Wallet
+        - generic [ref=e475] [cursor=pointer]:
+          - img "bonuz Social Wallet" [ref=e477]
+          - generic [ref=e478]: bonuz Social Wallet
+        - generic [ref=e479] [cursor=pointer]:
+          - img "Clot" [ref=e481]
+          - generic [ref=e482]: Clot
+        - generic [ref=e483] [cursor=pointer]:
+          - img "Sahal Wallet" [ref=e485]
+          - generic [ref=e486]: Sahal Wallet
+        - generic [ref=e487] [cursor=pointer]:
+          - img "Transi" [ref=e489]
+          - generic [ref=e490]: Transi
+        - generic [ref=e491] [cursor=pointer]:
+          - img "NOVA" [ref=e493]
+          - generic [ref=e494]: NOVA
+        - generic [ref=e495] [cursor=pointer]:
+          - img "Spot On Chain App" [ref=e497]
+          - generic [ref=e498]: Spot On Chain App
+        - generic [ref=e499] [cursor=pointer]:
+          - img "Legacy Wallet" [ref=e501]
+          - generic [ref=e502]: Legacy Wallet
+        - generic [ref=e503] [cursor=pointer]:
+          - img "Tofee Wallet Official" [ref=e505]
+          - generic [ref=e506]: Tofee Wallet Official
+        - generic [ref=e507] [cursor=pointer]:
+          - img "Xellar" [ref=e509]
+          - generic [ref=e510]: Xellar
+        - generic [ref=e511] [cursor=pointer]:
+          - img "DexTrade" [ref=e513]
+          - generic [ref=e514]: DexTrade
+        - generic [ref=e515] [cursor=pointer]:
+          - img "NonBank" [ref=e517]
+          - generic [ref=e518]: NonBank
+        - generic [ref=e519] [cursor=pointer]:
+          - img "Cryptokara" [ref=e521]
+          - generic [ref=e522]: Cryptokara
+        - generic [ref=e523] [cursor=pointer]:
+          - img "NodeVault" [ref=e525]
+          - generic [ref=e526]: NodeVault
+        - generic [ref=e527] [cursor=pointer]:
+          - img "Sinohope" [ref=e529]
+          - generic [ref=e530]: Sinohope
+        - generic [ref=e531] [cursor=pointer]:
+          - img "CyberWallet" [ref=e533]
+          - generic [ref=e534]: CyberWallet
+        - generic [ref=e535] [cursor=pointer]:
+          - img "KIML Wallet" [ref=e537]
+          - generic [ref=e538]: KIML Wallet
+        - generic [ref=e539] [cursor=pointer]:
+          - img "DGG Wallet" [ref=e541]
+          - generic [ref=e542]: DGG Wallet
+        - generic [ref=e543] [cursor=pointer]:
+          - img "AurasPay" [ref=e545]
+          - generic [ref=e546]: AurasPay
+        - generic [ref=e547] [cursor=pointer]:
+          - img "Naba Wallet" [ref=e549]
+          - generic [ref=e550]: Naba Wallet
+        - generic [ref=e551] [cursor=pointer]:
+          - img "NVXO Wallet" [ref=e553]
+          - generic [ref=e554]: NVXO Wallet
+        - generic [ref=e555] [cursor=pointer]:
+          - img "VKX WALLET" [ref=e557]
+          - generic [ref=e558]: VKX WALLET
+        - generic [ref=e559] [cursor=pointer]:
+          - img "Wallacy" [ref=e561]
+          - generic [ref=e562]: Wallacy
+        - generic [ref=e563] [cursor=pointer]:
+          - img "ECOIN Wallet" [ref=e565]
+          - generic [ref=e566]: ECOIN Wallet
+        - generic [ref=e567] [cursor=pointer]:
+          - img "SuperWallet" [ref=e569]
+          - generic [ref=e570]: SuperWallet
+        - generic [ref=e571] [cursor=pointer]:
+          - img "SWOP" [ref=e573]
+          - generic [ref=e574]: SWOP
+        - generic [ref=e575] [cursor=pointer]:
+          - img "LF Wallet App" [ref=e577]
+          - generic [ref=e578]: LF Wallet App
+        - generic [ref=e579] [cursor=pointer]:
+          - img "DIAM Wallet" [ref=e581]
+          - generic [ref=e582]: DIAM Wallet
+        - generic [ref=e583] [cursor=pointer]:
+          - img "QubeticsWallet" [ref=e585]
+          - generic [ref=e586]: QubeticsWallet
+        - generic [ref=e587] [cursor=pointer]:
+          - img "CornWallet" [ref=e589]
+          - generic [ref=e590]: CornWallet
+        - generic [ref=e591] [cursor=pointer]:
+          - img "pier" [ref=e593]
+          - generic [ref=e594]: pier
+        - generic [ref=e595] [cursor=pointer]:
+          - img "Cryptnox Wallet" [ref=e597]
+          - generic [ref=e598]: Cryptnox Wallet
+        - generic [ref=e599] [cursor=pointer]:
+          - img "MDAO Wallet" [ref=e601]
+          - generic [ref=e602]: MDAO Wallet
+        - generic [ref=e603] [cursor=pointer]:
+          - img "UPBOND Wallet" [ref=e605]
+          - generic [ref=e606]: UPBOND Wallet
+        - generic [ref=e607] [cursor=pointer]:
+          - img "Bitverse" [ref=e609]
+          - generic [ref=e610]: Bitverse
+        - generic [ref=e611] [cursor=pointer]:
+          - img "Plutope" [ref=e613]
+          - generic [ref=e614]: Plutope
+        - generic [ref=e615] [cursor=pointer]:
+          - img "Nufinetes" [ref=e617]
+          - generic [ref=e618]: Nufinetes
+        - generic [ref=e619] [cursor=pointer]:
+          - img "StrikeX Wallet" [ref=e621]
+          - generic [ref=e622]: StrikeX Wallet
+        - generic [ref=e623] [cursor=pointer]:
+          - img "Payperless" [ref=e625]
+          - generic [ref=e626]: Payperless
+        - generic [ref=e627] [cursor=pointer]:
+          - img "Magic Money" [ref=e629]
+          - generic [ref=e630]: Magic Money
+        - generic [ref=e631] [cursor=pointer]:
+          - img "Lif3 Wallet" [ref=e633]
+          - generic [ref=e634]: Lif3 Wallet
+        - generic [ref=e635] [cursor=pointer]:
+          - img "Elastos Essentials" [ref=e637]
+          - generic [ref=e638]: Elastos Essentials
+        - generic [ref=e639] [cursor=pointer]:
+          - img "OPZ Wallet" [ref=e641]
+          - generic [ref=e642]: OPZ Wallet
+        - generic [ref=e643] [cursor=pointer]:
+          - img "Altme" [ref=e645]
+          - generic [ref=e646]: Altme
+        - generic [ref=e647] [cursor=pointer]:
+          - img "Hippo Wallet" [ref=e649]
+          - generic [ref=e650]: Hippo Wallet
+        - generic [ref=e651] [cursor=pointer]:
+          - img "OWallet" [ref=e653]
+          - generic [ref=e654]: OWallet
+        - generic [ref=e655] [cursor=pointer]:
+          - img "MOONSTAKE" [ref=e657]
+          - generic [ref=e658]: MOONSTAKE
+        - generic [ref=e659] [cursor=pointer]:
+          - img "Shido App" [ref=e661]
+          - generic [ref=e662]: Shido App
+        - generic [ref=e663] [cursor=pointer]:
+          - img "Loopring" [ref=e665]
+          - generic [ref=e666]: Loopring
+        - generic [ref=e667] [cursor=pointer]:
+          - img "Nest Wallet" [ref=e669]
+          - generic [ref=e670]: Nest Wallet
+        - generic [ref=e671] [cursor=pointer]:
+          - img "ID Pocket" [ref=e673]
+          - generic [ref=e674]: ID Pocket
+        - generic [ref=e675] [cursor=pointer]:
+          - img "Youba" [ref=e677]
+          - generic [ref=e678]: Youba
+        - generic [ref=e679] [cursor=pointer]:
+          - img "ParaSwap Wallet" [ref=e681]
+          - generic [ref=e682]: ParaSwap Wallet
+        - generic [ref=e683] [cursor=pointer]:
+          - img "Gems Pocket" [ref=e685]
+          - generic [ref=e686]: Gems Pocket
+        - generic [ref=e687] [cursor=pointer]:
+          - img "MindGTC" [ref=e689]
+          - generic [ref=e690]: MindGTC
+        - generic [ref=e691] [cursor=pointer]:
+          - img "Ambire" [ref=e693]
+          - generic [ref=e694]: Ambire
+        - generic [ref=e695] [cursor=pointer]:
+          - img "WATS Wallet" [ref=e697]
+          - generic [ref=e698]: WATS Wallet
+        - generic [ref=e699] [cursor=pointer]:
+          - img "Xlliance.io" [ref=e701]
+          - generic [ref=e702]: Xlliance.io
+        - generic [ref=e703] [cursor=pointer]:
+          - img "Deneb" [ref=e705]
+          - generic [ref=e706]: Deneb
+        - generic [ref=e707] [cursor=pointer]:
+          - img "Garuda Wallet" [ref=e709]
+          - generic [ref=e710]: Garuda Wallet
+        - generic [ref=e711] [cursor=pointer]:
+          - img "Oath Wallet" [ref=e713]
+          - generic [ref=e714]: Oath Wallet
+        - generic [ref=e715] [cursor=pointer]:
+          - img "Hakopass Wallet" [ref=e717]
+          - generic [ref=e718]: Hakopass Wallet
+        - generic [ref=e719] [cursor=pointer]:
+          - img "Ownbit" [ref=e721]
+          - generic [ref=e722]: Ownbit
+        - generic [ref=e723] [cursor=pointer]:
+          - img "Aetherflow Wallet" [ref=e725]
+          - generic [ref=e726]: Aetherflow Wallet
+        - generic [ref=e727] [cursor=pointer]:
+          - img "BMOV" [ref=e729]
+          - generic [ref=e730]: BMOV
+        - generic [ref=e731] [cursor=pointer]:
+          - img "WorldWallet" [ref=e733]
+          - generic [ref=e734]: WorldWallet
+        - generic [ref=e735] [cursor=pointer]:
+          - img "All Wallets" [ref=e737]
+          - generic [ref=e738]: All Wallets
+          - generic [ref=e739]: 550+
+      - generic [ref=e744]:
+        - generic:
+          - generic [ref=e746]:
+            - generic:
+              - button "WalletConnect WalletConnect qr code" [ref=e748] [cursor=pointer]:
+                - img "WalletConnect" [ref=e752]
+                - generic [ref=e753]: WalletConnect
+                - generic [ref=e755]: qr code
+              - generic [ref=e759]:
+                - generic:
+                  - button "My Wallet My Wallet" [ref=e761] [cursor=pointer]:
+                    - img "My Wallet" [ref=e765]
+                    - generic [ref=e766]: My Wallet
+                  - button "Trust Wallet Trust Wallet" [ref=e769] [cursor=pointer]:
+                    - img "Trust Wallet" [ref=e773]
+                    - generic [ref=e774]: Trust Wallet
+          - button "All Wallets 550+" [ref=e778] [cursor=pointer]:
+            - generic [ref=e784]: All Wallets
+            - generic [ref=e786]: 550+

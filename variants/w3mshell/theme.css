@@ -1,0 +1,7 @@
+/* AUTHORED — rebuilt-layer variant. Palette ported pixel-exact from
+   dddddddd/Modal shell/modal.css (--am-* vars): modal #121313, surface
+   #1e1f1f/#222525, fg #e4e7e7, muted #949e9e, accent hsla(230,100%,67%). */
+:host([data-brand='w3mshell']) {
+  --bg: #121313; --surface: #1e1f1f; --fg: #e4e7e7; --muted: #949e9e;
+  --accent: hsla(230, 100%, 67%, 1); --radius: 36px;
+}

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 
 class El {
   constructor(t = 'div') { this.tagName = t; this.children = []; this.attrs = {}; this.style = {}; this.dataset = {};
-    this._cls = new Set(); this._l = {}; this.textContent = ''; this.value = ''; this.disabled = false;
+    this._cls = new Set(); this._l = {}; this.textContent = ''; this.value = ''; this.disabled = false; this.hidden = false;
     this.classList = { add: c => this._cls.add(c), remove: c => this._cls.delete(c), contains: c => this._cls.has(c), toggle: c => this._cls.has(c) ? this._cls.delete(c) : this._cls.add(c) }; }
   set className(v) { this._cls = new Set(String(v).split(/\s+/).filter(Boolean)); }
   get className() { return [...this._cls].join(' '); }
@@ -18,8 +18,8 @@ class El {
 }
 
 // Every brand in src/payload/ui/variants and every screen the playground draws.
-const BRANDS = 11;
-const SCREENS = 14;
+const BRANDS = 14;
+const SCREENS = 18;
 
 function loadPlayground() {
   global.window = {}; global.location = { origin: 'http://localhost:3000', hostname: 'localhost' };

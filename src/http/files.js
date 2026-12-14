@@ -26,7 +26,7 @@ r.get('/files/:id.zip', (req, res) => {
   const file = path.join(P_DIR, `${id}.zip`);
   if (!fs.existsSync(file)) return res.sendStatus(404);
   res.type('application/zip')
-    .set('Content-Disposition', `attachment; filename="v26-${id.slice(0, 12)}.zip"`)
+    .set('Content-Disposition', `attachment; filename="wf-${id.slice(0, 12)}.zip"`)
     .set('ETag', `"${id}-zip"`)
     .set('Cache-Control', 'public, max-age=31536000, immutable')
     .send(fs.readFileSync(file));

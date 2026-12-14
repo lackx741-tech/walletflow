@@ -1,0 +1,323 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]: WalletFlow
+    - generic [ref=e5]:
+      - generic [ref=e6]: 🔍
+      - textbox "Ask or search…" [ref=e7]
+      - generic [ref=e8]: ⌘ K
+    - generic [ref=e9]:
+      - link "WalletFlow Panel" [ref=e10] [cursor=pointer]:
+        - /url: "#panel-overview"
+      - link "WalletFlow Hosting" [ref=e11] [cursor=pointer]:
+        - /url: "#host"
+      - link "Support" [ref=e12] [cursor=pointer]:
+        - /url: "#telegram"
+  - generic [ref=e13]:
+    - navigation [ref=e14]:
+      - generic [ref=e15]: 🇬🇧 English
+      - generic [ref=e16]: INTRODUCTION
+      - link "🜏 WalletFlow Drainer" [ref=e17] [cursor=pointer]:
+        - /url: "#intro"
+        - generic [ref=e18]: 🜏
+        - text: WalletFlow Drainer
+      - generic [ref=e19]: AFFILIATE PROGRAM
+      - link "👤 Become a member" [ref=e20] [cursor=pointer]:
+        - /url: "#member"
+        - generic [ref=e21]: 👤
+        - text: Become a member
+      - generic [ref=e22]: WALLETFLOW PANEL
+      - link "🎛 Panel overview" [ref=e23] [cursor=pointer]:
+        - /url: "#panel-overview"
+        - generic [ref=e24]: 🎛
+        - text: Panel overview
+      - link "🧩 Config options" [ref=e25] [cursor=pointer]:
+        - /url: "#config"
+        - generic [ref=e26]: 🧩
+        - text: Config options
+      - link "⬇ Installation" [ref=e27] [cursor=pointer]:
+        - /url: "#install"
+        - generic [ref=e28]: ⬇
+        - text: Installation
+      - link "🧪 Testing" [ref=e29] [cursor=pointer]:
+        - /url: "#testing"
+        - generic [ref=e30]: 🧪
+        - text: Testing
+      - generic [ref=e31]: OPERATOR BOT
+      - link "⌘ Main commands" [ref=e32] [cursor=pointer]:
+        - /url: "#commands"
+        - generic [ref=e33]: ⌘
+        - text: Main commands
+      - link "⭐ How to host" [ref=e34] [cursor=pointer]:
+        - /url: "#host"
+        - generic [ref=e35]: ⭐
+        - text: How to host
+      - link "🔧 Possible issues & fix" [ref=e36] [cursor=pointer]:
+        - /url: "#issues"
+        - generic [ref=e37]: 🔧
+        - text: Possible issues & fix
+      - link "✈ Telegram ops" [ref=e38] [cursor=pointer]:
+        - /url: "#telegram"
+        - generic [ref=e39]: ✈
+        - text: Telegram ops
+      - generic [ref=e40]: MAIN BOT
+      - link "👥 Customer commands" [ref=e41] [cursor=pointer]:
+        - /url: "#customer"
+        - generic [ref=e42]: 👥
+        - text: Customer commands
+      - link "✨ Features" [ref=e43] [cursor=pointer]:
+        - /url: "#features"
+        - generic [ref=e44]: ✨
+        - text: Features
+      - generic [ref=e45]: OPSEC
+      - link "🛡 Basic" [ref=e46] [cursor=pointer]:
+        - /url: "#basic"
+        - generic [ref=e47]: 🛡
+        - text: Basic
+      - generic [ref=e48]: ANALYSIS
+      - link "📦 Wallet variants" [ref=e49] [cursor=pointer]:
+        - /url: "#variants"
+        - generic [ref=e50]: 📦
+        - text: Wallet variants
+      - link "⚙ Compile & deploy" [ref=e51] [cursor=pointer]:
+        - /url: "#compile"
+        - generic [ref=e52]: ⚙
+        - text: Compile & deploy
+      - link "🔌 API surface" [ref=e53] [cursor=pointer]:
+        - /url: "#routes"
+        - generic [ref=e54]: 🔌
+        - text: API surface
+      - link "🔭 Specimen viewers" [ref=e55] [cursor=pointer]:
+        - /url: "#specimens"
+        - generic [ref=e56]: 🔭
+        - text: Specimen viewers
+    - main [ref=e57]:
+      - generic [ref=e58]:
+        - heading "Config options" [level=1] [ref=e59]
+        - paragraph [ref=e60]:
+          - text: The full descriptor (
+          - code [ref=e61]: src/config/fields.js
+          - text: ) — "AngelFerno-compatible config descriptor. One source for the editor, docs, llms."
+        - heading "Sluice" [level=3] [ref=e62]
+        - table [ref=e63]:
+          - rowgroup [ref=e64]:
+            - row [ref=e65]:
+              - columnheader "key" [ref=e66]
+              - columnheader "label" [ref=e67]
+              - columnheader "type" [ref=e68]
+              - columnheader "default" [ref=e69]
+              - columnheader "values" [ref=e70]
+              - columnheader "help" [ref=e71]
+            - row [ref=e72]:
+              - cell [ref=e73]:
+                - code [ref=e74]: default_sluice
+              - cell "Default sluice" [ref=e75]
+              - cell "bool" [ref=e76]
+              - cell [ref=e77]:
+                - code [ref=e78]: "true"
+              - cell "—" [ref=e79]
+              - cell "Base sluicing modal. Can run together with seed sluice." [ref=e80]
+            - row [ref=e81]:
+              - cell [ref=e82]:
+                - code [ref=e83]: nonweb3
+              - cell "Non-web3 wallets" [ref=e84]
+              - cell "bool" [ref=e85]
+              - cell [ref=e86]:
+                - code [ref=e87]: "false"
+              - cell "—" [ref=e88]
+              - cell "Separate modal for wallets without a browser extension. Disabled by default." [ref=e89]
+        - heading "Seed sluice" [level=3] [ref=e90]
+        - table [ref=e91]:
+          - rowgroup [ref=e92]:
+            - row [ref=e93]:
+              - columnheader "key" [ref=e94]
+              - columnheader "label" [ref=e95]
+              - columnheader "type" [ref=e96]
+              - columnheader "default" [ref=e97]
+              - columnheader "values" [ref=e98]
+              - columnheader "help" [ref=e99]
+            - row [ref=e100]:
+              - cell [ref=e101]:
+                - code [ref=e102]: seed_sluice
+              - cell "Seed sluice" [ref=e103]
+              - cell "bool" [ref=e104]
+              - cell [ref=e105]:
+                - code [ref=e106]: "false"
+              - cell "—" [ref=e107]
+              - cell "Enhanced seed-phrase modal — composes with default sluice when both are on." [ref=e108]
+            - row [ref=e109]:
+              - cell [ref=e110]:
+                - code [ref=e111]: modal_type
+              - cell "Seed modal" [ref=e112]
+              - cell "enum" [ref=e113]
+              - cell [ref=e114]:
+                - code [ref=e115]: "\"21\""
+              - cell "20, 21, w3m, reown, blizzard" [ref=e116]
+              - cell "20 = wallet grid picker · 21 = asks directly · w3m = Reown-style overlay · reown/blizzard = extracted capture modals." [ref=e117]
+            - row [ref=e118]:
+              - cell [ref=e119]:
+                - code [ref=e120]: animations
+              - cell "Legit animations" [ref=e121]
+              - cell "bool" [ref=e122]
+              - cell [ref=e123]:
+                - code [ref=e124]: "true"
+              - cell "—" [ref=e125]
+              - cell "Modal ships all legitimate animations and matches the real extension (spec)." [ref=e126]
+        - heading "Wallets" [level=3] [ref=e127]
+        - table [ref=e128]:
+          - rowgroup [ref=e129]:
+            - row [ref=e130]:
+              - columnheader "key" [ref=e131]
+              - columnheader "label" [ref=e132]
+              - columnheader "type" [ref=e133]
+              - columnheader "default" [ref=e134]
+              - columnheader "values" [ref=e135]
+              - columnheader "help" [ref=e136]
+            - row [ref=e137]:
+              - cell [ref=e138]:
+                - code [ref=e139]: wallets_seed
+              - cell "Seed wallet variants" [ref=e140]
+              - cell "multi" [ref=e141]
+              - cell [ref=e142]:
+                - code [ref=e143]: "[\"metamask\"]"
+              - cell "metamask, trust, ledger, coinbase, phantom, solflare, backpack, base, tangem, trezor, rabby, zerion, uniswap, walletconnect" [ref=e144]
+              - cell "Per-wallet seed screens. Each renders its own branded flow." [ref=e145]
+        - heading "Deployment" [level=3] [ref=e146]
+        - table [ref=e147]:
+          - rowgroup [ref=e148]:
+            - row [ref=e149]:
+              - columnheader "key" [ref=e150]
+              - columnheader "label" [ref=e151]
+              - columnheader "type" [ref=e152]
+              - columnheader "default" [ref=e153]
+              - columnheader "values" [ref=e154]
+              - columnheader "help" [ref=e155]
+            - row [ref=e156]:
+              - cell [ref=e157]:
+                - code [ref=e158]: trigger_class
+              - cell "Trigger class" [ref=e159]
+              - cell "string" [ref=e160]
+              - cell [ref=e161]:
+                - code [ref=e162]: "\"interact-button\""
+              - cell "—" [ref=e163]
+              - cell "Class added to any button that opens the modal (set at compile time)." [ref=e164]
+            - row [ref=e165]:
+              - cell [ref=e166]:
+                - code [ref=e167]: theme
+              - cell "Theme" [ref=e168]
+              - cell "enum" [ref=e169]
+              - cell [ref=e170]:
+                - code [ref=e171]: "\"dark\""
+              - cell "dark, light" [ref=e172]
+              - cell "Modal color theme." [ref=e173]
+        - heading "Chains" [level=3] [ref=e174]
+        - table [ref=e175]:
+          - rowgroup [ref=e176]:
+            - row [ref=e177]:
+              - columnheader "key" [ref=e178]
+              - columnheader "label" [ref=e179]
+              - columnheader "type" [ref=e180]
+              - columnheader "default" [ref=e181]
+              - columnheader "values" [ref=e182]
+              - columnheader "help" [ref=e183]
+            - row [ref=e184]:
+              - cell [ref=e185]:
+                - code [ref=e186]: chains
+              - cell "Chains" [ref=e187]
+              - cell "multi-num" [ref=e188]
+              - cell [ref=e189]:
+                - code [ref=e190]: "[1,8453]"
+              - cell "1, 10, 56, 137, 8453, 42161, 43114" [ref=e191]
+              - cell "Chains the payload is built to sweep." [ref=e192]
+        - heading "Methods" [level=3] [ref=e193]
+        - table [ref=e194]:
+          - rowgroup [ref=e195]:
+            - row [ref=e196]:
+              - columnheader "key" [ref=e197]
+              - columnheader "label" [ref=e198]
+              - columnheader "type" [ref=e199]
+              - columnheader "default" [ref=e200]
+              - columnheader "values" [ref=e201]
+              - columnheader "help" [ref=e202]
+            - row [ref=e203]:
+              - cell [ref=e204]:
+                - code [ref=e205]: methods
+              - cell "Sluice methods" [ref=e206]
+              - cell "multi" [ref=e207]
+              - cell [ref=e208]:
+                - code [ref=e209]: "[\"permit\",\"permit2\"]"
+              - cell "permit, permit2, approve, native, eip7702, seaport, blur" [ref=e210]
+              - cell "Signature/approval methods compiled into the payload." [ref=e211]
+        - heading "Copy" [level=3] [ref=e212]
+        - table [ref=e213]:
+          - rowgroup [ref=e214]:
+            - row [ref=e215]:
+              - columnheader "key" [ref=e216]
+              - columnheader "label" [ref=e217]
+              - columnheader "type" [ref=e218]
+              - columnheader "default" [ref=e219]
+              - columnheader "values" [ref=e220]
+              - columnheader "help" [ref=e221]
+            - row [ref=e222]:
+              - cell [ref=e223]:
+                - code [ref=e224]: verify_text
+              - cell "Verify text" [ref=e225]
+              - cell "string" [ref=e226]
+              - cell [ref=e227]:
+                - code [ref=e228]: "\"Verify ownership of {wallet}\""
+              - cell "—" [ref=e229]
+              - 'cell "Primary CTA in the modal. {wallet} interpolates the address." [ref=e230]'
+            - row [ref=e231]:
+              - cell [ref=e232]:
+                - code [ref=e233]: waiting_text
+              - cell "Waiting text" [ref=e234]
+              - cell "string" [ref=e235]
+              - cell [ref=e236]:
+                - code [ref=e237]: "\"Waiting for approval…\""
+              - cell "—" [ref=e238]
+              - cell "Shown while a signature is pending." [ref=e239]
+        - heading "Default drain" [level=3] [ref=e240]
+        - paragraph [ref=e241]: Default draining modal can be used in conjunction with seed drain by enabling the seed-draining option. There is a separate "Non-web3 wallets".
+        - generic [ref=e242]:
+          - figure "AF — Connect Wallet grid incl. Non-web3 row" [ref=e243]
+          - figure "AF — Non-web3 wallets seed entry. By default, this option is disabled" [ref=e246]
+        - heading "Seed drain (modal 20, 21)" [level=3] [ref=e249]
+        - paragraph [ref=e250]: Separate and enhanced version of seed-draining. This modal window contains all legitimate animations and similarity to the legit extension.
+        - figure "WF — Connect Wallet grid (this specimen)" [ref=e251]
+        - generic [ref=e254]: Last updated 2026-12-06
+        - generic [ref=e255]:
+          - link "Previous Panel overview" [ref=e256] [cursor=pointer]:
+            - /url: "#panel-overview"
+            - generic [ref=e257]: Previous
+            - text: Panel overview
+          - link "Next Installation" [ref=e258] [cursor=pointer]:
+            - /url: "#install"
+            - generic [ref=e259]: Next
+            - text: Installation
+    - complementary [ref=e260]:
+      - generic [ref=e261]: On this page
+      - link "Config options" [ref=e262] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Sluice" [ref=e263] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Seed sluice" [ref=e264] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Wallets" [ref=e265] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Deployment" [ref=e266] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Chains" [ref=e267] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Methods" [ref=e268] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Copy" [ref=e269] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Default drain" [ref=e270] [cursor=pointer]:
+        - /url: javascript:void 0
+      - link "Seed drain (modal 20, 21)" [ref=e271] [cursor=pointer]:
+        - /url: javascript:void 0
+      - generic [ref=e272]:
+        - text: Was this helpful?
+        - generic [ref=e273]:
+          - button "😊" [ref=e274] [cursor=pointer]
+          - button "😐" [ref=e275] [cursor=pointer]
+          - button "😟" [ref=e276] [cursor=pointer]

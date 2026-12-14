@@ -17,5 +17,7 @@ export function copyFor(variant, overrides) {
 // t(ctx, 'sigfail', 'title', 'Failed to sign this transaction')
 export function t(ctx, state, key, fallback) {
   const v = ctx?.copy?.[state]?.[key];
-  return typeof v === 'string' && v ? v : fallback;
+  if (typeof v !== 'string' || !v) return fallback;
+  const wallet = ctx?.wallet?.label || ctx?.wallet?.id || '';
+  return v.replace(/\{wallet\}/g, wallet);
 }

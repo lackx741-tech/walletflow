@@ -1,0 +1,7 @@
+/* AUTHORED — rebuilt-layer variant. Palette ported pixel-exact from
+   dddddddd/modal-shell-v2/dist/theme.css (--wm-* vars): bg #121313,
+   rows #222b35, accent #5668ff, radius 36px, font Inter stack. */
+:host([data-brand='reownpixel']) {
+  --bg: #121313; --surface: #222b35; --fg: #e4e7e7; --muted: #949e9e;
+  --accent: #5668ff; --radius: 36px;
+}

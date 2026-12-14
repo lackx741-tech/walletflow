@@ -1,0 +1,51 @@
+/* AUTHORED — littlepepe shell over the engine .wf-* DOM.
+   Palette ported pixel-exact from the LILPEPE graft (modal-kit) specimen CSS:
+   bg #141414, surface #252525, accent #667dff, radius 20px. */
+:host([data-brand=]) .wf-card {
+  background: #141414; color: #f0f0f0; border-radius: 20px;
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:host([data-brand=]) .wf-scrim { background: rgba(10, 10, 10, .85); }
+:host([data-brand=]) .wf-sub,
+:host([data-brand=]) .wf-mono,
+:host([data-brand=]) .wf-rec,
+:host([data-brand=]) .wf-link,
+:host([data-brand=]) .wf-x { color: #a3a3a3; }
+:host([data-brand=]) .wf-row { background: #252525; }
+:host([data-brand=]) .wf-row:hover { background: #2e2e2e; }
+:host([data-brand=]) .wf-in {
+  background: #1c1c1c; border-color: #333333; color: #f0f0f0; border-radius: 16px;
+}
+:host([data-brand=]) .wf-in:focus { border-color: #667dff; }
+:host([data-brand=]) .wf-in::placeholder { color: #707070; }
+:host([data-brand=]) .wf-cta { background: #667dff; color: #fff; }
+:host([data-brand=]) .wf-cta:disabled { background: #404040; }
+:host([data-brand=]) .wf-seg button { background: #252525; color: #a3a3a3; }
+:host([data-brand=]) .wf-seg button[aria-selected="true"] {
+  background: #141414; border-color: #667dff; color: #f0f0f0;
+}
+:host([data-brand=]) .wf-pill { background: #667dff; color: #fff; }
+:host([data-brand=]) .wf-tile { border-radius: 12px; }
+
+/* dark wallet-list (modal 20) + all-wallets grid — same palette */
+:host([data-brand=]) .wf-card.dk { background: #141414; color: #f0f0f0; }
+:host([data-brand=]) .wf-card.dk { --wf-accent: #667dff; }
+:host([data-brand=]) .wf-card.dk .wf-h { color: #f0f0f0; }
+:host([data-brand=]) .wf-card.dk .wf-sub { color: #a3a3a3; }
+:host([data-brand=]) .wf-d-ico { color: #a3a3a3; }
+:host([data-brand=]) .wf-d-ico:hover { background: #252525; color: #f0f0f0; }
+:host([data-brand=]) .wf-drow { background: #252525; color: #f0f0f0; border-radius: 16px; }
+:host([data-brand=]) .wf-drow:hover { background: #2e2e2e; }
+:host([data-brand=]) .wf-drow.dim { background: #1d1d1d; color: #a3a3a3; }
+:host([data-brand=]) .wf-drow.dim:hover { background: #252525; }
+:host([data-brand=]) .wf-dtile { background: #333333; }
+:host([data-brand=]) .wf-dbadge { color: #667dff; background: color-mix(in srgb, #667dff 16%, transparent); }
+:host([data-brand=]) .wf-dtrail { color: #707070; }
+:host([data-brand=]) .wf-dfoot { color: #a3a3a3; }
+:host([data-brand=]) .wf-dfoot a { color: #667dff; }
+:host([data-brand=]) .wf-aw-search { background: #252525; border-color: #333333; color: #f0f0f0; }
+:host([data-brand=]) .wf-aw-search::placeholder { color: #a3a3a3; }
+:host([data-brand=]) .wf-aw-cell { background: #252525; color: #f0f0f0; border-radius: 16px; }
+:host([data-brand=]) .wf-aw-cell:hover { background: #2e2e2e; }
+:host([data-brand=]) .wf-aw-tile { background: #333333; }
+:host([data-brand=]) .wf-aw-empty { color: #a3a3a3; }
